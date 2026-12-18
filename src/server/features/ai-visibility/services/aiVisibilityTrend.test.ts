@@ -118,7 +118,7 @@ describe("loadAiTrend", () => {
 
   it.each([
     ["market", {}, { locationCode: 2826 }],
-    ["brand", { brandDomain: "aiseome.com" }, {}],
+    ["brand", { brandDomain: "aiseome.org" }, {}],
   ] as const)(
     "reports a scope change when the %s changes",
     async (_, answerChange, runChange) => {

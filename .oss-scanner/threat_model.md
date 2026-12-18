@@ -8,7 +8,7 @@ AISEOME is an open-source SEO platform: keyword, SERP and backlink research, sit
 
 | Mode                | Where it runs                                     | Login                     | Billing                                  |
 | ------------------- | ------------------------------------------------- | ------------------------- | ---------------------------------------- |
-| `hosted`            | app.aiseome.com, multi-tenant                      | Better Auth, free sign-up | Autumn credits                           |
+| `hosted`            | app.aiseome.com, multi-tenant                     | Better Auth, free sign-up | Autumn credits                           |
 | `local_noauth`      | Docker default (`deploy/docker/`, `compose.yaml`) | none                      | none (operator pays DataForSEO directly) |
 | `cloudflare_access` | operator's Cloudflare account (`deploy/alchemy/`) | Cloudflare Access         | none (operator pays DataForSEO directly) |
 

@@ -72,8 +72,8 @@ describe("brand mentions", () => {
   it("escapes regex syntax and keeps the longest overlapping name", () => {
     const text = "C++ Tools and AISEOME Tools";
     expect(
-      aiMentionSpans(text, ["C++ Tools", "AISEOME", "AISEOME Tools"]).map(
-        (s) => text.slice(s.start, s.end),
+      aiMentionSpans(text, ["C++ Tools", "AISEOME", "AISEOME Tools"]).map((s) =>
+        text.slice(s.start, s.end),
       ),
     ).toEqual(["C++ Tools", "AISEOME Tools"]);
   });
@@ -88,7 +88,7 @@ describe("brand citations", () => {
       );
     },
   );
-  it.each(["aiseome.com.evil.example", "notaiseome.com", "aiseome.com"])(
+  it.each(["aiseome.com.evil.example", "notaiseome.com", "aiseome.org"])(
     "does not count %s",
     (host) => {
       expect(ownedAiDomain(host, brand.domain)).toBe(false);

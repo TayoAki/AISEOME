@@ -1,110 +1,40 @@
 # AISEOME
 
-> Open source alternative to Semrush and Ahrefs
+SEO research for you and your AI agent: keyword research, rank tracking, competitor insights, backlinks, site audits and AI visibility, in a web app and an MCP server that Claude, ChatGPT, Codex and Cursor can use.
 
-AISEOME is an SEO tool for _the people_. If tools like Semrush or Ahrefs are too expensive or bloated, AISEOME is a pay-as-you-go alternative that you actually control.
+AISEOME is built on [OpenSEO](https://github.com/every-app/open-seo), which is open source under the MIT License. See [CREDITS.md](./CREDITS.md). <!-- rebrand:keep -->
 
-> All-in-one SEO tool for you and your AI agent.
+## Before launch
 
-Connect with any agent like Claude Code, OpenClaw or Hermes. We have pre-built skills, but you can build your own to tailor AISEOME to your needs.
+This repository has been rebranded, but it is not ready to sell yet. Still to do:
 
-<img width="100%" alt="aiseome-keyword-research" src="docs/images/aiseome-keyword-research.png" />
+- **Name and trademark.** Confirm the name with a trademark search, then set it in `brand.config.json` (see [docs/REBRAND.md](./docs/REBRAND.md)).
+- **Legal pages.** `web/content/legal/terms-and-conditions.md` and `web/content/legal/privacy.md` are drafts. Have a lawyer write them for your company.
+- **Your own accounts.** DataForSEO (SEO data), Autumn and Stripe (billing and plans), Loops (email), PostHog (product analytics), Google OAuth (sign-in, Search Console, Analytics), Cloudflare (hosting), and optionally Context.dev, Cloro and Google Maps. Check DataForSEO's terms for reselling its data in a paid product.
+- **Pricing and plans.** The plans in `src/client/features/billing/subscribe-tiers.ts` and the prices on the website still follow upstream's ($10/month base plan, plus a markup on data costs). The higher tiers promise priority support, a Slack Connect channel and hands-on AI enablement.
+- **Artwork and screenshots.** The logos are placeholders from `scripts/rebrand/make-logos.mjs`. Website screenshots, the demo video and the docs image still show the upstream product.
+- **Website positioning.** The marketing site describes the product as open source and self-hostable from GitHub. That is only true if this repository is public.
 
-## Hosted Version
+## Development
 
-Try AISEOME for free on our website. If you want to support the project, a hosted subscription is $10/month.
-
-[aiseome.com](https://aiseome.com)
-
-## Why use AISEOME?
-
-- Best in class MCP and AI Skills.
-- Modern, simple UI.
-  - Focused workflows instead of a bloated, complex SEO suite.
-- No subscriptions.
-  - Bring your own DataForSEO API key and pay only for what you use.
-- Fork and vibe code your own custom tool.
-
-## Main SEO Workflows
-
-- Keyword research
-- Rank tracking
-- Competitor Insights
-- Backlinks
-- Site Audits
-- AI Visibility
-
-## AISEOME MCP & Agent Skills
-
-AISEOME exposes an MCP server so AI agents like Claude Code, OpenClaw, and Hermes can use your SEO data directly. Agent Skills are reusable workflows that guide your agent through SEO tasks using the MCP.
-
-- [Set up ChatGPT web or desktop](https://aiseome.com/docs/chatgpt) (works on Free and paid ChatGPT plans)
-- [Set up Codex](https://aiseome.com/docs/codex-plugin)
-- [Set up AISEOME MCP](https://aiseome.com/docs/mcp)
-- [Set up AISEOME Agent Skills](https://aiseome.com/docs/skills/setup)
-
-## Self-Hosting
-
-### Recommended: EveryApp
-
-EveryApp simplifies self hosting open source apps + personal software. It runs entirely in your Cloudflare account on their $5/month plan.
-
-It's also the company behind AISEOME. AISEOME actually started out because I was trying to do SEO for EveryApp. But, then people loved it so much that we paused EveryApp for a while. We've since relaunched it and think it's the best way to self host AISEOME.
-
-https://everyapp.com/docs/apps/aiseome
+See [docs/LOCAL_DEVELOPMENT.md](./docs/LOCAL_DEVELOPMENT.md). In short:
 
 ```bash
-npm install -g everyapp
-everyapp setup --domain apps.yourcompany.com
-everyapp install https://github.com/TayoAki/AISEOME
+pnpm install
+cp .env.example .env.local
+pnpm dev
 ```
 
-### DataForSEO API Key
+The app needs a DataForSEO API key for SEO data; see [docs/DATAFORSEO_API_KEY.md](./docs/DATAFORSEO_API_KEY.md). The marketing site is a separate app in `web/`.
 
-You need a DataForSEO API key to get SEO data, or a [treg](https://treg.to) account which also gives access to DataForSEO. See [`docs/DATAFORSEO_API_KEY.md`](./docs/DATAFORSEO_API_KEY.md).
+## Hosting
 
-### Other options
+The hosted service runs on Cloudflare in `AUTH_MODE=hosted`. Deployment is described in [docs/maintainers/production-deployment.md](./docs/maintainers/production-deployment.md). The self-hosting guides in `docs/` (Docker and Cloudflare) also still apply.
 
-AISEOME also supports two standalone self-hosting paths. Both use email and password accounts: the first visitor creates the admin account, teammates join from invitation links, and MCP clients (Claude, ChatGPT, Codex, Cursor) sign in with the same accounts.
+## Upstream updates
 
-- **Docker** - On your own server or computer, with a prebuilt image that is ready in seconds. Works with Compose-based platforms such as Coolify, Portainer and Dokploy. See [`docs/SELF_HOSTING_DOCKER.md`](./docs/SELF_HOSTING_DOCKER.md).
-  - Running the older single-container image? It keeps getting updates; [move to the new setup](./docs/SELF_HOSTING_DOCKER.md#move-from-the-old-docker-image) when you are ready, data included.
-- **Cloudflare** - Self host on Cloudflare, but not with EveryApp. See [`docs/SELF_HOSTING_CLOUDFLARE.md`](./docs/SELF_HOSTING_CLOUDFLARE.md).
+The `upstream` remote points at OpenSEO. To bring in its updates and re-apply the brand, follow [docs/REBRAND.md](./docs/REBRAND.md). <!-- rebrand:keep -->
 
-For security-conscious setups, two advanced options replace the accounts with your own network controls:
+## License
 
-- **Cloudflare Access** in front of the Cloudflare deploy, so Cloudflare checks every request before it reaches AISEOME. See [`docs/SELF_HOSTING_CLOUDFLARE.md`](./docs/SELF_HOSTING_CLOUDFLARE.md).
-- **No sign-in on Docker**, behind Tailscale, a private network or your own authenticating proxy. See [Without sign-in](./docs/SELF_HOSTING_DOCKER.md#without-sign-in-advanced).
-
-## Costs
-
-AISEOME needs a [DataForSEO](https://dataforseo.com/) API key so that you can get SEO data. You pay them directly when self hosting.
-
-See [aiseome.com/pricing](https://aiseome.com/pricing)
-
-When you self host, your costs will be slightly lower than the estimates on our website. The way the hosted service makes money is by charging 28% extra for every request we make to DataForSEO.
-
-## Local Development
-
-See [`docs/LOCAL_DEVELOPMENT.md`](./docs/LOCAL_DEVELOPMENT.md).
-
-## Contributing
-
-Creating clear issues is the best way to contribute.
-
-Read more here: [`.github/CONTRIBUTING.md`](./.github/CONTRIBUTING.md)
-
-We have this skill: `/simple-issue-description` which helps.
-
-```sh
-npx skills add TayoAki/AISEOME --skill simple-issue-description
-```
-
-## Community
-
-Join Discord to chat: [Discord](https://discord.gg/c9uGs3cFXr)
-
-Follow along for updates:
-
-- Follow on X: https://x.com/bensenescu
-- Sign up for the mailing list on our website: [aiseome.com](https://aiseome.com)
+MIT. The original copyright notice in [LICENSE](./LICENSE) must stay in this repository and in copies of the software. See [CREDITS.md](./CREDITS.md).

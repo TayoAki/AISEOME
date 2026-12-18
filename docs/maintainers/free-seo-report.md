@@ -22,7 +22,7 @@ are in `web/src/lib/seo-report/contract.ts`.
 
 - The page on aiseome.com.
 - A partner site whose origin is listed in `SEO_REPORT_PARTNER_ORIGINS`
-  (`web/wrangler.jsonc`, comma-separated). Today: `https://sfseo.dev`.
+  (`web/wrangler.jsonc`, comma-separated). Empty by default.
 
 A listed origin gets CORS headers and nothing else. Every limit applies to its
 requests exactly as to the page's. No cookies are read or set, so send the
@@ -94,7 +94,7 @@ Refused, nothing started and no email:
 | `site_not_found`     | DNS doesn't know the name.                                                       | 400  |
 | `removed`            | The site asked for no reports.                                                   | 403  |
 | `not_human`          | The Turnstile token is missing, used, expired or from another site.              | 403  |
-| `origin_not_allowed` | The request's `Origin` isn't aiseome.com or a listed partner.                     | 403  |
+| `origin_not_allowed` | The request's `Origin` isn't aiseome.com or a listed partner.                    | 403  |
 | `rate_limited`       | More than five submissions in a minute from this visitor.                        | 429  |
 | `email_limit`        | This mailbox already asked today. One a day.                                     | 429  |
 | `network_limit`      | This network already asked three times today.                                    | 429  |
@@ -407,13 +407,13 @@ pnpm exec wrangler tail aiseome-landing --format json --search seo_report_
 
 | #   | Do                                                                                                   | Good answer                                                                                                                                                                         |
 | --- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | `curl https://aiseome.com/api/seo-report`                                                             | `{"open":true}`. `false` means a secret is missing; the log names it                                                                                                                |
-| 2   | Ask for a report on a US site of ours at `https://aiseome.com/seo-report`                             | The page says to check the inbox. Within two minutes a `seo_report_written` line whose `countedUsd` and `chargedUsd` agree, no `seo_report_cost_mismatch` line, and the ready email |
+| 1   | `curl https://aiseome.com/api/seo-report`                                                            | `{"open":true}`. `false` means a secret is missing; the log names it                                                                                                                |
+| 2   | Ask for a report on a US site of ours at `https://aiseome.com/seo-report`                            | The page says to check the inbox. Within two minutes a `seo_report_written` line whose `countedUsd` and `chargedUsd` agree, no `seo_report_cost_mismatch` line, and the ready email |
 | 3   | Ask again at once with the same address and another site                                             | "That address has already asked for a report today." Nothing starts                                                                                                                 |
-| 4   | `curl -sI https://aiseome.com/seo-report/r/<token from the email>`                                    | `content-type: application/pdf`, `content-disposition: inline`, `x-robots-tag: noindex, nofollow` and `cache-control: private, no-store`                                            |
+| 4   | `curl -sI https://aiseome.com/seo-report/r/<token from the email>`                                   | `content-type: application/pdf`, `content-disposition: inline`, `x-robots-tag: noindex, nofollow` and `cache-control: private, no-store`                                            |
 | 5   | Open the link from the email in a browser                                                            | The PDF opens in the tab, and saving it gives a file named `seo-report-<site>.pdf`                                                                                                  |
 | 6   | Choose the United States for a site that serves only the United Kingdom                              | A `seo_report_failed` line with `side: "site"`, and the failure email naming the selected country.                                                                                  |
-| 7   | Submit from SF SEO's form, and from `https://www.aiseome.com/seo-report` if `www` doesn't redirect    | Both are taken. `not_human` means that hostname is missing from the Turnstile widget                                                                                                |
+| 7   | Submit from SF SEO's form, and from `https://www.aiseome.com/seo-report` if `www` doesn't redirect   | Both are taken. `not_human` means that hostname is missing from the Turnstile widget                                                                                                |
 | 8   | `pnpm exec wrangler workflows instances describe seo-report latest`                                  | The "write report" step succeeded once. In the dashboard's Workers observability, that invocation's CPU time is far under 30,000 ms                                                 |
 | 9   | Start a report, then run the deploy (`gh workflow run deploy-website.yml`) while it is being written | For that site, at most one `seo_report_written`, or one `seo_report_failed`. One email. Never two reports                                                                           |
 | 10  | Ask for a report on `127-0-0-1.nip.io`, a public name that resolves to a private address             | No report. The log's `calls` show `read_page` and nothing was read. This costs a few cents of model                                                                                 |

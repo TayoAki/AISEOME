@@ -55,15 +55,15 @@ desktop web app.
 
 ### Typography and geometry
 
-| Term                           | Here                                                                | Check                                                                                            |
-| ------------------------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Tabular figures                | Digits of equal width in columns and counters                       | Numbers in a column line up; a changing value does not jitter (`tabular-nums`)                   |
-| Baseline alignment             | Text side by side shares a baseline                                 | A number and its unit, a label and its value, sit on one line                                    |
+| Term                           | Here                                                                | Check                                                                                             |
+| ------------------------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Tabular figures                | Digits of equal width in columns and counters                       | Numbers in a column line up; a changing value does not jitter (`tabular-nums`)                    |
+| Baseline alignment             | Text side by side shares a baseline                                 | A number and its unit, a label and its value, sit on one line                                     |
 | Kerning                        | Spacing between letter pairs                                        | Domains read as domains: "aiseome.com", never "aiseomeso" (see the full-stop face in `optic.css`) |
-| Optical alignment              | Aligned to the eye, not the box                                     | Icons with text are centred on the cap height; a play or arrow icon is nudged to look centred    |
-| Optical centering              | A centred block looks centred                                       | Vertically centred content sits slightly above the true middle                                   |
-| Optical size / glyph overshoot | Round letters dip past the baseline; small text needs more tracking | Small caps-like labels are not tracked tight; 24px titles use -0.02em, 13px body 0               |
-| Dynamic type size              | Text grows with the user's settings                                 | Zoom to 200%: nothing clips, nothing overlaps                                                    |
+| Optical alignment              | Aligned to the eye, not the box                                     | Icons with text are centred on the cap height; a play or arrow icon is nudged to look centred     |
+| Optical centering              | A centred block looks centred                                       | Vertically centred content sits slightly above the true middle                                    |
+| Optical size / glyph overshoot | Round letters dip past the baseline; small text needs more tracking | Small caps-like labels are not tracked tight; 24px titles use -0.02em, 13px body 0                |
+| Dynamic type size              | Text grows with the user's settings                                 | Zoom to 200%: nothing clips, nothing overlaps                                                     |
 
 ### Navigation and information
 

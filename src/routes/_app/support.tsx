@@ -1,18 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  ArrowUpRightIcon,
-  GithubLogoIcon,
-  EnvelopeSimpleIcon,
-  ChatsIcon,
-} from "@phosphor-icons/react";
+import { ArrowUpRightIcon, EnvelopeSimpleIcon } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import { CopyButton, Panel } from "@/client/components/optic";
 import { WorkspacePage } from "@/client/features/settings/optic/layout";
 import { SUPPORT_EMAIL } from "@/client/lib/support";
 import { pageHead } from "@/client/lib/pageHead";
-
-const DISCORD_URL = "https://discord.gg/c9uGs3cFXr";
-const GITHUB_URL = "https://github.com/TayoAki/AISEOME";
 
 export const Route = createFileRoute("/_app/support")({
   head: () => pageHead("Help & Community"),
@@ -38,20 +30,6 @@ function SupportPage() {
               size="md"
             />
           }
-        />
-        <Channel
-          icon={<ChatsIcon aria-hidden />}
-          title="Discord"
-          description="Ask for help, share ideas and learn from the community."
-          href={DISCORD_URL}
-          cta="Join the Discord"
-        />
-        <Channel
-          icon={<GithubLogoIcon aria-hidden />}
-          title="GitHub Issues"
-          description="Report bugs or request features on GitHub."
-          href={`${GITHUB_URL}/issues`}
-          cta="Open an issue"
         />
       </div>
     </WorkspacePage>

@@ -36,14 +36,14 @@ describe("DataForSEO answer evidence", () => {
   it("removes NUL characters, which Postgres text columns reject", () => {
     const result = parseDataforseoAnswer(
       {
-        markdown: "Open\0SEO",
-        sources: [{ url: "https://aiseome.com/", title: "Open\0SEO" }],
+        markdown: "Rank\0Tracker",
+        sources: [{ url: "https://aiseome.com/", title: "Rank\0Tracker" }],
       },
       "chatgpt",
     );
     expect(result).toMatchObject({
-      answerMarkdown: "AISEOME",
-      citations: [{ title: "AISEOME" }],
+      answerMarkdown: "RankTracker",
+      citations: [{ title: "RankTracker" }],
     });
   });
 

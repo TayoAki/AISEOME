@@ -266,9 +266,7 @@ describe("public report sharing", () => {
 
     const published = await setSharing(true);
     const shareUrl = published.structuredContent.shareUrl;
-    expect(shareUrl).toMatch(
-      /^https:\/\/aiseome\.test\/s\/[A-Za-z0-9_-]{32}$/,
-    );
+    expect(shareUrl).toMatch(/^https:\/\/aiseome\.test\/s\/[A-Za-z0-9_-]{32}$/);
     expect(textContent(published)).toContain(shareUrl!);
     expect(mocks.captureServerEvent).toHaveBeenCalledWith(
       expect.objectContaining({

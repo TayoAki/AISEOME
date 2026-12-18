@@ -115,10 +115,10 @@ describe("AI answer collection", () => {
       status: "completed",
       result: {
         markdown:
-          "Try **Ahrefs** or AISEOME [1](https://aiseome.com/pricing?utm_source=chatgpt)",
+          "Try **Ahrefs** or AISEOME [1](https://aiseome.com/plans?utm_source=chatgpt)",
         sources: [
           {
-            url: "https://aiseome.com/pricing?utm_source=chatgpt",
+            url: "https://aiseome.com/plans?utm_source=chatgpt",
             title: "Pricing",
           },
         ],
@@ -133,7 +133,7 @@ describe("AI answer collection", () => {
     });
     const evidence = await repo.getEvidence(["answer-0"]);
     expect(evidence.sources).toMatchObject([
-      { url: "https://aiseome.com/pricing", domain: "aiseome.com", position: 1 },
+      { url: "https://aiseome.com/plans", domain: "aiseome.com", position: 1 },
     ]);
     expect(evidence.matches).toEqual(
       expect.arrayContaining([

@@ -318,7 +318,9 @@ describe("AISEOME OAuth provider configuration", () => {
     );
     await dispatch(provider, new Request("https://app.aiseome.com/health"));
     const response = await invokeDefaultHandler(
-      new Request("https://app.aiseome.com/api/oauth/guest", { method: "POST" }),
+      new Request("https://app.aiseome.com/api/oauth/guest", {
+        method: "POST",
+      }),
       {},
     );
     expect(response.status).toBe(404);
@@ -329,7 +331,9 @@ describe("AISEOME OAuth provider configuration", () => {
     await dispatch(provider, new Request("https://app.aiseome.com/health"));
     const authorize = async (query: string, clientId = "client-1") => {
       const response = await invokeDefaultHandler(
-        new Request(`https://app.aiseome.com/api/auth/oauth2/authorize${query}`),
+        new Request(
+          `https://app.aiseome.com/api/auth/oauth2/authorize${query}`,
+        ),
         {
           OAUTH_PROVIDER: {
             parseAuthRequest: () =>

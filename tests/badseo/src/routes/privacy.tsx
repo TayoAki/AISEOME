@@ -27,10 +27,10 @@ function PrivacyPage() {
 
         <h2>Who operates this site</h2>
         <p>
-          badseo.dev is operated by Every App, Inc. as a public test site for
-          AISEOME. The site has no accounts, forms, purchases, or user-submitted
-          content. Privacy questions and requests can be sent to{" "}
-          <a href="mailto:ben@aiseome.com">ben@aiseome.com</a>.
+          badseo.dev is a public test site for AISEOME. The site has no
+          accounts, forms, purchases, or user-submitted content. Privacy
+          questions and requests can be sent to{" "}
+          <a href="mailto:support@aiseome.com">support@aiseome.com</a>.
         </p>
 
         <h2>Plausible Analytics</h2>

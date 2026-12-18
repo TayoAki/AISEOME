@@ -111,7 +111,9 @@ describe("DashboardSetupAction skills step", () => {
       const $ = renderSkillsStep({ webChats, domain: null });
       expect($("a[target='_blank']")).toHaveLength(0);
       expect($.text()).toContain("Copy prompt");
-      expect($("pre").text()).toContain("https://aiseome.com/docs/skills/setup");
+      expect($("pre").text()).toContain(
+        "https://aiseome.com/docs/skills/setup",
+      );
     },
   );
 });

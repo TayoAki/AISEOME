@@ -12,7 +12,7 @@
 | Context.dev (rendered audits)      | `CONTEXT_API_KEY` on the deployment                               | The gateway holds it, as for DataForSEO; optional, audits run unrendered without it                                                                         |
 | OpenRouter                         | `OPENROUTER_API_KEY` on the deployment                            | The gateway's AI proxy holds it                                                                                                                             |
 | Search Console and Analytics       | AISEOME's own Google client                                       | The gateway holds the Google client; each member connects Google from AISEOME, and reads go through the gateway's proxy. AISEOME's own callbacks answer 404 |
-| Site-audit engine                  | The `aiseome-audit` Worker                                       | The app's helper Worker, `<app worker>--audit`                                                                                                              |
+| Site-audit engine                  | The `aiseome-audit` Worker                                        | The app's helper Worker, `<app worker>--audit`                                                                                                              |
 | Billing, Turnstile, Loops, PostHog | Off (hosted only)                                                 | Off; the gateway meters provider calls and will bill them                                                                                                   |
 
 ## One shape

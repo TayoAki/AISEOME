@@ -14,6 +14,7 @@ web/public/blog/
 web/src/routes/_marketing/about.tsx
 web/content/marketing/about.mdx
 web/public/images/ben-founder.jpg
+web/public/images/about/
 web/src/routes/_marketing/careers/
 web/src/routes/_marketing/roadmap.tsx
 web/src/routes/_marketing/partner-terms.tsx
@@ -22,3 +23,10 @@ web/content/legal/partner-terms.md
 # Social proof that belongs to upstream: customer photos and the YC badge.
 web/public/avatars/
 web/public/y-combinator.svg
+
+# Upstream's search-engine ownership key for their own domain (IndexNow).
+web/public/a1fb3b2efc2b4ca09727f0b22dfbab36.txt
+
+# Upstream's product demo video and poster (they show the upstream brand).
+web/public/demo.mp4
+web/public/demo-poster.webp

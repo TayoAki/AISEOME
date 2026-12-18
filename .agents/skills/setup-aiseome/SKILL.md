@@ -17,7 +17,7 @@ Set up AISEOME in this agent. Do what you can; guide me through anything that ne
 
 If I pasted this into a regular ChatGPT conversation (web or desktop app, not Codex), you cannot install AISEOME from here. Don't run commands or edit files. Instead, give me these steps and stop:
 
-1. Open the [AISEOME plugin for ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6abddd2c7e4c819191f1398c4bd8e9b3) and select **Install plugin**.
+1. Open the [AISEOME plugin for ChatGPT](https://aiseome.com/docs/chatgpt#custom-connection) and select **Install plugin**.
 2. Sign in to AISEOME and approve the connection.
 3. Start a new chat, select AISEOME from the **+** menu, and send: "Use AISEOME to check my connection and list my projects."
 
@@ -29,7 +29,7 @@ The official plugin bundles MCP + SEO skills, with AISEOME namespacing and share
 
 - **Codex:** follow the [plugin guide](https://aiseome.com/docs/codex-plugin).
 - **Claude Code:** follow the [plugin guide](https://aiseome.com/docs/claude-code-plugin).
-- **Claude Cowork, the Claude desktop app, or claude.ai:** you cannot install plugins from this chat, so don't run commands. Tell me to open **Customize** (in Cowork, the **Cowork** tab first) → **Plugins** → **+** or **Add** → **Add marketplace** → **Add from a repository**, enter `https://github.com/TayoAki/AISEOME`, and install **AISEOME**. Then I start a new task and type `/` to check that AISEOME skills appear. If I already have a custom AISEOME connector, have me remove it once the plugin signs in. Plugins need a paid plan, and the plugin connects only to hosted AISEOME. On Free, skip it: have me add the [AISEOME connector](https://claude.ai/directory/connectors/aiseome) from Claude's directory (or search for AISEOME under **Customize → Connectors**) and upload the [public skills](https://aiseome.com/docs/skills/setup) in **Customize → Skills**. If `https://app.aiseome.com/mcp` is not on aiseome.com (self-hosted), skip it too: have me add that endpoint under **Customize → Connectors** → **Add custom connector** and upload the public skills the same way. Then continue at step 5.
+- **Claude Cowork, the Claude desktop app, or claude.ai:** you cannot install plugins from this chat, so don't run commands. Tell me to open **Customize** (in Cowork, the **Cowork** tab first) → **Plugins** → **+** or **Add** → **Add marketplace** → **Add from a repository**, enter `https://github.com/TayoAki/AISEOME`, and install **AISEOME**. Then I start a new task and type `/` to check that AISEOME skills appear. If I already have a custom AISEOME connector, have me remove it once the plugin signs in. Plugins need a paid plan, and the plugin connects only to hosted AISEOME. On Free, skip it: have me add the [AISEOME connector](https://aiseome.com/docs/claude-code-plugin#custom-connector) from Claude's directory (or search for AISEOME under **Customize → Connectors**) and upload the [public skills](https://aiseome.com/docs/skills/setup) in **Customize → Skills**. If `https://app.aiseome.com/mcp` is not on aiseome.com (self-hosted), skip it too: have me add that endpoint under **Customize → Connectors** → **Add custom connector** and upload the public skills the same way. Then continue at step 5.
 - **Other agents:** verify plugin compatibility in their current documentation.
 - Check the installed client's help before running commands.
 
