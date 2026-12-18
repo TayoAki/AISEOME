@@ -14,7 +14,7 @@ const BLOG_CONTENT_DIR = join(__dirname, "../content/blogs");
 const DOCS_CONTENT_DIR = join(__dirname, "../content/docs");
 const LIBRARY_ROUTES_DIR = join(__dirname, "../src/routes/_marketing/library");
 
-const DEFAULT_SITE_URL = "https://yourbrand.example";
+const DEFAULT_SITE_URL = "https://hiresheblyseo.example";
 const SITE_URL = (process.env.SITE_URL ?? DEFAULT_SITE_URL).replace(/\/+$/, "");
 
 const STATIC_PATHS = [
@@ -27,7 +27,7 @@ const STATIC_PATHS = [
   "/features/mcp",
   "/tools",
   "/open-source-seo",
-  "/why-yourbrand",
+  "/why-hiresheblyseo",
   "/google-search-console-mcp",
   "/keyword-research-mcp",
   "/semrush-alternative",
@@ -35,7 +35,7 @@ const STATIC_PATHS = [
   "/ahrefs-alternative",
   "/ahrefs-pricing",
   "/ahrefs-free-trial",
-  "/yourbrand-vs-dataforseo",
+  "/hiresheblyseo-vs-dataforseo",
   "/support",
   ...Object.values(FEATURE_PAGE_SLUGS).map((slug) => `/features/${slug}`),
   ...Object.values(FREE_TOOL_PATHS),

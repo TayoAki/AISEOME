@@ -25,13 +25,13 @@ describe("mcpResponse", () => {
       text: "hi",
       structuredContent: {},
       meta: {
-        url: "https://app.yourbrand.example",
+        url: "https://app.hiresheblyseo.example",
         creditsCharged: 0,
         projectId: undefined,
       },
     });
     expect(result._meta).toEqual({
-      url: "https://app.yourbrand.example",
+      url: "https://app.hiresheblyseo.example",
       creditsCharged: 0,
     });
 
@@ -46,7 +46,7 @@ describe("mcpResponse", () => {
 
   it("mirrors metadata into structuredContent for clients that hide _meta", () => {
     const meta = {
-      url: "https://app.yourbrand.example/p/1",
+      url: "https://app.hiresheblyseo.example/p/1",
       creditsRemaining: 100,
     };
 

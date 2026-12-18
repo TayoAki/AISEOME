@@ -322,8 +322,8 @@ describe("company, people, styleguide, and web answer tools", () => {
     mocks.contextFetch.mockResolvedValue(
       contextResponse({
         partial: false,
-        json_content: { tools: [{ name: "YourBrand", price: "$10/mo" }] },
-        sources: ["https://yourbrand.example/pricing"],
+        json_content: { tools: [{ name: "HireSheblySEO", price: "$10/mo" }] },
+        sources: ["https://hiresheblyseo.example/pricing"],
         key_metadata: { credits_consumed: 10 },
       }),
     );
@@ -331,9 +331,9 @@ describe("company, people, styleguide, and web answer tools", () => {
     const result = await researchWebTool.handler(
       {
         projectId: "project_1",
-        task: "Compare YourBrand pricing",
+        task: "Compare HireSheblySEO pricing",
         jsonFormat: { tools: [{ name: "", price: "" }] },
-        sources: ["yourbrand.example"],
+        sources: ["hiresheblyseo.example"],
       },
       toolContext,
     );
@@ -345,15 +345,15 @@ describe("company, people, styleguide, and web answer tools", () => {
       }),
     );
     expect(sentBody()).toMatchObject({
-      task: "Compare YourBrand pricing",
+      task: "Compare HireSheblySEO pricing",
       mode: "fast",
       json_format: { tools: [{ name: "", price: "" }] },
-      controls: { sources: ["yourbrand.example"] },
+      controls: { sources: ["hiresheblyseo.example"] },
       tags: ["org_123"],
     });
     expect(result.structuredContent).toMatchObject({
-      answer: { tools: [{ name: "YourBrand", price: "$10/mo" }] },
-      sources: ["https://yourbrand.example/pricing"],
+      answer: { tools: [{ name: "HireSheblySEO", price: "$10/mo" }] },
+      sources: ["https://hiresheblyseo.example/pricing"],
     });
   });
 });

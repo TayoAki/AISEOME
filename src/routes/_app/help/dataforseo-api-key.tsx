@@ -40,11 +40,11 @@ function DataforseoApiKeyHelpPage() {
       title="Set up your DataForSEO API key"
       intro={
         <>
-          YourBrand needs the <code>DATAFORSEO_API_KEY</code> secret before
+          HireSheblySEO needs the <code>DATAFORSEO_API_KEY</code> secret before
           keyword, domain, and SEO data workflows can run.
         </>
       }
-      everyAppIntro="YourBrand's keyword, domain, backlink and rank data comes from DataForSEO. On Every App the gateway holds the key once, for every app."
+      everyAppIntro="HireSheblySEO's keyword, domain, backlink and rank data comes from DataForSEO. On Every App the gateway holds the key once, for every app."
       secretName="DATAFORSEO_API_KEY"
       steps={
         <>
@@ -65,7 +65,7 @@ function DataforseoApiKeyHelpPage() {
             the value:
             <CommandBlock command="pnpm everyapp secret set DATAFORSEO_API_KEY" />
           </li>
-          <li>Reload YourBrand: it uses the key on its next request.</li>
+          <li>Reload HireSheblySEO: it uses the key on its next request.</li>
           <li>
             No DataForSEO account? Create a team at{" "}
             <a

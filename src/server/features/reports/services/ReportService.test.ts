@@ -303,7 +303,7 @@ describe("sharing", () => {
     vi.mocked(usesBetterAuthServer).mockResolvedValue(false);
 
     await expect(share()).rejects.toThrow(
-      "Sharing is only available on hosted YourBrand.",
+      "Sharing is only available on hosted HireSheblySEO.",
     );
     expect(mocks.setShareToken).not.toHaveBeenCalled();
     expect(mocks.getReport).not.toHaveBeenCalled();

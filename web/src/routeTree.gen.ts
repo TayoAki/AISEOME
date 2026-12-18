@@ -26,6 +26,7 @@ import { Route as MarketingCompetitorAnalysisRouteImport } from './routes/_marke
 import { Route as MarketingCompetitorKeywordFinderRouteImport } from './routes/_marketing/competitor-keyword-finder'
 import { Route as MarketingDomainAgeCheckerRouteImport } from './routes/_marketing/domain-age-checker'
 import { Route as MarketingGoogleSearchConsoleMcpRouteImport } from './routes/_marketing/google-search-console-mcp'
+import { Route as MarketingHiresheblyseoVsDataforseoRouteImport } from './routes/_marketing/hiresheblyseo-vs-dataforseo'
 import { Route as MarketingKeywordGeneratorRouteImport } from './routes/_marketing/keyword-generator'
 import { Route as MarketingKeywordResearchMcpRouteImport } from './routes/_marketing/keyword-research-mcp'
 import { Route as MarketingOpenSourceSeoRouteImport } from './routes/_marketing/open-source-seo'
@@ -40,8 +41,7 @@ import { Route as MarketingSupportRouteImport } from './routes/_marketing/suppor
 import { Route as MarketingTermsAndConditionsRouteImport } from './routes/_marketing/terms-and-conditions'
 import { Route as MarketingToolsRouteImport } from './routes/_marketing/tools'
 import { Route as MarketingWebsiteTrafficCheckerRouteImport } from './routes/_marketing/website-traffic-checker'
-import { Route as MarketingWhyYourbrandRouteImport } from './routes/_marketing/why-yourbrand'
-import { Route as MarketingYourbrandVsDataforseoRouteImport } from './routes/_marketing/yourbrand-vs-dataforseo'
+import { Route as MarketingWhyHiresheblyseoRouteImport } from './routes/_marketing/why-hiresheblyseo'
 import { Route as ApiBacklinkCheckRouteImport } from './routes/api/backlink-check'
 import { Route as ApiCompetitorAnalysisRouteImport } from './routes/api/competitor-analysis'
 import { Route as ApiCompetitorKeywordFinderRouteImport } from './routes/api/competitor-keyword-finder'
@@ -206,6 +206,12 @@ const MarketingGoogleSearchConsoleMcpRoute =
     path: '/google-search-console-mcp',
     getParentRoute: () => MarketingRoute,
   } as any)
+const MarketingHiresheblyseoVsDataforseoRoute =
+  MarketingHiresheblyseoVsDataforseoRouteImport.update({
+    id: '/hiresheblyseo-vs-dataforseo',
+    path: '/hiresheblyseo-vs-dataforseo',
+    getParentRoute: () => MarketingRoute,
+  } as any)
 const MarketingKeywordGeneratorRoute =
   MarketingKeywordGeneratorRouteImport.update({
     id: '/keyword-generator',
@@ -282,15 +288,10 @@ const MarketingWebsiteTrafficCheckerRoute =
     path: '/website-traffic-checker',
     getParentRoute: () => MarketingRoute,
   } as any)
-const MarketingWhyYourbrandRoute = MarketingWhyYourbrandRouteImport.update({
-  id: '/why-yourbrand',
-  path: '/why-yourbrand',
-  getParentRoute: () => MarketingRoute,
-} as any)
-const MarketingYourbrandVsDataforseoRoute =
-  MarketingYourbrandVsDataforseoRouteImport.update({
-    id: '/yourbrand-vs-dataforseo',
-    path: '/yourbrand-vs-dataforseo',
+const MarketingWhyHiresheblyseoRoute =
+  MarketingWhyHiresheblyseoRouteImport.update({
+    id: '/why-hiresheblyseo',
+    path: '/why-hiresheblyseo',
     getParentRoute: () => MarketingRoute,
   } as any)
 const ApiBacklinkCheckRoute = ApiBacklinkCheckRouteImport.update({
@@ -715,6 +716,7 @@ export interface FileRoutesByFullPath {
   '/competitor-keyword-finder': typeof MarketingCompetitorKeywordFinderRoute
   '/domain-age-checker': typeof MarketingDomainAgeCheckerRoute
   '/google-search-console-mcp': typeof MarketingGoogleSearchConsoleMcpRoute
+  '/hiresheblyseo-vs-dataforseo': typeof MarketingHiresheblyseoVsDataforseoRoute
   '/keyword-generator': typeof MarketingKeywordGeneratorRoute
   '/keyword-research-mcp': typeof MarketingKeywordResearchMcpRoute
   '/open-source-seo': typeof MarketingOpenSourceSeoRoute
@@ -729,8 +731,7 @@ export interface FileRoutesByFullPath {
   '/terms-and-conditions': typeof MarketingTermsAndConditionsRoute
   '/tools': typeof MarketingToolsRoute
   '/website-traffic-checker': typeof MarketingWebsiteTrafficCheckerRoute
-  '/why-yourbrand': typeof MarketingWhyYourbrandRoute
-  '/yourbrand-vs-dataforseo': typeof MarketingYourbrandVsDataforseoRoute
+  '/why-hiresheblyseo': typeof MarketingWhyHiresheblyseoRoute
   '/api/backlink-check': typeof ApiBacklinkCheckRoute
   '/api/competitor-analysis': typeof ApiCompetitorAnalysisRoute
   '/api/competitor-keyword-finder': typeof ApiCompetitorKeywordFinderRoute
@@ -818,6 +819,7 @@ export interface FileRoutesByTo {
   '/competitor-keyword-finder': typeof MarketingCompetitorKeywordFinderRoute
   '/domain-age-checker': typeof MarketingDomainAgeCheckerRoute
   '/google-search-console-mcp': typeof MarketingGoogleSearchConsoleMcpRoute
+  '/hiresheblyseo-vs-dataforseo': typeof MarketingHiresheblyseoVsDataforseoRoute
   '/keyword-generator': typeof MarketingKeywordGeneratorRoute
   '/keyword-research-mcp': typeof MarketingKeywordResearchMcpRoute
   '/open-source-seo': typeof MarketingOpenSourceSeoRoute
@@ -832,8 +834,7 @@ export interface FileRoutesByTo {
   '/terms-and-conditions': typeof MarketingTermsAndConditionsRoute
   '/tools': typeof MarketingToolsRoute
   '/website-traffic-checker': typeof MarketingWebsiteTrafficCheckerRoute
-  '/why-yourbrand': typeof MarketingWhyYourbrandRoute
-  '/yourbrand-vs-dataforseo': typeof MarketingYourbrandVsDataforseoRoute
+  '/why-hiresheblyseo': typeof MarketingWhyHiresheblyseoRoute
   '/api/backlink-check': typeof ApiBacklinkCheckRoute
   '/api/competitor-analysis': typeof ApiCompetitorAnalysisRoute
   '/api/competitor-keyword-finder': typeof ApiCompetitorKeywordFinderRoute
@@ -924,6 +925,7 @@ export interface FileRoutesById {
   '/_marketing/competitor-keyword-finder': typeof MarketingCompetitorKeywordFinderRoute
   '/_marketing/domain-age-checker': typeof MarketingDomainAgeCheckerRoute
   '/_marketing/google-search-console-mcp': typeof MarketingGoogleSearchConsoleMcpRoute
+  '/_marketing/hiresheblyseo-vs-dataforseo': typeof MarketingHiresheblyseoVsDataforseoRoute
   '/_marketing/keyword-generator': typeof MarketingKeywordGeneratorRoute
   '/_marketing/keyword-research-mcp': typeof MarketingKeywordResearchMcpRoute
   '/_marketing/open-source-seo': typeof MarketingOpenSourceSeoRoute
@@ -938,8 +940,7 @@ export interface FileRoutesById {
   '/_marketing/terms-and-conditions': typeof MarketingTermsAndConditionsRoute
   '/_marketing/tools': typeof MarketingToolsRoute
   '/_marketing/website-traffic-checker': typeof MarketingWebsiteTrafficCheckerRoute
-  '/_marketing/why-yourbrand': typeof MarketingWhyYourbrandRoute
-  '/_marketing/yourbrand-vs-dataforseo': typeof MarketingYourbrandVsDataforseoRoute
+  '/_marketing/why-hiresheblyseo': typeof MarketingWhyHiresheblyseoRoute
   '/api/backlink-check': typeof ApiBacklinkCheckRoute
   '/api/competitor-analysis': typeof ApiCompetitorAnalysisRoute
   '/api/competitor-keyword-finder': typeof ApiCompetitorKeywordFinderRoute
@@ -1031,6 +1032,7 @@ export interface FileRouteTypes {
     | '/competitor-keyword-finder'
     | '/domain-age-checker'
     | '/google-search-console-mcp'
+    | '/hiresheblyseo-vs-dataforseo'
     | '/keyword-generator'
     | '/keyword-research-mcp'
     | '/open-source-seo'
@@ -1045,8 +1047,7 @@ export interface FileRouteTypes {
     | '/terms-and-conditions'
     | '/tools'
     | '/website-traffic-checker'
-    | '/why-yourbrand'
-    | '/yourbrand-vs-dataforseo'
+    | '/why-hiresheblyseo'
     | '/api/backlink-check'
     | '/api/competitor-analysis'
     | '/api/competitor-keyword-finder'
@@ -1134,6 +1135,7 @@ export interface FileRouteTypes {
     | '/competitor-keyword-finder'
     | '/domain-age-checker'
     | '/google-search-console-mcp'
+    | '/hiresheblyseo-vs-dataforseo'
     | '/keyword-generator'
     | '/keyword-research-mcp'
     | '/open-source-seo'
@@ -1148,8 +1150,7 @@ export interface FileRouteTypes {
     | '/terms-and-conditions'
     | '/tools'
     | '/website-traffic-checker'
-    | '/why-yourbrand'
-    | '/yourbrand-vs-dataforseo'
+    | '/why-hiresheblyseo'
     | '/api/backlink-check'
     | '/api/competitor-analysis'
     | '/api/competitor-keyword-finder'
@@ -1239,6 +1240,7 @@ export interface FileRouteTypes {
     | '/_marketing/competitor-keyword-finder'
     | '/_marketing/domain-age-checker'
     | '/_marketing/google-search-console-mcp'
+    | '/_marketing/hiresheblyseo-vs-dataforseo'
     | '/_marketing/keyword-generator'
     | '/_marketing/keyword-research-mcp'
     | '/_marketing/open-source-seo'
@@ -1253,8 +1255,7 @@ export interface FileRouteTypes {
     | '/_marketing/terms-and-conditions'
     | '/_marketing/tools'
     | '/_marketing/website-traffic-checker'
-    | '/_marketing/why-yourbrand'
-    | '/_marketing/yourbrand-vs-dataforseo'
+    | '/_marketing/why-hiresheblyseo'
     | '/api/backlink-check'
     | '/api/competitor-analysis'
     | '/api/competitor-keyword-finder'
@@ -1480,6 +1481,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketingGoogleSearchConsoleMcpRouteImport
       parentRoute: typeof MarketingRoute
     }
+    '/_marketing/hiresheblyseo-vs-dataforseo': {
+      id: '/_marketing/hiresheblyseo-vs-dataforseo'
+      path: '/hiresheblyseo-vs-dataforseo'
+      fullPath: '/hiresheblyseo-vs-dataforseo'
+      preLoaderRoute: typeof MarketingHiresheblyseoVsDataforseoRouteImport
+      parentRoute: typeof MarketingRoute
+    }
     '/_marketing/keyword-generator': {
       id: '/_marketing/keyword-generator'
       path: '/keyword-generator'
@@ -1578,18 +1586,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketingWebsiteTrafficCheckerRouteImport
       parentRoute: typeof MarketingRoute
     }
-    '/_marketing/why-yourbrand': {
-      id: '/_marketing/why-yourbrand'
-      path: '/why-yourbrand'
-      fullPath: '/why-yourbrand'
-      preLoaderRoute: typeof MarketingWhyYourbrandRouteImport
-      parentRoute: typeof MarketingRoute
-    }
-    '/_marketing/yourbrand-vs-dataforseo': {
-      id: '/_marketing/yourbrand-vs-dataforseo'
-      path: '/yourbrand-vs-dataforseo'
-      fullPath: '/yourbrand-vs-dataforseo'
-      preLoaderRoute: typeof MarketingYourbrandVsDataforseoRouteImport
+    '/_marketing/why-hiresheblyseo': {
+      id: '/_marketing/why-hiresheblyseo'
+      path: '/why-hiresheblyseo'
+      fullPath: '/why-hiresheblyseo'
+      preLoaderRoute: typeof MarketingWhyHiresheblyseoRouteImport
       parentRoute: typeof MarketingRoute
     }
     '/api/backlink-check': {
@@ -2117,6 +2118,7 @@ interface MarketingRouteChildren {
   MarketingCompetitorKeywordFinderRoute: typeof MarketingCompetitorKeywordFinderRoute
   MarketingDomainAgeCheckerRoute: typeof MarketingDomainAgeCheckerRoute
   MarketingGoogleSearchConsoleMcpRoute: typeof MarketingGoogleSearchConsoleMcpRoute
+  MarketingHiresheblyseoVsDataforseoRoute: typeof MarketingHiresheblyseoVsDataforseoRoute
   MarketingKeywordGeneratorRoute: typeof MarketingKeywordGeneratorRoute
   MarketingKeywordResearchMcpRoute: typeof MarketingKeywordResearchMcpRoute
   MarketingOpenSourceSeoRoute: typeof MarketingOpenSourceSeoRoute
@@ -2131,8 +2133,7 @@ interface MarketingRouteChildren {
   MarketingTermsAndConditionsRoute: typeof MarketingTermsAndConditionsRoute
   MarketingToolsRoute: typeof MarketingToolsRoute
   MarketingWebsiteTrafficCheckerRoute: typeof MarketingWebsiteTrafficCheckerRoute
-  MarketingWhyYourbrandRoute: typeof MarketingWhyYourbrandRoute
-  MarketingYourbrandVsDataforseoRoute: typeof MarketingYourbrandVsDataforseoRoute
+  MarketingWhyHiresheblyseoRoute: typeof MarketingWhyHiresheblyseoRoute
   MarketingIndexRoute: typeof MarketingIndexRoute
   MarketingFeaturesAiBrandVisibilityRoute: typeof MarketingFeaturesAiBrandVisibilityRoute
   MarketingFeaturesAiSearchPromptsRoute: typeof MarketingFeaturesAiSearchPromptsRoute
@@ -2192,6 +2193,8 @@ const MarketingRouteChildren: MarketingRouteChildren = {
   MarketingCompetitorKeywordFinderRoute: MarketingCompetitorKeywordFinderRoute,
   MarketingDomainAgeCheckerRoute: MarketingDomainAgeCheckerRoute,
   MarketingGoogleSearchConsoleMcpRoute: MarketingGoogleSearchConsoleMcpRoute,
+  MarketingHiresheblyseoVsDataforseoRoute:
+    MarketingHiresheblyseoVsDataforseoRoute,
   MarketingKeywordGeneratorRoute: MarketingKeywordGeneratorRoute,
   MarketingKeywordResearchMcpRoute: MarketingKeywordResearchMcpRoute,
   MarketingOpenSourceSeoRoute: MarketingOpenSourceSeoRoute,
@@ -2206,8 +2209,7 @@ const MarketingRouteChildren: MarketingRouteChildren = {
   MarketingTermsAndConditionsRoute: MarketingTermsAndConditionsRoute,
   MarketingToolsRoute: MarketingToolsRoute,
   MarketingWebsiteTrafficCheckerRoute: MarketingWebsiteTrafficCheckerRoute,
-  MarketingWhyYourbrandRoute: MarketingWhyYourbrandRoute,
-  MarketingYourbrandVsDataforseoRoute: MarketingYourbrandVsDataforseoRoute,
+  MarketingWhyHiresheblyseoRoute: MarketingWhyHiresheblyseoRoute,
   MarketingIndexRoute: MarketingIndexRoute,
   MarketingFeaturesAiBrandVisibilityRoute:
     MarketingFeaturesAiBrandVisibilityRoute,

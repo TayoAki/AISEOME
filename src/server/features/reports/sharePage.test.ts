@@ -48,7 +48,7 @@ describe("renderSharePage", () => {
       `<iframe src="/s/${TOKEN}/raw" sandbox="${REPORT_IFRAME_SANDBOX}"`,
     );
     expect(html).toContain(
-      "<title>badseo.dev &lt;SEO&gt; audit - YourBrand</title>",
+      "<title>badseo.dev &lt;SEO&gt; audit - HireSheblySEO</title>",
     );
     expect(html).toContain(
       '<meta property="og:description" content="Fix the &quot;titles&quot; first."/>',
@@ -62,10 +62,10 @@ describe("renderSharePage", () => {
     expect($('meta[property="og:image"]').attr("content")).toBe(imageUrl);
     expect($('meta[name="twitter:image"]').attr("content")).toBe(imageUrl);
     expect($('meta[property="og:image:alt"]').attr("content")).toBe(
-      `${SHARED_REPORT.title} - YourBrand`,
+      `${SHARED_REPORT.title} - HireSheblySEO`,
     );
     expect($('meta[name="twitter:image:alt"]').attr("content")).toBe(
-      `${SHARED_REPORT.title} - YourBrand`,
+      `${SHARED_REPORT.title} - HireSheblySEO`,
     );
     // The Share button's script is inline, so the policy only runs it by nonce.
     expect($("script").attr("nonce")).toBe(NONCE);

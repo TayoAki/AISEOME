@@ -1,8 +1,8 @@
-# YourBrand
+# HireSheblySEO
 
 SEO research for you and your AI agent: keyword research, rank tracking, competitor insights, backlinks, site audits and AI visibility, in a web app and an MCP server that Claude, ChatGPT, Codex and Cursor can use.
 
-YourBrand is built on [OpenSEO](https://github.com/every-app/open-seo), which is open source under the MIT License. See [CREDITS.md](./CREDITS.md). <!-- rebrand:keep -->
+HireSheblySEO is built on [OpenSEO](https://github.com/every-app/open-seo), which is open source under the MIT License. See [CREDITS.md](./CREDITS.md). <!-- rebrand:keep -->
 
 ## Before launch
 

@@ -2,7 +2,7 @@
 // Screenshot a set of app states at several widths and both themes.
 //
 //   node .agents/skills/design-pass/scripts/shoot.mjs --set .agents/skills/design-pass/scripts/sets/onboarding.mjs \
-//     --base http://localhost:3151 --out ~/.cache/yourbrand-design/r1 \
+//     --base http://localhost:3151 --out ~/.cache/hiresheblyseo-design/r1 \
 //     [--only name,name] [--widths 1280,390] [--themes dark,light] [--scale 2]
 //     [--project id] [--prefix empty-] [--storage state.json]
 //

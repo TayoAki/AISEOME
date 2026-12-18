@@ -4,8 +4,10 @@ import { z } from "zod";
 import { createKvFake } from "./oauth-kv-test-support";
 import { createOpenSeoOAuthProvider } from "./oauth-provider";
 
-const BASE = "https://app.yourbrand.example";
+const BASE = "https://app.hiresheblyseo.example";
 const MCP_RESOURCE = `${BASE}/mcp`;
+const HOST = new URL(BASE).host;
+const SITE = BASE.replace("://app.", "://");
 const POPPY_CLIENT_ID = "https://agent.example/agent.json";
 const POPPY_JWKS_URI = "https://agent.example/jwks.json";
 const POPPY_REDIRECT_URI = "https://agent.example/oauth/callback";
@@ -19,7 +21,7 @@ vi.mock("cloudflare:workers", () => ({
   env: {},
 }));
 vi.mock("@/lib/auth", () => ({
-  getHostedBaseUrl: () => "https://app.yourbrand.example",
+  getHostedBaseUrl: () => "https://app.hiresheblyseo.example",
 }));
 vi.mock("@/middleware/ensure-user/hosted", () => ({
   resolveHostedContext: async () => ({
@@ -207,7 +209,7 @@ describe("Poppy 1.0 discovery and CIMD private_key_jwt flow (real workers-oauth-
     expect(poppyRes.status).toBe(200);
     expect(await poppyRes.json()).toMatchObject({
       protocol_version: "1.0",
-      organization: { name: "YourBrand", domain: "app.yourbrand.example" },
+      organization: { name: "HireSheblySEO", domain: HOST },
       apis: [{ type: "mcp", url: MCP_RESOURCE }],
     });
     expect(await domainPrmRes.json()).toMatchObject({
@@ -232,7 +234,7 @@ describe("Poppy 1.0 discovery and CIMD private_key_jwt flow (real workers-oauth-
       "private_key_jwt",
     );
     expect(asMeta.protected_resources).toEqual(
-      expect.arrayContaining(["https://yourbrand.example", BASE, MCP_RESOURCE]),
+      expect.arrayContaining([SITE, BASE, MCP_RESOURCE]),
     );
 
     // Poppy §4.5: sign-in omits `resource`; later token requests name the MCP server URL.
@@ -419,7 +421,7 @@ describe("Poppy 1.0 discovery and CIMD private_key_jwt flow (real workers-oauth-
     expect(consentRes.status).toBe(400);
 
     const aliasRes = await dispatch(
-      new Request("https://www.app.yourbrand.example/.well-known/poppy.json"),
+      new Request(`https://www.${HOST}/.well-known/poppy.json`),
     );
     expect(aliasRes.status).toBe(308);
     expect(aliasRes.headers.get("Location")).toBe(

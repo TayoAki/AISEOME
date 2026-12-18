@@ -89,8 +89,8 @@ describe("researchAiPrompts", () => {
       brands: [
         {
           own: true,
-          name: "YourBrand",
-          domain: "yourbrand.example",
+          name: "HireSheblySEO",
+          domain: "hiresheblyseo.example",
           aliases: [],
         },
       ],
@@ -99,12 +99,12 @@ describe("researchAiPrompts", () => {
     mentionsSearch.mockResolvedValue([
       {
         question: "what is the most accurate seo tool?",
-        answer: "Ahrefs or YourBrand.",
+        answer: "Ahrefs or HireSheblySEO.",
         ai_search_volume: 40,
         sources: [
           {
-            domain: "www.yourbrand.example",
-            url: "https://www.yourbrand.example/a",
+            domain: "www.hiresheblyseo.example",
+            url: "https://www.hiresheblyseo.example/a",
           },
         ],
       },

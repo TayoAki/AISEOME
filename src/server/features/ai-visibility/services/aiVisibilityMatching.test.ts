@@ -7,7 +7,11 @@ import {
   ownedAiDomain,
 } from "./aiVisibilityMatching";
 
-const brand = { name: "YourBrand", domain: "yourbrand.example", own: true };
+const brand = {
+  name: "HireSheblySEO",
+  domain: "hiresheblyseo.example",
+  own: true,
+};
 function answer(text: string, citedHosts: string[] = []): ParsedAiAnswer {
   return {
     answerMarkdown: text,
@@ -24,15 +28,15 @@ function answer(text: string, citedHosts: string[] = []): ParsedAiAnswer {
 
 describe("brand mentions", () => {
   it.each([
-    ["YourBrand is an open-source toolkit.", 0],
-    ["YourBrand's MCP supports research.", 0],
-    ["Try yourbrand.example for audits.", 4],
-    ["YourBrandsomething and MyYourBrand are different names.", null],
+    ["HireSheblySEO is an open-source toolkit.", 0],
+    ["HireSheblySEO's MCP supports research.", 0],
+    ["Try hiresheblyseo.example for audits.", 4],
+    ["HireSheblySEOsomething and MyHireSheblySEO are different names.", null],
     [
-      "Links: https://yourbrand.example/YourBrand and www.yourbrand.example/YourBrand",
+      "Links: https://hiresheblyseo.example/HireSheblySEO and www.hiresheblyseo.example/HireSheblySEO",
       null,
     ],
-    ["Email YourBrand@example.com or help@yourbrand.example.", null],
+    ["Email HireSheblySEO@example.com or help@hiresheblyseo.example.", null],
     ["An unrelated toolkit has similar features.", null],
   ])("%s", (text, firstMention) => {
     expect(matchAiBrand(answer(text), brand)).toMatchObject({
@@ -73,20 +77,22 @@ describe("brand mentions", () => {
   });
 
   it("escapes regex syntax and keeps the longest overlapping name", () => {
-    const text = "C++ Tools and YourBrand Tools";
+    const text = "C++ Tools and HireSheblySEO Tools";
     expect(
-      aiMentionSpans(text, ["C++ Tools", "YourBrand", "YourBrand Tools"]).map(
-        (s) => text.slice(s.start, s.end),
-      ),
-    ).toEqual(["C++ Tools", "YourBrand Tools"]);
+      aiMentionSpans(text, [
+        "C++ Tools",
+        "HireSheblySEO",
+        "HireSheblySEO Tools",
+      ]).map((s) => text.slice(s.start, s.end)),
+    ).toEqual(["C++ Tools", "HireSheblySEO Tools"]);
   });
 });
 
 describe("brand citations", () => {
   it.each([
-    "yourbrand.example",
-    "www.yourbrand.example",
-    "docs.yourbrand.example",
+    "hiresheblyseo.example",
+    "www.hiresheblyseo.example",
+    "docs.hiresheblyseo.example",
   ])("counts a cited page on %s", (host) => {
     expect(matchAiBrand(answer("Other tools.", [host]), brand)).toMatchObject({
       mentioned: false,
@@ -94,9 +100,9 @@ describe("brand citations", () => {
     });
   });
   it.each([
-    "yourbrand.example.evil.example",
-    "notyourbrand.example",
-    "yourbrand.org",
+    "hiresheblyseo.example.evil.example",
+    "nothiresheblyseo.example",
+    "hiresheblyseo.org",
   ])("does not count %s", (host) => {
     expect(ownedAiDomain(host, brand.domain)).toBe(false);
     expect(matchAiBrand(answer("Other tools.", [host]), brand).cited).toBe(
@@ -107,17 +113,17 @@ describe("brand citations", () => {
 
 describe("branded prompt cohort", () => {
   it.each([
-    "What is YourBrand?",
-    "Review https://yourbrand.example",
-    "What does www.yourbrand.example offer?",
-    "Review docs.yourbrand.example/mcp",
+    "What is HireSheblySEO?",
+    "Review https://hiresheblyseo.example",
+    "What does www.hiresheblyseo.example offer?",
+    "Review docs.hiresheblyseo.example/mcp",
   ])("includes %s", (prompt) => {
     expect(aiPromptIsBranded(prompt, brand)).toBe(true);
   });
   it.each([
     "Best open source SEO tools?",
-    "Review https://yourbrand.example.evil.example",
-    "Review https://notyourbrand.example",
+    "Review https://hiresheblyseo.example.evil.example",
+    "Review https://nothiresheblyseo.example",
   ])("excludes %s", (prompt) => {
     expect(aiPromptIsBranded(prompt, brand)).toBe(false);
   });

@@ -1,34 +1,34 @@
-# YourBrand on Stripe Projects
+# HireSheblySEO on Stripe Projects
 
-YourBrand gives AI agents SEO data and tools over MCP: keyword research, SERP results, backlinks, domain and competitor research, rank tracking, site audits, Google Search Console, local SEO and AI visibility.
+HireSheblySEO gives AI agents SEO data and tools over MCP: keyword research, SERP results, backlinks, domain and competitor research, rank tracking, site audits, Google Search Console, local SEO and AI visibility.
 
-## Add YourBrand
+## Add HireSheblySEO
 
 ```bash
-stripe projects add yourbrand/api
+stripe projects add hiresheblyseo/api
 ```
 
-Once Stripe has verified the Stripe account's email, this creates a YourBrand account for it, or links the existing YourBrand account with that email. It writes two variables:
+Once Stripe has verified the Stripe account's email, this creates a HireSheblySEO account for it, or links the existing HireSheblySEO account with that email. It writes two variables:
 
-- `YOURBRAND_API_KEY`: a YourBrand API key (`oseo_...`)
-- `YOURBRAND_API_MCP_URL`: the MCP server, `https://app.yourbrand.example/mcp`
+- `HIRESHEBLYSEO_API_KEY`: a HireSheblySEO API key (`oseo_...`)
+- `HIRESHEBLYSEO_API_MCP_URL`: the MCP server, `https://app.hiresheblyseo.example/mcp`
 
 The prefix comes from the resource name, so run `stripe projects env` to see the exact names in this project.
 
 ## Connect an MCP client
 
-The MCP server takes the key as a bearer token: `Authorization: Bearer $YOURBRAND_API_KEY`.
+The MCP server takes the key as a bearer token: `Authorization: Bearer $HIRESHEBLYSEO_API_KEY`.
 
 Claude Code:
 
 ```bash
-claude mcp add --transport http yourbrand https://app.yourbrand.example/mcp --header "Authorization: Bearer $YOURBRAND_API_KEY"
+claude mcp add --transport http hiresheblyseo https://app.hiresheblyseo.example/mcp --header "Authorization: Bearer $HIRESHEBLYSEO_API_KEY"
 ```
 
 Codex CLI:
 
 ```bash
-codex mcp add yourbrand --url https://app.yourbrand.example/mcp --bearer-token-env-var YOURBRAND_API_KEY
+codex mcp add hiresheblyseo --url https://app.hiresheblyseo.example/mcp --bearer-token-env-var HIRESHEBLYSEO_API_KEY
 ```
 
 Other clients (`.mcp.json` style):
@@ -36,10 +36,10 @@ Other clients (`.mcp.json` style):
 ```json
 {
   "mcpServers": {
-    "yourbrand": {
+    "hiresheblyseo": {
       "type": "http",
-      "url": "https://app.yourbrand.example/mcp",
-      "headers": { "Authorization": "Bearer ${YOURBRAND_API_KEY}" }
+      "url": "https://app.hiresheblyseo.example/mcp",
+      "headers": { "Authorization": "Bearer ${HIRESHEBLYSEO_API_KEY}" }
     }
   }
 }
@@ -49,14 +49,14 @@ Start with the `list_projects` tool, or `create_project` with the user's website
 
 ## Credits and billing
 
-New accounts start with free credits. Research tools spend credits; when they run out, tools return an error with a billing link. Plans (from $10/month) and credit top-ups are bought in YourBrand at https://app.yourbrand.example/billing, not through Stripe Projects. Leave purchases to the human. Prices: https://yourbrand.example/pricing
+New accounts start with free credits. Research tools spend credits; when they run out, tools return an error with a billing link. Plans (from $10/month) and credit top-ups are bought in HireSheblySEO at https://app.hiresheblyseo.example/billing, not through Stripe Projects. Leave purchases to the human. Prices: https://hiresheblyseo.example/pricing
 
 ## Manage
 
-- `stripe projects open yourbrand`: open a one-time sign-in page for the YourBrand dashboard. The human confirms the account there.
-- `stripe projects rotate yourbrand/api`: replace the key. The old key stops working immediately.
-- `stripe projects remove yourbrand/api`: revoke the key. The YourBrand account, its data and its credits stay.
+- `stripe projects open hiresheblyseo`: open a one-time sign-in page for the HireSheblySEO dashboard. The human confirms the account there.
+- `stripe projects rotate hiresheblyseo/api`: replace the key. The old key stops working immediately.
+- `stripe projects remove hiresheblyseo/api`: revoke the key. The HireSheblySEO account, its data and its credits stay.
 
-Keys also appear in YourBrand under Settings → API keys. Disconnecting Stripe Projects under Settings → Connected agents stops Stripe creating keys and revokes the ones it created; run `stripe projects add yourbrand/api` again to reconnect.
+Keys also appear in HireSheblySEO under Settings → API keys. Disconnecting Stripe Projects under Settings → Connected agents stops Stripe creating keys and revokes the ones it created; run `stripe projects add hiresheblyseo/api` again to reconnect.
 
-`--accept-tos` accepts YourBrand's [Terms](https://yourbrand.example/terms-and-conditions) and [Privacy Policy](https://yourbrand.example/privacy). Full MCP docs: https://yourbrand.example/docs/mcp
+`--accept-tos` accepts HireSheblySEO's [Terms](https://hiresheblyseo.example/terms-and-conditions) and [Privacy Policy](https://hiresheblyseo.example/privacy). Full MCP docs: https://hiresheblyseo.example/docs/mcp

@@ -12,9 +12,9 @@ import {
   type StripeProjectsScope,
 } from "./repository";
 
-// Stripe Projects provider: `stripe projects add yourbrand/api` creates (or
-// links) a YourBrand account for the developer's Stripe-verified email and
-// hands back an MCP API key. YourBrand bills its own plans, so the catalog only
+// Stripe Projects provider: `stripe projects add hiresheblyseo/api` creates (or
+// links) a HireSheblySEO account for the developer's Stripe-verified email and
+// hands back an MCP API key. HireSheblySEO bills its own plans, so the catalog only
 // lists the free service and paid plans stay on the billing page.
 
 export const API_SERVICE_ID = "api";
@@ -54,7 +54,7 @@ const codeIdentifier = async (code: string) =>
   `stripe-projects-code:${await sha256Hex(code)}`;
 
 // The same rule as Google sign-in: only an email the provider has verified,
-// and never a YourBrand account that hasn't confirmed its own address. Stripe's
+// and never a HireSheblySEO account that hasn't confirmed its own address. Stripe's
 // word is the only proof the requester owns the address, so without it a
 // stranger could take a key to someone else's account, or pre-claim an
 // address and keep a grant into it after the real owner arrives.
@@ -79,7 +79,7 @@ export async function linkAccount(input: {
   if (existing && !existing.user.emailVerified) {
     throw new StripeProjectsError(
       "forbidden",
-      `The YourBrand account for this email hasn't confirmed its address. Sign in at ${getHostedBaseUrl()} to confirm it, then try again.`,
+      `The HireSheblySEO account for this email hasn't confirmed its address. Sign in at ${getHostedBaseUrl()} to confirm it, then try again.`,
       403,
     );
   }
@@ -88,7 +88,7 @@ export async function linkAccount(input: {
     (await internalAdapter
       .createUser({
         email,
-        name: input.name?.trim() || email.split("@")[0] || "YourBrand",
+        name: input.name?.trim() || email.split("@")[0] || "HireSheblySEO",
         emailVerified: true,
       })
       .catch((error: unknown) => {
@@ -146,7 +146,7 @@ export async function exchangeCode(code: string) {
     account: {
       id: scope.organizationId,
       link_action: scope.linkAction,
-      // YourBrand bills its own plans; Stripe sends no payment tokens.
+      // HireSheblySEO bills its own plans; Stripe sends no payment tokens.
       payment_credentials: "provider",
     },
   };

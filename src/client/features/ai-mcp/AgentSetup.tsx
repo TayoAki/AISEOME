@@ -41,7 +41,7 @@ export function AgentSetup({
         <>
           <h1 className="o-ob-title">Connect your agent</h1>
           <p className="o-ob-lede">
-            When connected to YourBrand, your agent can perform complex SEO
+            When connected to HireSheblySEO, your agent can perform complex SEO
             tasks.
           </p>
           <AgentSetupPanel

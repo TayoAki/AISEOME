@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Create a throwaway email account on a local hosted-mode server and save the
 // signed-in browser state for shoot.mjs --storage.
-//   node .agents/skills/design-pass/scripts/signup.mjs --base http://localhost:3152 --out ~/.cache/yourbrand-design/hosted-state.json [--finish]
+//   node .agents/skills/design-pass/scripts/signup.mjs --base http://localhost:3152 --out ~/.cache/hiresheblyseo-design/hosted-state.json [--finish]
 import { chromium } from "@playwright/test";
 import { randomBytes } from "node:crypto";
 

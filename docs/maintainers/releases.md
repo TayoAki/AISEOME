@@ -4,7 +4,7 @@ This document covers maintainer-only workflow notes that do not belong in the pu
 
 ## Release updates
 
-GitHub Releases are the main user-facing update channel for YourBrand.
+GitHub Releases are the main user-facing update channel for HireSheblySEO.
 
 - Ask interested users to watch the repo and enable release notifications.
 - Do not treat stars as a contact list; GitHub does not expose a way to message stargazers directly.
@@ -53,11 +53,11 @@ For now, prefer patch releases while the project is still in rapid early develop
 
 ## Docker edition runtime check
 
-The standalone Docker image runs on celld, which implements only part of the Workers runtime contract. Before a release that changes `deploy/standalone/` or bumps `CELLD_VERSION`, build the image and check that celld still does what YourBrand relies on (about a minute):
+The standalone Docker image runs on celld, which implements only part of the Workers runtime contract. Before a release that changes `deploy/standalone/` or bumps `CELLD_VERSION`, build the image and check that celld still does what HireSheblySEO relies on (about a minute):
 
 ```sh
-docker build -f deploy/standalone/Dockerfile -t yourbrand-standalone:check .
-pnpm test:standalone:runtime yourbrand-standalone:check
+docker build -f deploy/standalone/Dockerfile -t hiresheblyseo-standalone:check .
+pnpm test:standalone:runtime hiresheblyseo-standalone:check
 ```
 
 A `no` on a required line is a regression to fix before the release. The `(upstream)` lines turn to `yes` once celld fixes a known gap; then the matching workaround (`src/server/workflows/yieldingStep.ts` for denoland/celld#299, `src/server/standalone/aes-kw.ts` for denoland/celld#295) can go.

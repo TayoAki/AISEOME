@@ -161,7 +161,7 @@ export async function eraseAccountStorage(
     await env.SAM_CHAT.getByName(sessionId).destroyForErasure();
   }
   for (const auditId of payload.auditIds) {
-    // The scratchpad DO lives in the yourbrand-audit worker; destroy is the
+    // The scratchpad DO lives in the hiresheblyseo-audit worker; destroy is the
     // same full wipe destroyForErasure performs.
     await env.AUDIT_ENGINE.destroyScratchpad(auditId);
     await env.KV.delete(`audit-progress:${auditId}`);

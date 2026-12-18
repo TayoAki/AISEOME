@@ -16,7 +16,7 @@ import {
 // clients before (PR #420); these tests pin the full register → authorize →
 // consent → token → use → refresh chain.
 
-const BASE = "https://app.yourbrand.example";
+const BASE = "https://app.hiresheblyseo.example";
 const MCP_RESOURCE = `${BASE}/mcp`;
 
 vi.mock("cloudflare:workers", () => ({
@@ -31,7 +31,7 @@ vi.mock("cloudflare:workers", () => ({
 }));
 
 vi.mock("@/lib/auth", () => ({
-  getHostedBaseUrl: () => "https://app.yourbrand.example",
+  getHostedBaseUrl: () => "https://app.hiresheblyseo.example",
 }));
 
 vi.mock("@/middleware/ensure-user/hosted", () => ({
@@ -275,13 +275,13 @@ describe("Codex-style OAuth token refresh (real workers-oauth-provider)", () => 
       .parse(await expired.json());
     expect(body.error).toBe("invalid_grant");
     expect(body.error_description).toContain(
-      "https://yourbrand.example/docs/agent-setup",
+      "https://hiresheblyseo.example/docs/agent-setup",
     );
   });
 
   // ChatGPT reuses the client it registered for an app and Claude can hold one
   // for a directory entry, so two accounts or workspaces signed in to the same
-  // YourBrand login can arrive with the same client id.
+  // HireSheblySEO login can arrive with the same client id.
   it("keeps an earlier connection signed in when the same client connects again", async () => {
     const { client, tokens: first } = await setupSession();
     const second = await connect(client.client_id);

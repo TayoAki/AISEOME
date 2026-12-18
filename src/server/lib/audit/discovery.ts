@@ -135,7 +135,7 @@ export function parseRobotsTxt(
 
   const robots = robotsParser(`${origin}/robots.txt`, text);
   return {
-    // Our UA so an `YourBrand-Audit` group wins over `*`.
+    // Our UA so an `HireSheblySEO-Audit` group wins over `*`.
     isAllowed: (url: string) =>
       !isExcluded(url) && (robots.isAllowed(url, CRAWL_USER_AGENT) ?? true),
     sitemapUrls: robots.getSitemaps(),

@@ -29,7 +29,7 @@ describe("captureSignUpCompleted", () => {
     await captureSignUpCompleted(user, {
       path: "/sign-up/email",
       body: {
-        callbackURL: `https://yourbrand.example/verify-email?redirect=${encodeURIComponent(mcpAuthorize)}`,
+        callbackURL: `https://hiresheblyseo.example/verify-email?redirect=${encodeURIComponent(mcpAuthorize)}`,
       },
     });
 
@@ -42,9 +42,9 @@ describe("captureSignUpCompleted", () => {
 
   it("reads a Google sign-up's destination from the OAuth state", async () => {
     mocks.getOAuthState.mockResolvedValue({
-      callbackURL: "https://yourbrand.example/",
+      callbackURL: "https://hiresheblyseo.example/",
       newUserURL:
-        "https://yourbrand.example/onboarding?domain=yourbrand.example",
+        "https://hiresheblyseo.example/onboarding?domain=hiresheblyseo.example",
     });
 
     await captureSignUpCompleted(user, { path: "/callback/google" });
@@ -90,7 +90,7 @@ describe("saveSignUpSource", () => {
     await saveSignUpSource("user_1", {
       path: "/sign-up/email",
       body: {
-        callbackURL: `https://yourbrand.example/verify-email?redirect=${encodeURIComponent(onboarding)}`,
+        callbackURL: `https://hiresheblyseo.example/verify-email?redirect=${encodeURIComponent(onboarding)}`,
       },
     });
 
@@ -125,7 +125,7 @@ describe("saveSignUpSource", () => {
     await saveSignUpSource("user_1", {
       path: "/callback/google",
       headers: new Headers({
-        cookie: `__Host-yourbrand_guest_claim=${"a".repeat(43)}`,
+        cookie: `__Host-hiresheblyseo_guest_claim=${"a".repeat(43)}`,
       }),
     });
 

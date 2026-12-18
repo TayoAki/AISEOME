@@ -48,7 +48,7 @@ export function DeleteReportDialog({
 
 /**
  * The public-link toggle. The link is built from the browser's own origin, so
- * the same report shares correctly from app.yourbrand.example and from a self-hosted
+ * the same report shares correctly from app.hiresheblyseo.example and from a self-hosted
  * hostname without the server knowing either.
  */
 export function ShareReportDialog({

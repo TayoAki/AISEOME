@@ -153,10 +153,10 @@ describe("fetchBacklinksSummary", () => {
     async (hideSpam) => {
       const mode = "as_is";
       vi.mocked(fetch).mockResolvedValue(okResponse([]));
-      const filters = [["domain_from", "=", "yourbrand.example"]];
+      const filters = [["domain_from", "=", "hiresheblyseo.example"]];
 
       await fetchBacklinksRows({
-        target: "yourbrand.example",
+        target: "hiresheblyseo.example",
         mode,
         offset: 50,
         limit: 50,

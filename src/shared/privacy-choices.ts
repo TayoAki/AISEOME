@@ -1,5 +1,5 @@
-// Optional tracking choices shared by the marketing site (yourbrand.example) and the
-// app (app.yourbrand.example). Both read one first-party cookie on `.yourbrand.example`, so a
+// Optional tracking choices shared by the marketing site (hiresheblyseo.example) and the
+// app (app.hiresheblyseo.example). Both read one first-party cookie on `.hiresheblyseo.example`, so a
 // choice made on either side applies to both. Necessary cookies (sign-in,
 // security, this cookie) are not optional and are not covered here.
 
@@ -10,7 +10,7 @@ export type PrivacyChoices = {
   analytics: boolean;
   /** Partner referral attribution (Dub's referral cookie). */
   referrals: boolean;
-  /** Meta ad measurement: the Meta Pixel and its events on yourbrand.example, and the
+  /** Meta ad measurement: the Meta Pixel and its events on hiresheblyseo.example, and the
    *  app's signup, setup, checkout and subscription events to Meta's Conversions
    *  API. */
   advertising: boolean;
@@ -22,7 +22,7 @@ type SavedPrivacyChoices = Omit<PrivacyChoices, "advertising"> & {
   advertising?: boolean;
 };
 
-const PRIVACY_COOKIE = "yourbrand_privacy";
+const PRIVACY_COOKIE = "hiresheblyseo_privacy";
 const PRIVACY_COOKIE_MAX_AGE_SECONDS = 180 * 24 * 60 * 60;
 
 // For visitors from these countries nothing optional runs until they opt in.
@@ -126,8 +126,9 @@ export function hasGlobalPrivacyControl(): boolean {
 
 function cookieDomainAttribute(): string {
   const host = location.hostname;
-  return host === "yourbrand.example" || host.endsWith(".yourbrand.example")
-    ? "; Domain=yourbrand.example"
+  return host === "hiresheblyseo.example" ||
+    host.endsWith(".hiresheblyseo.example")
+    ? "; Domain=hiresheblyseo.example"
     : "";
 }
 
@@ -159,4 +160,4 @@ export function savePrivacyChoices(choices: PrivacyChoices) {
 }
 
 export const PRIVACY_CHOICES_CHANGED_EVENT =
-  "yourbrand:privacy-choices-changed";
+  "hiresheblyseo:privacy-choices-changed";

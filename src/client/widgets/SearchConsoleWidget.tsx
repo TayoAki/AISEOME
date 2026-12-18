@@ -329,7 +329,7 @@ export function SearchConsoleWidget({
       )}
       {saved && (
         <p role="status" className="text-sm">
-          Keywords saved to YourBrand.
+          Keywords saved to HireSheblySEO.
         </p>
       )}
       {rows.length > 0 && conversation && (

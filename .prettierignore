@@ -12,7 +12,7 @@ src/server/mcp/report-format.md
 .agents/skills/
 # real copies synced from .agents/skills/ via `pnpm sync-plugin-skills` — must
 # stay byte-identical to the canonical source, not reformatted
-plugins/yourbrand/skills/
+plugins/hiresheblyseo/skills/
 dist/
 # generated migrations; the drizzle-kit configs beside them are still formatted
 drizzle/sqlite/

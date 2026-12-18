@@ -166,7 +166,7 @@ async function saveReport(params: SaveReportParams): Promise<{
   }
 
   const currentFormat = hasVerdict(html);
-  // ChatGPT's skills update only when YourBrand publishes a new plugin version,
+  // ChatGPT's skills update only when HireSheblySEO publishes a new plugin version,
   // so its users have nothing to update and are not told to.
   const skillsOutdated =
     !currentFormat && params.createdBy !== CHATGPT_CLIENT_LABEL;
@@ -291,7 +291,7 @@ async function shareReport(params: ShareParams): Promise<ReportMetadata> {
   if (!(await sharesEnabled())) {
     throw new AppError(
       "VALIDATION_ERROR",
-      "Sharing is only available on hosted YourBrand.",
+      "Sharing is only available on hosted HireSheblySEO.",
     );
   }
 

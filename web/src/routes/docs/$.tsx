@@ -21,10 +21,10 @@ export const Route = createFileRoute("/docs/$")({
       | { title?: string; description?: string; url?: string }
       | undefined;
     return buildPageSeo({
-      title: data?.title ?? "YourBrand Docs",
+      title: data?.title ?? "HireSheblySEO Docs",
       description: data?.description,
       path: data?.url ?? "/docs",
-      titleSuffix: "YourBrand",
+      titleSuffix: "HireSheblySEO",
     });
   },
   component: DocsPost,

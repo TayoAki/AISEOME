@@ -14,7 +14,7 @@ export class AnalyticsApiError extends Error {
 
 export class AnalyticsMalformedResponseError extends Error {
   constructor(providerName: string) {
-    super(`${providerName} returned a response YourBrand couldn't read.`);
+    super(`${providerName} returned a response HireSheblySEO couldn't read.`);
     this.name = "AnalyticsMalformedResponseError";
   }
 }
@@ -25,16 +25,16 @@ export class AnalyticsMalformedResponseError extends Error {
  */
 export class SelfHostedUnavailableError extends Error {
   constructor(providerName: string) {
-    super(`This YourBrand install can connect ${providerName} Cloud only.`);
+    super(`This HireSheblySEO install can connect ${providerName} Cloud only.`);
     this.name = "SelfHostedUnavailableError";
   }
 }
 
-/** A self-hosted address YourBrand refuses to call (private, reserved or not https). */
+/** A self-hosted address HireSheblySEO refuses to call (private, reserved or not https). */
 export class SelfHostedAddressRejectedError extends Error {
   constructor(providerName: string) {
     super(
-      `YourBrand can't reach that ${providerName} address. Use the public https address of your ${providerName} instance.`,
+      `HireSheblySEO can't reach that ${providerName} address. Use the public https address of your ${providerName} instance.`,
     );
     this.name = "SelfHostedAddressRejectedError";
   }

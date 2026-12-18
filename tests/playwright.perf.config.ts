@@ -32,7 +32,7 @@ export default defineConfig({
       "pnpm exec vite build",
       // The setup dialog only checks presence. All search calls use fixtures.
       "printf 'AUTH_MODE=local_noauth\\nDATAFORSEO_API_KEY=fixture-only\\n' > dist/server/.dev.vars",
-      "echo > dist/yourbrand_audit/.dev.vars",
+      "echo > dist/hiresheblyseo_audit/.dev.vars",
       "pnpm exec vite preview --host 127.0.0.1 --port 3101 --strictPort",
     ].join(" && "),
     env: {
@@ -41,7 +41,7 @@ export default defineConfig({
       VITE_E2E_KEYWORD_FIXTURES: "1",
       VITE_SHOW_DEVTOOLS: "false",
       AUDIT_BROWSER_RENDERING: "false",
-      YOURBRAND_PERF_TEST: "1",
+      HIRESHEBLYSEO_PERF_TEST: "1",
     },
   },
 });

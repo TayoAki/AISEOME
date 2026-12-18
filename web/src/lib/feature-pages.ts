@@ -103,7 +103,7 @@ export const featurePages = {
       "free keyword research tool",
       "keyword research tools",
     ],
-    imageAlt: "YourBrand keyword research dashboard",
+    imageAlt: "HireSheblySEO keyword research dashboard",
     imageSrc:
       "https://imagedelivery.net/ysLOa6bzFaM49Jxok-TAlw/d77077d0-cdf4-4523-0c41-56a7b4861300/public",
     workflows: [
@@ -150,7 +150,7 @@ export const featurePages = {
     },
     toolCallout: {
       title: "Start with one topic before you sign up",
-      description: "Two free tools from YourBrand. No signup required.",
+      description: "Two free tools from HireSheblySEO. No signup required.",
       links: [
         {
           title: "Free keyword generator",
@@ -173,11 +173,11 @@ export const featurePages = {
       },
       {
         title: "How it compares with Google Keyword Planner and free tools",
-        body: "Google Keyword Planner is the free option most guides point to, and it sits inside Google Ads. YourBrand's free keyword generator is the quick version of this tool: one topic in, up to 20 ideas out, with volume and difficulty and no account. The full tool returns up to 500 ideas per search and adds CPC, search intent and the live results page for each keyword. Keyword data covers 211 countries. 94 of them have full metrics. In the other 117 the data comes from Google Ads, which has volume and CPC but no difficulty or intent.",
+        body: "Google Keyword Planner is the free option most guides point to, and it sits inside Google Ads. HireSheblySEO's free keyword generator is the quick version of this tool: one topic in, up to 20 ideas out, with volume and difficulty and no account. The full tool returns up to 500 ideas per search and adds CPC, search intent and the live results page for each keyword. Keyword data covers 211 countries. 94 of them have full metrics. In the other 117 the data comes from Google Ads, which has volume and CPC but no difficulty or intent.",
       },
       {
         title: "Keyword research MCP for Claude and ChatGPT",
-        body: "Ask a chat assistant for search volumes and it will guess. Connect YourBrand over MCP and the assistant pulls keyword ideas and metrics from the same data this page uses. The keyword research skill gives it an order of work: expand a seed, check who ranks, then save the keepers to your list. You keep the conversation, and every number can be checked.",
+        body: "Ask a chat assistant for search volumes and it will guess. Connect HireSheblySEO over MCP and the assistant pulls keyword ideas and metrics from the same data this page uses. The keyword research skill gives it an order of work: expand a seed, check who ranks, then save the keepers to your list. You keep the conversation, and every number can be checked.",
         link: {
           label: "Set up the keyword research MCP server",
           href: "/keyword-research-mcp",
@@ -185,7 +185,7 @@ export const featurePages = {
       },
       {
         title: "Find the keywords a website already ranks for",
-        body: "Keyword research can start from a site instead of a topic. Enter a domain in Domain Overview and YourBrand lists the keywords it ranks for, with the position, search volume and ranking page for each. Run it on a competitor to see what brings them traffic, or on your own site to find pages sitting just off page one.",
+        body: "Keyword research can start from a site instead of a topic. Enter a domain in Domain Overview and HireSheblySEO lists the keywords it ranks for, with the position, search volume and ranking page for each. Run it on a competitor to see what brings them traffic, or on your own site to find pages sitting just off page one.",
         link: {
           label: "Try the free competitor keyword finder",
           href: "/competitor-keyword-finder",
@@ -193,7 +193,7 @@ export const featurePages = {
       },
     ],
     contextImage: {
-      src: "/features/keyword-research/yourbrand-keyword-research-ideas-on-topic.png",
+      src: "/features/keyword-research/hiresheblyseo-keyword-research-ideas-on-topic.png",
       alt: "Scatter chart of 290 keyword ideas for the seed keyword research, plotting monthly US searches against keyword difficulty. 45 ideas that contain the word keyword are orange; the rest are grey, led by research synonyms at 14,800 searches a month and difficulty 0.",
       caption:
         "300 ideas from one seed. The easiest, biggest ones are off-topic.",
@@ -211,17 +211,17 @@ export const featurePages = {
     ],
     faqs: [
       {
-        question: "What is YourBrand keyword research best for?",
+        question: "What is HireSheblySEO keyword research best for?",
         answer:
-          "YourBrand is best for finding SEO keyword ideas, checking demand and difficulty, and turning those ideas into saved keywords you can revisit.",
+          "HireSheblySEO is best for finding SEO keyword ideas, checking demand and difficulty, and turning those ideas into saved keywords you can revisit.",
       },
       {
-        question: "Can I use YourBrand as a free keyword research tool?",
+        question: "Can I use HireSheblySEO as a free keyword research tool?",
         answer:
-          "Not unlimited: quality keyword data costs money everywhere, which is why the big SEO suites run $100/month and up. You can start YourBrand for free; the paid plan is $10/month with usage credits included. It's also open source, so you can self-host with your own DataForSEO account.",
+          "Not unlimited: quality keyword data costs money everywhere, which is why the big SEO suites run $100/month and up. You can start HireSheblySEO for free; the paid plan is $10/month with usage credits included. It's also open source, so you can self-host with your own DataForSEO account.",
       },
       {
-        question: "Does YourBrand show live search results?",
+        question: "Does HireSheblySEO show live search results?",
         answer:
           "Yes. Keyword research can be paired with SERP inspection so you can see ranking pages alongside the metrics.",
       },
@@ -287,7 +287,7 @@ export const featurePages = {
       "free seo audit tool",
       "seo audit tools",
     ],
-    imageAlt: "YourBrand site audit report",
+    imageAlt: "HireSheblySEO site audit report",
     imageSrc:
       "https://imagedelivery.net/ysLOa6bzFaM49Jxok-TAlw/53149e87-0027-4fa8-5d13-bcaab60c7100/public",
     workflows: [
@@ -334,7 +334,7 @@ export const featurePages = {
     },
     toolCallout: {
       title: "Fix the title and meta issues the audit finds",
-      description: "A free tool from YourBrand. No signup required.",
+      description: "A free tool from HireSheblySEO. No signup required.",
       links: [
         {
           title: "Free SERP simulator",
@@ -351,16 +351,16 @@ export const featurePages = {
       },
       {
         title: "Audits that see JavaScript sites",
-        body: "A crawler that reads only raw HTML sees an empty shell on many modern sites. Turn on rendering and YourBrand loads each page in a browser before checking it, up to your plan's page limit. Pages that come back as a bot challenge get a second try with a different renderer. Rendered audits use credits for the pages they render and stop after 22 hours. When a site rate-limits the crawl, the audit slows down and retries instead of marking every page blocked, and site owners can verify the YourBrand-Audit crawler before letting it through.",
+        body: "A crawler that reads only raw HTML sees an empty shell on many modern sites. Turn on rendering and HireSheblySEO loads each page in a browser before checking it, up to your plan's page limit. Pages that come back as a bot challenge get a second try with a different renderer. Rendered audits use credits for the pages they render and stop after 22 hours. When a site rate-limits the crawl, the audit slows down and retries instead of marking every page blocked, and site owners can verify the HireSheblySEO-Audit crawler before letting it through.",
       },
       {
         title: "Run an SEO audit over MCP",
-        body: "Connect YourBrand to Claude, Cursor or ChatGPT over MCP and the agent can start an audit, check its progress and read the issues by severity. Ask it which critical issues to fix first, or to draft new titles for every page flagged as too long, and it works from the same report you see in the app.",
+        body: "Connect HireSheblySEO to Claude, Cursor or ChatGPT over MCP and the agent can start an audit, check its progress and read the issues by severity. Ask it which critical issues to fix first, or to draft new titles for every page flagged as too long, and it works from the same report you see in the app.",
       },
     ],
     contextImage: {
-      src: "/features/site-audit/yourbrand-site-audit-issue-types-by-severity.png",
-      alt: "List of the 32 issue types a YourBrand site audit checks, in three columns: 4 critical (crawler was blocked, server error, broken internal link, missing title tag), 19 warnings and 9 info.",
+      src: "/features/site-audit/hiresheblyseo-site-audit-issue-types-by-severity.png",
+      alt: "List of the 32 issue types a HireSheblySEO site audit checks, in three columns: 4 critical (crawler was blocked, server error, broken internal link, missing title tag), 19 warnings and 9 info.",
       caption:
         "The check list, grouped the way the report sorts it. A page-limit warning has been added since.",
       width: 1600,
@@ -374,14 +374,14 @@ export const featurePages = {
     ],
     faqs: [
       {
-        question: "What does the YourBrand site audit tool check?",
+        question: "What does the HireSheblySEO site audit tool check?",
         answer:
           "33 issue types across every crawled page, including status codes, titles, meta descriptions, headings, canonicals, redirects, internal links, image alt text and response time. Enable Lighthouse and a sample of pages also gets performance, SEO, accessibility and best-practice findings.",
       },
       {
-        question: "Is YourBrand a free SEO audit tool?",
+        question: "Is HireSheblySEO a free SEO audit tool?",
         answer:
-          "For smaller sites, yes: the free plan includes site audits up to 50 pages per crawl. Larger crawls need a paid plan, starting at $10/month. YourBrand is also open source and self-hostable.",
+          "For smaller sites, yes: the free plan includes site audits up to 50 pages per crawl. Larger crawls need a paid plan, starting at $10/month. HireSheblySEO is also open source and self-hostable.",
       },
       {
         question: "How many pages can one audit crawl?",
@@ -389,12 +389,12 @@ export const featurePages = {
           "Up to 50 pages per audit on the free plan and up to 10,000 on a paid plan. Rendered audits follow the same page limit and stop after 22 hours.",
       },
       {
-        question: "Can YourBrand audit a JavaScript site?",
+        question: "Can HireSheblySEO audit a JavaScript site?",
         answer:
-          "Yes. Turn on rendering and YourBrand loads each page in a browser before checking it. Rendered audits use more credits than a plain crawl.",
+          "Yes. Turn on rendering and HireSheblySEO loads each page in a browser before checking it. Rendered audits use more credits than a plain crawl.",
       },
       {
-        question: "Who should use YourBrand Site Audit?",
+        question: "Who should use HireSheblySEO Site Audit?",
         answer:
           "Founders, marketers, agencies and developers who need a shared crawl report they can work through and export.",
       },
@@ -445,7 +445,7 @@ export const featurePages = {
       "referring domains",
       "link profile",
     ],
-    imageAlt: "YourBrand backlinks report",
+    imageAlt: "HireSheblySEO backlinks report",
     imageSrc:
       "https://imagedelivery.net/ysLOa6bzFaM49Jxok-TAlw/d97206ed-bd64-447c-2b9e-1b9f07c5ec00/public",
     workflows: [
@@ -492,7 +492,7 @@ export const featurePages = {
     },
     toolCallout: {
       title: "Check any domain's links before you open the full report",
-      description: "Two free tools from YourBrand. No signup required.",
+      description: "Two free tools from HireSheblySEO. No signup required.",
       links: [
         {
           title: "Free backlink checker",
@@ -511,7 +511,7 @@ export const featurePages = {
     contextSections: [
       {
         title: "Count referring domains, not backlinks",
-        body: "yourbrand.example has 9,499 backlinks from 495 referring domains. One of those domains links from 3,243 of its pages, which makes 3,754 links: 40% of the total, and more than the next nine domains combined. Counted as backlinks, that one site looks like most of the profile. Counted as referring domains, it is one of 495. Start with the referring domains tab, then expand a domain to see its individual links.",
+        body: "hiresheblyseo.example has 9,499 backlinks from 495 referring domains. One of those domains links from 3,243 of its pages, which makes 3,754 links: 40% of the total, and more than the next nine domains combined. Counted as backlinks, that one site looks like most of the profile. Counted as referring domains, it is one of 495. Start with the referring domains tab, then expand a domain to see its individual links.",
       },
       {
         title: "Analyze a competitor's backlinks in four steps",
@@ -519,12 +519,12 @@ export const featurePages = {
       },
       {
         title: "Backlink analysis from your AI agent",
-        body: "Connect YourBrand to Claude, Cursor or ChatGPT over MCP and the agent can pull a backlink overview or the full link list mid-conversation, with the same filters as the app. The link prospecting skill turns that into a short list: sites with a real reason to link to your page, and an outreach angle for each.",
+        body: "Connect HireSheblySEO to Claude, Cursor or ChatGPT over MCP and the agent can pull a backlink overview or the full link list mid-conversation, with the same filters as the app. The link prospecting skill turns that into a short list: sites with a real reason to link to your page, and an outreach angle for each.",
       },
     ],
     contextImage: {
-      src: "/features/backlink-checker/yourbrand-backlinks-links-vs-referring-domains.png",
-      alt: "Two stacked bars for yourbrand.example. Backlinks: 9,499, of which the top referring domain supplies 3,754, the next nine domains 2,782 and all others 2,963. Referring domains: 495, where the same top domain is a single sliver.",
+      src: "/features/backlink-checker/hiresheblyseo-backlinks-links-vs-referring-domains.png",
+      alt: "Two stacked bars for hiresheblyseo.example. Backlinks: 9,499, of which the top referring domain supplies 3,754, the next nine domains 2,782 and all others 2,963. Referring domains: 495, where the same top domain is a single sliver.",
       caption:
         "The same profile counted two ways. One domain supplies 40% of the links and counts once.",
       width: 1600,
@@ -574,7 +574,7 @@ export const featurePages = {
           "Backlink analysis helps you understand which sites link to a domain or page, which links have stronger rank, spam, broken, lost, or nofollow signals, and where competitors are earning authority.",
       },
       {
-        question: "Can I check competitor backlinks in YourBrand?",
+        question: "Can I check competitor backlinks in HireSheblySEO?",
         answer:
           "Yes. Enter any domain, yours or a competitor's, and pull its backlinks, referring domains, and top linked pages.",
       },
@@ -584,7 +584,7 @@ export const featurePages = {
           "Backlinks tell you whether a page ranks on content or on authority. Check them before targeting a keyword to judge whether you can realistically outrank the incumbents, and check a competitor's profile to find sites that might link to you too.",
       },
       {
-        question: "Does YourBrand hide spam backlinks?",
+        question: "Does HireSheblySEO hide spam backlinks?",
         answer:
           "Yes, by default. Links with a spam score of 40 or higher, out of 100, drop out of the backlinks list. Turn the filter off to see them.",
       },
@@ -614,7 +614,7 @@ export const featurePages = {
       "competitor keyword analysis tool",
       "website traffic checker",
     ],
-    imageAlt: "YourBrand domain overview",
+    imageAlt: "HireSheblySEO domain overview",
     imageSrc:
       "https://imagedelivery.net/ysLOa6bzFaM49Jxok-TAlw/189e22b8-fdf8-46b4-198c-e912beef2300/public",
     workflows: [
@@ -661,7 +661,7 @@ export const featurePages = {
     },
     toolCallout: {
       title: "Size up any domain before you sign up",
-      description: "Three free tools from YourBrand. No signup required.",
+      description: "Three free tools from HireSheblySEO. No signup required.",
       links: [
         {
           title: "Free website traffic checker",
@@ -686,7 +686,7 @@ export const featurePages = {
     contextSections: [
       {
         title: "How much to trust a traffic estimate",
-        body: "Estimated traffic is a model, not a count. It combines each keyword's search volume with an expected click rate for the position, and the data provider revises both. yourbrand.example is a live example. In October the model put it at 4,556 visits a month. Five weeks later it said 303. The site ranked 8th for \"linkback checker\" both times, and that one keyword's estimate fell from 1,783 visits to less than one. Read the keywords behind a total before you quote it, and compare domains on the same day.",
+        body: "Estimated traffic is a model, not a count. It combines each keyword's search volume with an expected click rate for the position, and the data provider revises both. hiresheblyseo.example is a live example. In October the model put it at 4,556 visits a month. Five weeks later it said 303. The site ranked 8th for \"linkback checker\" both times, and that one keyword's estimate fell from 1,783 visits to less than one. Read the keywords behind a total before you quote it, and compare domains on the same day.",
       },
       {
         title:
@@ -695,12 +695,12 @@ export const featurePages = {
       },
       {
         title: "Competitor research from your AI agent",
-        body: "Connect YourBrand to Claude, Cursor or ChatGPT over MCP and the agent can pull a domain's traffic estimate and the keywords it ranks for, filtered by position, volume or brand terms. The competitor analysis skill gives it an order of work: keywords, pages, backlinks and content themes, ending in what to learn from and where your site has a better angle.",
+        body: "Connect HireSheblySEO to Claude, Cursor or ChatGPT over MCP and the agent can pull a domain's traffic estimate and the keywords it ranks for, filtered by position, volume or brand terms. The competitor analysis skill gives it an order of work: keywords, pages, backlinks and content themes, ending in what to learn from and where your site has a better angle.",
       },
     ],
     contextImage: {
-      src: "/features/domain-overview/yourbrand-domain-overview-traffic-estimate-two-dates.png",
-      alt: "Two bar charts for yourbrand.example in the US. Whole-site estimated organic traffic fell from 4,556 visits a month on 6 October 2026 to 303 on 16 November. The estimate for linkback checker, ranked 8th both times, fell from 1,783 to 0.2.",
+      src: "/features/domain-overview/hiresheblyseo-domain-overview-traffic-estimate-two-dates.png",
+      alt: "Two bar charts for hiresheblyseo.example in the US. Whole-site estimated organic traffic fell from 4,556 visits a month on 6 October 2026 to 303 on 16 November. The estimate for linkback checker, ranked 8th both times, fell from 1,783 to 0.2.",
       caption:
         "Same site, same position, two estimates five weeks apart. The ranking held; the estimate didn't.",
       width: 1600,
@@ -724,10 +724,10 @@ export const featurePages = {
       {
         question: "How does this compare to Semrush Domain Overview?",
         answer:
-          "YourBrand covers the core of the same report (estimated traffic, organic keywords, top keywords, and top pages) without a triple-digit monthly seat. YourBrand is open source, so you can self-host it, and the managed app starts at $10/month with usage credits included.",
+          "HireSheblySEO covers the core of the same report (estimated traffic, organic keywords, top keywords, and top pages) without a triple-digit monthly seat. HireSheblySEO is open source, so you can self-host it, and the managed app starts at $10/month with usage credits included.",
       },
       {
-        question: "Can YourBrand help with competitor keyword analysis?",
+        question: "Can HireSheblySEO help with competitor keyword analysis?",
         answer:
           "Yes. Enter a competitor's domain and you get the keywords it ranks for and its top organic pages: the raw material for finding topics worth building or defending.",
       },
@@ -742,7 +742,7 @@ export const featurePages = {
           "Yes. Choose a domain, a domain with its subdomains, a folder or one page. The keyword and page lists follow that choice. The traffic and keyword totals at the top always cover the whole domain.",
       },
       {
-        question: "Does YourBrand show domain authority?",
+        question: "Does HireSheblySEO show domain authority?",
         answer:
           "Not under that name. Domain Authority is Moz's score. The backlinks report shows a domain rank next to referring domains and spam score, so you can see what the number is built from.",
       },
@@ -798,7 +798,7 @@ export const featurePages = {
       "keyword rank tracker",
       "google rank tracker",
     ],
-    imageAlt: "YourBrand rank tracking table",
+    imageAlt: "HireSheblySEO rank tracking table",
     imageSrc:
       "https://imagedelivery.net/ysLOa6bzFaM49Jxok-TAlw/4a0f8508-1527-46a8-c91c-086456f21c00/public",
     workflows: [
@@ -833,7 +833,7 @@ export const featurePages = {
     differentiators: [
       "Rank tracking is part of the same workspace as discovery, audit, and competitor research.",
       "Optional desktop and mobile tracking helps teams avoid one-dimensional rank reports.",
-      "YourBrand can expose ranking data to AI agents through MCP.",
+      "HireSheblySEO can expose ranking data to AI agents through MCP.",
     ],
     headings: {
       workflows: "Set up a tracker, add keywords, read the movement",
@@ -845,7 +845,7 @@ export const featurePages = {
     },
     toolCallout: {
       title: "Pick what to track before you pay to track it",
-      description: "Two free tools from YourBrand. No signup required.",
+      description: "Two free tools from HireSheblySEO. No signup required.",
       links: [
         {
           title: "Free competitor keyword finder",
@@ -876,7 +876,7 @@ export const featurePages = {
       },
     ],
     contextImage: {
-      src: "/features/rank-tracking/yourbrand-rank-tracker-monthly-cost.png",
+      src: "/features/rank-tracking/hiresheblyseo-rank-tracker-monthly-cost.png",
       alt: "Grid of rank tracking costs for one read of 100, 250, 500 and 1,000 keywords on desktop and mobile at top 40. One read per check costs $0.50 to $4.99 a month on a monthly schedule, $2.00 to $19.97 weekly, and $14.98 to $149.76 daily.",
       caption:
         "The cost of one read of each keyword, by keyword count and schedule, before the incomplete-results check that every read now includes.",
@@ -899,7 +899,7 @@ export const featurePages = {
           "A rank tracker monitors where a domain appears for selected keywords over time so you can see whether SEO work is improving visibility.",
       },
       {
-        question: "Does YourBrand track mobile and desktop rankings?",
+        question: "Does HireSheblySEO track mobile and desktop rankings?",
         answer:
           "Yes: mobile, desktop, or both. Each tracked domain is configured with the devices you want, and enabling both lets you compare them side by side.",
       },
@@ -909,7 +909,7 @@ export const featurePages = {
           "Start with keywords tied to important pages, active content work, and competitor opportunities discovered in keyword research.",
       },
       {
-        question: "How often does YourBrand check rankings?",
+        question: "How often does HireSheblySEO check rankings?",
         answer:
           "Daily, weekly or monthly, set per tracker, or only when you run a check yourself. Monthly checks run at the end of the month.",
       },
@@ -975,7 +975,7 @@ export const featurePages = {
       "keyword list tool",
       "keyword planning",
     ],
-    imageAlt: "YourBrand saved keywords list",
+    imageAlt: "HireSheblySEO saved keywords list",
     imageSrc:
       "https://imagedelivery.net/ysLOa6bzFaM49Jxok-TAlw/8938a529-b443-4d4f-9869-c972f3cef900/public",
     workflows: [
@@ -1020,7 +1020,7 @@ export const featurePages = {
     },
     toolCallout: {
       title: "Build the first draft of the list for free",
-      description: "A free tool from YourBrand. No signup required.",
+      description: "A free tool from HireSheblySEO. No signup required.",
       links: [
         {
           title: "Free keyword generator",
@@ -1045,7 +1045,7 @@ export const featurePages = {
       },
     ],
     contextImage: {
-      src: "/features/saved-keywords/yourbrand-saved-keywords-tagged-by-page.png",
+      src: "/features/saved-keywords/hiresheblyseo-saved-keywords-tagged-by-page.png",
       alt: "Bar chart of 45 keyword ideas containing the word keyword, tagged by page: tool page 19 keywords and 4,600 monthly searches, how-to guide 9 and 930, definition guide 5 and 530, examples 2 and 220, other meanings 10 and 560. 16 of the 19 tool-page keywords carry an informational intent label.",
       caption:
         "One search, tagged by the page each keyword belongs on. The intent label alone would have hidden the tool page.",
@@ -1056,7 +1056,7 @@ export const featurePages = {
     related: [
       { label: "Keyword Research", href: "/features/keyword-research" },
       { label: "Rank Tracking", href: "/features/rank-tracking" },
-      { label: "YourBrand MCP", href: "/features/mcp" },
+      { label: "HireSheblySEO MCP", href: "/features/mcp" },
     ],
     faqs: [
       {
@@ -1087,7 +1087,7 @@ export const featurePages = {
       {
         question: "Can an AI assistant add keywords to my list?",
         answer:
-          "Yes. Through the YourBrand MCP server, an assistant can save up to 100 keywords at a time with their metrics and tags, read the list back, and remove keywords you no longer need. Saving uses no credits.",
+          "Yes. Through the HireSheblySEO MCP server, an assistant can save up to 100 keywords at a time with their metrics and tags, read the list back, and remove keywords you no longer need. Saving uses no credits.",
       },
     ],
   },
@@ -1107,7 +1107,7 @@ export const featurePages = {
       "ai search visibility",
       "answer engine optimization",
     ],
-    imageAlt: "YourBrand AI brand visibility report",
+    imageAlt: "HireSheblySEO AI brand visibility report",
     imageSrc:
       "https://imagedelivery.net/ysLOa6bzFaM49Jxok-TAlw/cde3e4f8-079f-4890-cb17-371087107400/public",
     workflows: [
@@ -1141,7 +1141,7 @@ export const featurePages = {
     differentiators: [
       "AI visibility sits beside classic SEO research instead of replacing it.",
       "The workflow focuses on concrete sources and mentions, not vague AI hype.",
-      "YourBrand helps teams connect AI mention and citation research to concrete SEO planning.",
+      "HireSheblySEO helps teams connect AI mention and citation research to concrete SEO planning.",
     ],
     headings: {
       workflows: "Find the questions, track the answers, read the sources",
@@ -1165,7 +1165,7 @@ export const featurePages = {
       },
     ],
     contextImage: {
-      src: "/features/ai-brand-visibility/yourbrand-ai-visibility-tracking-monthly-cost.png",
+      src: "/features/ai-brand-visibility/hiresheblyseo-ai-visibility-tracking-monthly-cost.png",
       alt: "Grid of monthly costs to track 50 prompts. ChatGPT, Gemini, AI Overviews or AI Mode: $0.10 monthly, $0.40 weekly, $3.00 daily. Perplexity: $2.60, $10.40, $78.00. Claude: $11.55, $46.20, $346.50.",
       caption:
         "Monthly cost of 50 tracked prompts on one engine, by schedule. Orange cells fit inside the Base plan's $10 of usage.",
@@ -1177,7 +1177,7 @@ export const featurePages = {
       { label: "AI Visibility Guide", href: "/docs/ai-visibility" },
       { label: "Prompt Explorer", href: "/features/ai-search-prompts" },
       { label: "Domain Overview", href: "/features/domain-overview" },
-      { label: "YourBrand MCP", href: "/features/mcp" },
+      { label: "HireSheblySEO MCP", href: "/features/mcp" },
     ],
     faqs: [
       {
@@ -1188,7 +1188,7 @@ export const featurePages = {
       {
         question: "How is AI visibility different from traditional SEO?",
         answer:
-          "Traditional SEO focuses on rankings and pages. YourBrand's AI visibility workflow looks at mentions, cited pages, related prompts, and platform-level metrics from supported AI-search sources.",
+          "Traditional SEO focuses on rankings and pages. HireSheblySEO's AI visibility workflow looks at mentions, cited pages, related prompts, and platform-level metrics from supported AI-search sources.",
       },
       {
         question: "Should AI visibility replace keyword research?",
@@ -1196,7 +1196,7 @@ export const featurePages = {
           "No. It should sit beside keyword, domain, backlink, and audit data so teams can understand both search rankings and answer coverage.",
       },
       {
-        question: "Which AI engines can YourBrand track?",
+        question: "Which AI engines can HireSheblySEO track?",
         answer:
           "ChatGPT, Gemini, Google AI Overviews, Google AI Mode, Claude and Perplexity. ChatGPT and Gemini are selected by default.",
       },
@@ -1208,7 +1208,7 @@ export const featurePages = {
       {
         question: "Do I need a paid plan?",
         answer:
-          "Tracking only needs credits. Prompt Research and Prompt Explorer need a paid plan on hosted YourBrand.",
+          "Tracking only needs credits. Prompt Research and Prompt Explorer need a paid plan on hosted HireSheblySEO.",
       },
     ],
   },
@@ -1228,7 +1228,7 @@ export const featurePages = {
       "ai search prompts",
       "answer engine optimization tool",
     ],
-    imageAlt: "YourBrand prompt explorer",
+    imageAlt: "HireSheblySEO prompt explorer",
     imageSrc:
       "https://imagedelivery.net/ysLOa6bzFaM49Jxok-TAlw/9f3d38f2-aa97-417c-ca74-ae378654d700/public",
     workflows: [
@@ -1261,8 +1261,8 @@ export const featurePages = {
     ],
     differentiators: [
       "Prompt Explorer lives beside Prompt Research and Prompt Tracking in your project.",
-      "YourBrand treats AI search as a research layer, not a replacement for SEO fundamentals.",
-      "YourBrand MCP lets your agent explore prompts and work with saved AI visibility results.",
+      "HireSheblySEO treats AI search as a research layer, not a replacement for SEO fundamentals.",
+      "HireSheblySEO MCP lets your agent explore prompts and work with saved AI visibility results.",
     ],
     headings: {
       workflows: "Run a prompt, read the sources, check your brand",
@@ -1274,7 +1274,7 @@ export const featurePages = {
     contextSections: [
       {
         title: "Same question, four shortlists",
-        body: 'We asked all four models "What is the best affordable SEO tool for a small business owner?" with web search on. ChatGPT, Claude and Perplexity all picked Mangools. Gemini listed SE Ranking first. Every model named Google Search Console, Semrush and Ahrefs, and none named YourBrand. Their sources barely overlapped: 34 citations across the four answers, and only three sites cited by more than one model. ChatGPT\'s four searches all asked for official pricing pages. One run per model is a snapshot, so run a prompt more than once before you act on it.',
+        body: 'We asked all four models "What is the best affordable SEO tool for a small business owner?" with web search on. ChatGPT, Claude and Perplexity all picked Mangools. Gemini listed SE Ranking first. Every model named Google Search Console, Semrush and Ahrefs, and none named HireSheblySEO. Their sources barely overlapped: 34 citations across the four answers, and only three sites cited by more than one model. ChatGPT\'s four searches all asked for official pricing pages. One run per model is a snapshot, so run a prompt more than once before you act on it.',
       },
       {
         title: "Four models, one prompt, side by side",
@@ -1286,10 +1286,10 @@ export const featurePages = {
       },
     ],
     contextImage: {
-      src: "/features/ai-search-prompts/yourbrand-prompt-explorer-four-model-shortlists.png",
-      alt: "Dot matrix of the tools ChatGPT, Claude, Gemini and Perplexity named for one prompt about affordable SEO tools for a small business. Mangools is the top pick for ChatGPT, Claude and Perplexity; Gemini lists SE Ranking first. Google Search Console, Semrush and Ahrefs appear in all four answers. YourBrand appears in none.",
+      src: "/features/ai-search-prompts/hiresheblyseo-prompt-explorer-four-model-shortlists.png",
+      alt: "Dot matrix of the tools ChatGPT, Claude, Gemini and Perplexity named for one prompt about affordable SEO tools for a small business. Mangools is the top pick for ChatGPT, Claude and Perplexity; Gemini lists SE Ranking first. Google Search Console, Semrush and Ahrefs appear in all four answers. HireSheblySEO appears in none.",
       caption:
-        "One prompt, four models, four different shortlists. YourBrand wasn't named by any of them.",
+        "One prompt, four models, four different shortlists. HireSheblySEO wasn't named by any of them.",
       width: 1600,
       height: 900,
     },
@@ -1297,7 +1297,7 @@ export const featurePages = {
     related: [
       { label: "AI Visibility", href: "/features/ai-brand-visibility" },
       { label: "Keyword Research", href: "/features/keyword-research" },
-      { label: "YourBrand MCP", href: "/features/mcp" },
+      { label: "HireSheblySEO MCP", href: "/features/mcp" },
     ],
     faqs: [
       {
@@ -1328,7 +1328,7 @@ export const featurePages = {
       {
         question: "How much does Prompt Explorer cost?",
         answer:
-          "It needs a paid plan on hosted YourBrand, and each new answer uses credits for the model usage. Answers are saved for seven days, so asking the same prompt with the same settings in the same project that week is free.",
+          "It needs a paid plan on hosted HireSheblySEO, and each new answer uses credits for the model usage. Answers are saved for seven days, so asking the same prompt with the same settings in the same project that week is free.",
       },
     ],
   },

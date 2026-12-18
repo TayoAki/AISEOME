@@ -16,7 +16,7 @@ export const Route = createFileRoute("/_marketing/seo-report")({
       description:
         "Enter your website and get a written SEO report by email: who your customer is, the keywords they search, who ranks for them, and the pages to build.",
       path: TOOL.path,
-      titleSuffix: "YourBrand",
+      titleSuffix: "HireSheblySEO",
     }),
   component: SeoReportPage,
 });
@@ -35,7 +35,7 @@ const FAQS = [
   {
     question: "Where does the data come from?",
     answer:
-      "Search volumes, keyword difficulty, and Google results come from DataForSEO, the same source YourBrand uses. Choose your target country to see what people search for there. The form shows which language we use for keywords. Every number is an estimate.",
+      "Search volumes, keyword difficulty, and Google results come from DataForSEO, the same source HireSheblySEO uses. Choose your target country to see what people search for there. The form shows which language we use for keywords. Every number is an estimate.",
   },
   {
     question: "Who writes it?",
@@ -50,7 +50,7 @@ const FAQS = [
   {
     question: "Can I keep my site out of this?",
     answer:
-      "Yes. The report reader obeys robots.txt under the name yourbrand-reports, and you can email support@yourbrand.example to stop reports about your site.",
+      "Yes. The report reader obeys robots.txt under the name hiresheblyseo-reports, and you can email support@hiresheblyseo.example to stop reports about your site.",
   },
 ];
 
@@ -84,7 +84,7 @@ function SeoReportPage() {
       faqs={FAQS}
       cta={{
         heading: "Act on the report",
-        body: "Track your rankings for the report's keywords and research more in YourBrand. Start with free trial credits.",
+        body: "Track your rankings for the report's keywords and research more in HireSheblySEO. Start with free trial credits.",
         featureLabel: "Learn about Keyword Research",
       }}
     >

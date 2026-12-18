@@ -11,6 +11,6 @@ export async function assertPaidAiSearchPlan(
   if (await customerHasPaidPlan(organizationId)) return;
   throw new AppError(
     "PAYMENT_REQUIRED",
-    `${feature} needs a paid YourBrand plan, and this account doesn't have one.`,
+    `${feature} needs a paid HireSheblySEO plan, and this account doesn't have one.`,
   );
 }

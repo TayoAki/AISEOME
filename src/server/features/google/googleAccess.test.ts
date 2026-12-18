@@ -33,7 +33,7 @@ afterEach(() => {
 });
 
 describe("Google behind an Every App gateway", () => {
-  it("uses no Google client of YourBrand's own, even when one is set", async () => {
+  it("uses no Google client of HireSheblySEO's own, even when one is set", async () => {
     Object.assign(workerEnv, { AUTH_MODE: "everyapp", ...GOOGLE_CLIENT });
 
     expect(await getGoogleAccessMode()).toBe("gateway");
@@ -41,13 +41,13 @@ describe("Google behind an Every App gateway", () => {
     expect(await hasGoogleOAuthConfig()).toBe(false);
   });
 
-  it("answers YourBrand's own Search Console and Analytics callbacks with 404", async () => {
+  it("answers HireSheblySEO's own Search Console and Analytics callbacks with 404", async () => {
     Object.assign(workerEnv, { AUTH_MODE: "everyapp", ...GOOGLE_CLIENT });
 
     for (const integration of [GSC_INTEGRATION, GA4_INTEGRATION]) {
       const response = await handleGoogleOAuthCallbackRequest(
         new Request(
-          `https://yourbrand.app.everyapp.com/api/${integration.provider}/oauth/callback?code=c&state=s`,
+          `https://hiresheblyseo.app.everyapp.com/api/${integration.provider}/oauth/callback?code=c&state=s`,
         ),
         integration,
       );
@@ -56,7 +56,7 @@ describe("Google behind an Every App gateway", () => {
     expect(resolveUser).not.toHaveBeenCalled();
   });
 
-  it("keeps YourBrand's own client in the other modes", async () => {
+  it("keeps HireSheblySEO's own client in the other modes", async () => {
     Object.assign(workerEnv, {
       AUTH_MODE: "cloudflare_access",
       ...GOOGLE_CLIENT,

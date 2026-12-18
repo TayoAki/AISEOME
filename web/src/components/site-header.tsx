@@ -110,7 +110,7 @@ export function SiteHeader() {
             to="/"
             className="text-xl font-medium tracking-[-0.06em] hover:opacity-80 transition-opacity"
           >
-            YourBrand
+            HireSheblySEO
           </Link>
 
           <div className="hidden items-center gap-7 md:flex">
@@ -144,7 +144,7 @@ export function SiteHeader() {
               <GitHubIcon size={16} />
             </a>
             <a
-              href="https://app.yourbrand.example/sign-in"
+              href="https://app.hiresheblyseo.example/sign-in"
               className="hidden h-9 items-center gap-2 border-l border-[#ded9d2] pl-5 text-sm font-medium text-neutral-900 transition-colors hover:text-neutral-600 md:inline-flex"
             >
               Sign in <span aria-hidden="true">↗</span>
@@ -172,14 +172,14 @@ export function SiteHeader() {
 
             <div className="mt-8 grid gap-3">
               <a
-                href="https://app.yourbrand.example/sign-in"
+                href="https://app.hiresheblyseo.example/sign-in"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex h-13 items-center justify-center rounded-xl bg-neutral-950 px-3 text-base font-medium text-white transition-colors hover:bg-neutral-800"
               >
-                Try YourBrand
+                Try HireSheblySEO
               </a>
               <a
-                href="https://app.yourbrand.example/sign-in"
+                href="https://app.hiresheblyseo.example/sign-in"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex h-13 items-center justify-center rounded-xl border border-[#ded9d2] bg-white px-3 text-base font-medium text-neutral-800 transition-colors hover:border-neutral-900"
               >
@@ -209,12 +209,12 @@ function ResourcesDropdown() {
     {
       label: "MCP",
       href: "/docs/mcp",
-      description: "Connect YourBrand to AI clients.",
+      description: "Connect HireSheblySEO to AI clients.",
     },
     {
       label: "Skills",
       href: "/docs/skills",
-      description: "Focused YourBrand workflows.",
+      description: "Focused HireSheblySEO workflows.",
     },
     {
       label: "Strategy Library",
@@ -278,7 +278,7 @@ const featureColumns = [
     links: [
       {
         href: "/features/mcp",
-        title: "YourBrand MCP",
+        title: "HireSheblySEO MCP",
         description: "Connect Claude, Codex, and agents.",
       },
       {

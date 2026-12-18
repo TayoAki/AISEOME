@@ -9,10 +9,10 @@ import * as Cloudflare from "alchemy/Cloudflare";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 
-const WORKER_PREFIX = "yourbrand";
+const WORKER_PREFIX = "hiresheblyseo";
 
-// The one stage that adopts yourbrand.example's live hosted resources (unsuffixed
-// names, app.yourbrand.example domain, Postgres). Deliberately not "prod" so a
+// The one stage that adopts hiresheblyseo.example's live hosted resources (unsuffixed
+// names, app.hiresheblyseo.example domain, Postgres). Deliberately not "prod" so a
 // self-hoster's stage name can't collide with the adoption path.
 export const HOSTED_PROD_STAGE = "hosted-prod";
 

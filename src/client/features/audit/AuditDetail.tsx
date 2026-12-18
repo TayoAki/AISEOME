@@ -242,7 +242,7 @@ function Body({
   );
 }
 
-/** "yourbrand.example", or "example.com/blog" for an audit started below the root. */
+/** "hiresheblyseo.example", or "example.com/blog" for an audit started below the root. */
 function siteName(startUrl: string) {
   const path = extractPathname(startUrl);
   return extractHostname(startUrl) + (path && path !== "/" ? path : "");

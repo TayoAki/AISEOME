@@ -38,8 +38,8 @@ function answer(
     branded: false,
     status: "completed",
     hasAnswer: 1,
-    brandName: "YourBrand",
-    brandDomain: "yourbrand.example",
+    brandName: "HireSheblySEO",
+    brandDomain: "hiresheblyseo.example",
     mentioned,
     cited: false,
     ...overrides,
@@ -118,7 +118,7 @@ describe("loadAiTrend", () => {
 
   it.each([
     ["market", {}, { locationCode: 2826 }],
-    ["brand", { brandDomain: "yourbrand.org" }, {}],
+    ["brand", { brandDomain: "hiresheblyseo.org" }, {}],
   ] as const)(
     "reports a scope change when the %s changes",
     async (_, answerChange, runChange) => {

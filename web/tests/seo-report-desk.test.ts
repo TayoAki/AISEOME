@@ -178,7 +178,7 @@ describe("the line", () => {
         addToAudience: false,
         // No site: whoever asked chose its name.
         dataVariables: {
-          source: "yourbrand.example/seo-report",
+          source: "hiresheblyseo.example/seo-report",
           reason:
             "We had more requests than we could write. You can ask again.",
         },
@@ -271,10 +271,10 @@ describe("a run", () => {
     expect(rest).toEqual({
       domain: "site.example",
       signupUrl:
-        "https://app.yourbrand.example/sign-up?domain=site.example&utm_source=seo-report&utm_medium=email&utm_content=yourbrand.example%2Fseo-report",
-      source: "yourbrand.example/seo-report",
+        "https://app.hiresheblyseo.example/sign-up?domain=site.example&utm_source=seo-report&utm_medium=email&utm_content=hiresheblyseo.example%2Fseo-report",
+      source: "hiresheblyseo.example/seo-report",
     });
-    const token = /^https:\/\/yourbrand\.example\/seo-report\/r\/([a-f0-9]{32})$/.exec(
+    const token = /^https:\/\/hiresheblyseo\.example\/seo-report\/r\/([a-f0-9]{32})$/.exec(
       reportUrl!,
     )?.[1];
     expect(await desk.report(token!)).toMatchObject({ site: "site.example" });

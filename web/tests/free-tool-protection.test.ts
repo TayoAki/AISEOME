@@ -12,7 +12,7 @@ import {
 } from "../src/lib/free-tools/server";
 
 const request = (headers: Record<string, string> = {}) =>
-  new Request("https://yourbrand.example/api/backlink-check", {
+  new Request("https://hiresheblyseo.example/api/backlink-check", {
     method: "POST",
     headers: { "cf-connecting-ip": "203.0.113.1", ...headers },
   });
@@ -33,7 +33,7 @@ beforeEach(() => {
   fetchMock = vi.fn().mockResolvedValue(
     Response.json({
       success: true,
-      hostname: "yourbrand.example",
+      hostname: "hiresheblyseo.example",
       action: "free_tool",
     }),
   );
@@ -76,7 +76,7 @@ describe("public tool verification", () => {
   it.each([
     { success: false },
     { success: true, hostname: "other.example", action: "free_tool" },
-    { success: true, hostname: "yourbrand.example", action: "login" },
+    { success: true, hostname: "hiresheblyseo.example", action: "login" },
     { success: true },
   ])("rejects invalid or mismatched verification %j", async (data) => {
     fetchMock.mockResolvedValue(Response.json(data));
@@ -103,7 +103,7 @@ describe("public tool verification", () => {
 
 describe("body and budget protections", () => {
   it("rejects oversized streamed JSON without relying on Content-Length", async () => {
-    const req = new Request("https://yourbrand.example/api/backlink-check", {
+    const req = new Request("https://hiresheblyseo.example/api/backlink-check", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ target: "a".repeat(17000) }),
@@ -112,12 +112,12 @@ describe("body and budget protections", () => {
   });
   it("requires JSON and accepts an ordinary small request", async () => {
     expect(((await readToolBody(request())) as Response).status).toBe(415);
-    const req = new Request("https://yourbrand.example/api/backlink-check", {
+    const req = new Request("https://hiresheblyseo.example/api/backlink-check", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: '{"target":"yourbrand.example"}',
+      body: '{"target":"hiresheblyseo.example"}',
     });
-    expect(await readToolBody(req)).toEqual({ target: "yourbrand.example" });
+    expect(await readToolBody(req)).toEqual({ target: "hiresheblyseo.example" });
   });
   it("fails closed if budget coordination is missing or fails", async () => {
     const input = {
@@ -162,13 +162,13 @@ describe("body and budget protections", () => {
 
 describe("every free API protects cache hits and provider calls", () => {
   const cases = [
-    ["backlink-check", { target: "yourbrand.example" }],
-    ["competitor-keyword-finder", { target: "yourbrand.example", locationCode: 2840 }],
+    ["backlink-check", { target: "hiresheblyseo.example" }],
+    ["competitor-keyword-finder", { target: "hiresheblyseo.example", locationCode: 2840 }],
     ["keyword-generator", { keyword: "email marketing", locationCode: 2840 }],
-    ["website-traffic-checker", { target: "yourbrand.example", locationCode: 2840 }],
-    ["competitor-analysis", { competitor: "yourbrand.example", locationCode: 2840 }],
-    ["spam-score-checker", { target: "yourbrand.example" }],
-    ["domain-age-checker", { domains: ["yourbrand.example"] }],
+    ["website-traffic-checker", { target: "hiresheblyseo.example", locationCode: 2840 }],
+    ["competitor-analysis", { competitor: "hiresheblyseo.example", locationCode: 2840 }],
+    ["spam-score-checker", { target: "hiresheblyseo.example" }],
+    ["domain-age-checker", { domains: ["hiresheblyseo.example"] }],
   ] as const;
   it.each(cases)(
     "%s rejects missing verification before cache or provider access",
@@ -178,7 +178,7 @@ describe("every free API protects cache hits and provider calls", () => {
       vi.stubGlobal("caches", { default: { match } });
       const { Route } = await import(`../src/routes/api/${slug}.ts`);
       const response = await Route.server.handlers.POST({
-        request: new Request(`https://yourbrand.example/api/${slug}`, {
+        request: new Request(`https://hiresheblyseo.example/api/${slug}`, {
           method: "POST",
           headers: {
             "content-type": "application/json",
@@ -203,7 +203,7 @@ describe("every free API protects cache hits and provider calls", () => {
       });
       const { Route } = await import(`../src/routes/api/${slug}.ts`);
       const response = await Route.server.handlers.POST({
-        request: new Request(`https://yourbrand.example/api/${slug}`, {
+        request: new Request(`https://hiresheblyseo.example/api/${slug}`, {
           method: "POST",
           headers: {
             "content-type": "application/json",
@@ -229,7 +229,7 @@ describe("every free API protects cache hits and provider calls", () => {
         match: vi
           .fn()
           .mockResolvedValue(
-            Response.json({ ok: true, data: { target: "yourbrand.example" } }),
+            Response.json({ ok: true, data: { target: "hiresheblyseo.example" } }),
           ),
       },
     });
@@ -240,13 +240,13 @@ describe("every free API protects cache hits and provider calls", () => {
       };
     };
     const response = await route.server.handlers.POST({
-      request: new Request("https://yourbrand.example/api/backlink-check", {
+      request: new Request("https://hiresheblyseo.example/api/backlink-check", {
         method: "POST",
         headers: {
           "content-type": "application/json",
           "cf-connecting-ip": "203.0.113.2",
         },
-        body: JSON.stringify({ target: "yourbrand.example", turnstileToken: "token" }),
+        body: JSON.stringify({ target: "hiresheblyseo.example", turnstileToken: "token" }),
       }),
     });
     expect(response.status).toBe(200);
@@ -317,7 +317,7 @@ describe("keyword discovery provider contracts", () => {
         .mockResolvedValueOnce(
           Response.json({
             success: true,
-            hostname: "yourbrand.example",
+            hostname: "hiresheblyseo.example",
             action: "free_tool",
           }),
         )
@@ -328,7 +328,7 @@ describe("keyword discovery provider contracts", () => {
         );
       const { Route } = await import(`../src/routes/api/${slug}.ts`);
       const response = await Route.server.handlers.POST({
-        request: new Request(`https://yourbrand.example/api/${slug}`, {
+        request: new Request(`https://hiresheblyseo.example/api/${slug}`, {
           method: "POST",
           headers: {
             "content-type": "application/json",

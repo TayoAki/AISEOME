@@ -21,8 +21,8 @@ import { getSetupIssueSummary } from "@/server/lib/setup-status";
 import { isTelemetryOptOutValue } from "@/shared/selfhost-checks";
 
 // Self-host telemetry goes to your own PostHog project and is off until
-// YOURBRAND_TELEMETRY_POSTHOG_KEY is set.
-const SELF_HOST_POSTHOG_KEY_ENV = "YOURBRAND_TELEMETRY_POSTHOG_KEY";
+// HIRESHEBLYSEO_TELEMETRY_POSTHOG_KEY is set.
+const SELF_HOST_POSTHOG_KEY_ENV = "HIRESHEBLYSEO_TELEMETRY_POSTHOG_KEY";
 const SELF_HOST_POSTHOG_HOST = "https://us.i.posthog.com";
 
 async function getSelfHostPostHogKey() {
@@ -133,7 +133,7 @@ async function telemetryIsDisabled() {
   if (isEveryAppAuthMode(await getOptionalEnvValue("AUTH_MODE"))) return true;
   if (
     isTelemetryOptOutValue(
-      await getOptionalEnvValue("YOURBRAND_TELEMETRY_DISABLED"),
+      await getOptionalEnvValue("HIRESHEBLYSEO_TELEMETRY_DISABLED"),
     )
   ) {
     return true;

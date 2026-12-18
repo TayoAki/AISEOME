@@ -1,5 +1,5 @@
 # Moves an installation of the old Docker image (ghcr.io/tayoaki/aiseome,
-# Miniflare state in its yourbrand_data volume) into this stack. Add this file
+# Miniflare state in its hiresheblyseo_data volume) into this stack. Add this file
 # for one start, with the old installation stopped and LEGACY_VOLUME set to its
 # data volume (docker volume ls):
 #   docker compose -f deploy/standalone/compose.yaml \
@@ -9,7 +9,7 @@ services:
   migrate:
     # The image's build stage: it has Miniflare, the only reader of the old
     # storage format, which the runtime image deliberately leaves out.
-    image: yourbrand-standalone-migrate:local
+    image: hiresheblyseo-standalone-migrate:local
     build:
       context: ../..
       dockerfile: deploy/standalone/Dockerfile

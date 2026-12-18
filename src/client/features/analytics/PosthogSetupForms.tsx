@@ -45,9 +45,9 @@ const credentialsSchema = (keyOnGateway: boolean) =>
 
 const PROBLEM_COPY: Record<AnalyticsSetupProblem, string> = {
   [AnalyticsSetupProblem.HostRejected]:
-    "YourBrand can't reach that address. Use your instance's public https address.",
+    "HireSheblySEO can't reach that address. Use your instance's public https address.",
   [AnalyticsSetupProblem.SelfHostedUnavailable]:
-    "This YourBrand install can connect PostHog Cloud only.",
+    "This HireSheblySEO install can connect PostHog Cloud only.",
   [AnalyticsSetupProblem.KeyRejected]:
     "PostHog rejected this key. Check that it can read projects and run queries.",
   [AnalyticsSetupProblem.PlanRequired]:

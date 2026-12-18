@@ -11,14 +11,14 @@ vi.mock("cloudflare:workers", () => ({ env: {} }));
 it("distinguishes zero from missing spam scores and marks likely spam from the threshold up", () => {
   const rows = mapBacklinksRows(
     [undefined, null, 0, 39, 40].map((score) => ({
-      url_from: "https://yourbrand.example/",
+      url_from: "https://hiresheblyseo.example/",
       backlink_spam_score: score,
     })),
   );
   const html = renderToStaticMarkup(
     createElement(LinksTable, {
       rows,
-      targetHost: "yourbrand.example",
+      targetHost: "hiresheblyseo.example",
       sort: { field: "firstSeen", dir: "desc" },
       onSort: vi.fn(),
       expansion: null,

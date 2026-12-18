@@ -7,7 +7,7 @@ import { handleAuthenticatedOpenSeoMcpRequest } from "@/server/mcp/transport";
 
 vi.mock("cloudflare:workers", () => ({ env: {} }));
 vi.mock("@/lib/auth", () => ({
-  getHostedBaseUrl: () => "https://yourbrand.test",
+  getHostedBaseUrl: () => "https://hiresheblyseo.test",
 }));
 
 // The hosted transport re-checks membership per request; mocking the
@@ -51,10 +51,10 @@ function request(
   body?: unknown,
   headers?: Record<string, string>,
 ) {
-  return new Request("https://yourbrand.test/mcp", {
+  return new Request("https://hiresheblyseo.test/mcp", {
     method,
     headers: {
-      Host: "yourbrand.test",
+      Host: "hiresheblyseo.test",
       Accept: "application/json, text/event-stream",
       "Content-Type": "application/json",
       ...headers,
@@ -74,7 +74,7 @@ describe("Agents SDK v2 MCP transport", () => {
         token: "access-token",
         clientId: "client-1",
         scopes: ["mcp"],
-        resource: "https://yourbrand.test/mcp",
+        resource: "https://hiresheblyseo.test/mcp",
         props,
       },
     } as ExecutionContext;
@@ -125,7 +125,7 @@ describe("Agents SDK v2 MCP transport", () => {
       userId: "user-1",
       userEmail: "user@example.com",
       organizationId: "org-1",
-      baseUrl: "https://yourbrand.test",
+      baseUrl: "https://hiresheblyseo.test",
       clientId: "client-1",
       scopes: ["mcp"],
     });
@@ -155,7 +155,7 @@ describe("Agents SDK v2 MCP transport", () => {
     await expect(
       call("chrome-extension://pghallcbnfabbgfijhbcldaapmgidnaa"),
     ).resolves.toMatchObject({ status: 200 });
-    await expect(call("https://yourbrand.test")).resolves.toMatchObject({
+    await expect(call("https://hiresheblyseo.test")).resolves.toMatchObject({
       status: 200,
     });
     await expect(call()).resolves.toMatchObject({ status: 200 });

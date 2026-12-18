@@ -67,7 +67,7 @@ export function SummaryTiles({ deck }: { deck: WrappedDeckData }) {
     tiles.push(
       <Tile
         key="activity"
-        label="Actions in YourBrand"
+        label="Actions in HireSheblySEO"
         value={fmtInt(activityTotal(activity))}
         spark={weeklyActivity(activity, deck.period)}
       />,

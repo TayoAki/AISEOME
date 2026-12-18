@@ -53,7 +53,7 @@ export function ApiKeySettings() {
 
   const mcpUrl =
     typeof window === "undefined"
-      ? "https://app.yourbrand.example/mcp"
+      ? "https://app.hiresheblyseo.example/mcp"
       : `${window.location.origin}/mcp`;
 
   const apiKeysQuery = useQuery({
@@ -187,7 +187,7 @@ export function ApiKeySettings() {
           remote agents such as Hermes.{" "}
           <a
             className="o-ws-link"
-            href="https://yourbrand.example/docs/mcp"
+            href="https://hiresheblyseo.example/docs/mcp"
             target="_blank"
             rel="noreferrer"
           >

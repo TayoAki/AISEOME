@@ -1,12 +1,12 @@
 ---
 name: customer-keywords
-description: Finds the keywords and pages a site should target from who its ideal customer is and their search intent (what they're trying to get done when they search), using YourBrand keyword and search result data. Works out the customer and intent from the site when the user doesn't name them. Use when the user describes who they want to reach, asks what their customers search for, or wants keywords based on their audience rather than their existing pages.
+description: Finds the keywords and pages a site should target from who its ideal customer is and their search intent (what they're trying to get done when they search), using HireSheblySEO keyword and search result data. Works out the customer and intent from the site when the user doesn't name them. Use when the user describes who they want to reach, asks what their customers search for, or wants keywords based on their audience rather than their existing pages.
 license: MIT
 ---
 
 # Customer keywords
 
-Start from the customer, not the site's pages: who they are and their search intent, what they're trying to get done when they search. Brainstorm what that person types, measure it, check that Google serves those searches to the same person, and group what's left into families, one page each. Needs the YourBrand MCP server connected (https://yourbrand.example).
+Start from the customer, not the site's pages: who they are and their search intent, what they're trying to get done when they search. Brainstorm what that person types, measure it, check that Google serves those searches to the same person, and group what's left into families, one page each. Needs the HireSheblySEO MCP server connected (https://hiresheblyseo.example).
 
 For keywords competitors rank for and the site doesn't, use `keyword-gap` instead.
 
@@ -16,7 +16,7 @@ For keywords competitors rank for and the site doesn't, use `keyword-gap` instea
 - The customer and their search intent, such as "homeschoolers aged 17 to 20, or their parents", looking for "a college or an alternative to college". The same person searches for many things; the intent keeps the searches that lead to what the site offers. Use the user's if they gave them. If not, write them yourself from the site and `get_project_context`. Don't stop to ask; name them at the top of the report so the user can correct them.
 - The market. Use the project's default unless the customer is clearly in another country.
 
-If YourBrand isn't connected, say so and stop. Don't estimate search volumes yourself.
+If HireSheblySEO isn't connected, say so and stop. Don't estimate search volumes yourself.
 
 ## Steps
 
@@ -68,5 +68,5 @@ Under a page, so it and the plan make two pages. Bullets and tables: no paragrap
 
 ## Notes
 
-- A run is about 8 YourBrand calls and 200 to 300 credits; three test runs used 737 together. Tell the user before going past 2,000 credits. If credits run out, report what you have and say what's missing.
+- A run is about 8 HireSheblySEO calls and 200 to 300 credits; three test runs used 737 together. Tell the user before going past 2,000 credits. If credits run out, report what you have and say what's missing.
 - Volumes, difficulty and positions are estimates for one market. Write `unknown` for any value a tool didn't return, treat a difficulty of 0 or null as unknown, and don't report one check of page one as a fixed ranking.

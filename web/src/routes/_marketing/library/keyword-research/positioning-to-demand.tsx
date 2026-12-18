@@ -44,7 +44,7 @@ export const Route = createFileRoute(
       title: "Does Your Positioning Have Search Demand Behind It?",
       description: frontmatter.description,
       path: PATH,
-      titleSuffix: "YourBrand Library",
+      titleSuffix: "HireSheblySEO Library",
       ogType: "article",
     }),
   component: () => (

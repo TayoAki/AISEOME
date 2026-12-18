@@ -212,5 +212,5 @@ export function withSavedResultLink(
   const url = buildDashboardUrl(context.baseUrl, path, {
     utm_content: "saved_result",
   });
-  return `${text}\n\nSaved to your YourBrand project: ${url}`;
+  return `${text}\n\nSaved to your HireSheblySEO project: ${url}`;
 }

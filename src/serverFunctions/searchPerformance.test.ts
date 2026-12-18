@@ -46,7 +46,7 @@ const data = {
   country: "SWE",
   device: "MOBILE" as const,
   pageFilter: { operator: "contains" as const, expression: "/collections/" },
-  queryFilter: { operator: "equals" as const, expression: "YourBrand" },
+  queryFilter: { operator: "equals" as const, expression: "HireSheblySEO" },
 };
 const sentFilters = (call: number) =>
   getPerformance.mock.calls[call][0].filters;
@@ -276,7 +276,7 @@ describe("Search Performance combined filters", () => {
 
     const reportCalls = getPerformance.mock.calls.length;
     await getSearchPerformanceDetail({
-      data: { ...branded, dimension: "query", key: "yourbrand" },
+      data: { ...branded, dimension: "query", key: "hiresheblyseo" },
     });
     expect(getPerformance).toHaveBeenCalledTimes(reportCalls + 3);
     for (

@@ -106,11 +106,11 @@ export function Notices({
         Run it again after the limit resets, or ask the site owner to allow the{" "}
         <a
           className="o-link"
-          href="https://yourbrand.example/docs/crawler"
+          href="https://hiresheblyseo.example/docs/crawler"
           target="_blank"
           rel="noreferrer"
         >
-          YourBrand-Audit crawler
+          HireSheblySEO-Audit crawler
         </a>
         .
       </Notice>,

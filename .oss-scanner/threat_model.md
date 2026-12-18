@@ -1,14 +1,14 @@
-# YourBrand threat model
+# HireSheblySEO threat model
 
-## What YourBrand is
+## What HireSheblySEO is
 
-YourBrand is an open-source SEO platform: keyword, SERP and backlink research, site audits, rank tracking, and Google Search Console (GSC) and Google Analytics (GA4) reporting. Users save HTML reports and connect AI clients through an MCP server. It is a TanStack Start app on Cloudflare Workers with D1 (SQLite) or Postgres.
+HireSheblySEO is an open-source SEO platform: keyword, SERP and backlink research, site audits, rank tracking, and Google Search Console (GSC) and Google Analytics (GA4) reporting. Users save HTML reports and connect AI clients through an MCP server. It is a TanStack Start app on Cloudflare Workers with D1 (SQLite) or Postgres.
 
-`AUTH_MODE` (`src/lib/auth-mode.ts`) sets how YourBrand runs:
+`AUTH_MODE` (`src/lib/auth-mode.ts`) sets how HireSheblySEO runs:
 
 | Mode                | Where it runs                                     | Login                     | Billing                                  |
 | ------------------- | ------------------------------------------------- | ------------------------- | ---------------------------------------- |
-| `hosted`            | app.yourbrand.example, multi-tenant               | Better Auth, free sign-up | Autumn credits                           |
+| `hosted`            | app.hiresheblyseo.example, multi-tenant           | Better Auth, free sign-up | Autumn credits                           |
 | `local_noauth`      | Docker default (`deploy/docker/`, `compose.yaml`) | none                      | none (operator pays DataForSEO directly) |
 | `cloudflare_access` | operator's Cloudflare account (`deploy/alchemy/`) | Cloudflare Access         | none (operator pays DataForSEO directly) |
 
@@ -113,7 +113,7 @@ The organization id comes from the signed-in session, never from the client.
 - `local_noauth` has no login, so `/mcp` is open. It is meant to run behind the operator's own auth (`docs/SELF_HOSTING_DOCKER.md`, `docs/SELF_HOSTING_DOCKER_LEGACY.md`).
 - Every `cloudflare_access` user is owner of the one shared workspace.
 - Paid-plan checks, credit checks and report sharing are hosted-only.
-- The self-host telemetry heartbeat (`src/server/lib/self-host-telemetry.ts`) and preflight beacon (`scripts/selfhost-preflight.ts`). They send aggregate counts, a random install id, version, deploy target, database backend, install age, and the names of failed setup checks. They never send URLs, keywords or emails. Documented in `docs/SELF_HOSTING_DOCKER.md`; off with `YOURBRAND_TELEMETRY_DISABLED` or `DO_NOT_TRACK`.
+- The self-host telemetry heartbeat (`src/server/lib/self-host-telemetry.ts`) and preflight beacon (`scripts/selfhost-preflight.ts`). They send aggregate counts, a random install id, version, deploy target, database backend, install age, and the names of failed setup checks. They never send URLs, keywords or emails. Documented in `docs/SELF_HOSTING_DOCKER.md`; off with `HIRESHEBLYSEO_TELEMETRY_DISABLED` or `DO_NOT_TRACK`.
 - Self-host `/api/health` lists which features are configured (never the values).
 - Anything needing the operator's Cloudflare account, environment, or database.
 
@@ -155,7 +155,7 @@ Run the app offline in hosted mode:
 ```sh
 AUTH_MODE=hosted BETTER_AUTH_URL=http://localhost:3001 BETTER_AUTH_SECRET=any-32-or-more-characters-will-do \
 GOOGLE_CLIENT_ID=placeholder GOOGLE_CLIENT_SECRET=placeholder BYPASS_EMAIL_VERIFICATION=true \
-CLOUDFLARE_INCLUDE_PROCESS_ENV=true YOURBRAND_TELEMETRY_DISABLED=1 VITE_SHOW_DEVTOOLS=false \
+CLOUDFLARE_INCLUDE_PROCESS_ENV=true HIRESHEBLYSEO_TELEMETRY_DISABLED=1 VITE_SHOW_DEVTOOLS=false \
   bash -c 'pnpm run db:migrate:local && pnpm exec vite preview --port 3001 --host localhost'
 ```
 
@@ -179,7 +179,7 @@ curl -s -b alice.jar -H 'content-type: application/json' -H 'origin: http://loca
 
 ## How we rate severity
 
-A report without a working reproduction is capped at Medium. A dependency CVE needs a reachable YourBrand code path. Unless noted, assume the attacker has at most a free hosted account.
+A report without a working reproduction is capped at Medium. A dependency CVE needs a reachable HireSheblySEO code path. Unless noted, assume the attacker has at most a free hosted account.
 
 **Critical:**
 
@@ -199,7 +199,7 @@ A report without a working reproduction is capped at Medium. A dependency CVE ne
   - a skipped credit check
   - a way around the free-tool budget
   - farming free credits past the sign-up controls
-- stored XSS that runs on app.yourbrand.example in another user's session
+- stored XSS that runs on app.hiresheblyseo.example in another user's session
 - script that escapes the report sandbox
 - reading a shared report without its token
 

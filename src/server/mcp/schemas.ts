@@ -10,7 +10,7 @@ export const projectIdSchema = z
   .string()
   .min(1)
   .describe(
-    "Required. The YourBrand project ID to scope this call to. Get one from list_projects.",
+    "Required. The HireSheblySEO project ID to scope this call to. Get one from list_projects.",
   );
 
 // Country codes only. DataForSEO rejects an unknown location_code with a 40501

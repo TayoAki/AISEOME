@@ -17,12 +17,12 @@ for (const entry of entries) {
   if (sha(await readFile(join(directory, entry.file))) !== entry.sha256)
     throw new Error(`Export checksum mismatch: ${entry.file}`);
 }
-const { YOURBRAND_OPERATOR_SECRET } = JSON.parse(
+const { HIRESHEBLYSEO_OPERATOR_SECRET } = JSON.parse(
   await readFile("/config/secrets.json", "utf8"),
 );
 const headers = {
   "content-type": "application/json",
-  "x-yourbrand-operator-secret": YOURBRAND_OPERATOR_SECRET,
+  "x-hiresheblyseo-operator-secret": HIRESHEBLYSEO_OPERATOR_SECRET,
 };
 const endpoint = "http://127.0.0.1:8080/api/standalone/import";
 async function command(body) {
@@ -47,7 +47,7 @@ for (const entry of manifest.artifacts) {
   const response = await fetch(`${endpoint}?artifact=1`, {
     method: "POST",
     headers: {
-      "x-yourbrand-operator-secret": YOURBRAND_OPERATOR_SECRET,
+      "x-hiresheblyseo-operator-secret": HIRESHEBLYSEO_OPERATOR_SECRET,
       "x-artifact-sha256": entry.sha256,
       "x-artifact-key": encodeURIComponent(entry.key),
       "x-artifact-metadata": JSON.stringify({

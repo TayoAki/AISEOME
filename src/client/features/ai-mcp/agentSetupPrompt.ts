@@ -1,4 +1,4 @@
-import installerSkill from "../../../../.agents/skills/setup-yourbrand/SKILL.md?raw";
+import installerSkill from "../../../../.agents/skills/setup-hiresheblyseo/SKILL.md?raw";
 import updatePrompt from "./agentUpdatePrompt.md?raw";
 
 export const agentUpdatePrompt = updatePrompt.trim();
@@ -8,5 +8,5 @@ export function getAgentSetupPrompt(origin: string) {
   const instructions = installerSkill
     .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "")
     .trim();
-  return instructions.replaceAll("https://app.yourbrand.example", origin);
+  return instructions.replaceAll("https://app.hiresheblyseo.example", origin);
 }

@@ -1,8 +1,8 @@
-# YourBrand for OpenClaw
+# HireSheblySEO for OpenClaw
 
 SEO made simple.
 
-YourBrand gives your agent real SEO data and guided workflows, so its advice is grounded in your website instead of generic recommendations.
+HireSheblySEO gives your agent real SEO data and guided workflows, so its advice is grounded in your website instead of generic recommendations.
 
 ## What you can do
 
@@ -14,19 +14,19 @@ YourBrand gives your agent real SEO data and guided workflows, so its advice is 
 - Work with Google Search Console and Analytics data
 - Research AI prompts and track brand mentions, citations, and competitors
 
-The plugin includes twelve skills that guide your agent through complete SEO workflows, plus the hosted YourBrand MCP server for live data and project management.
+The plugin includes twelve skills that guide your agent through complete SEO workflows, plus the hosted HireSheblySEO MCP server for live data and project management.
 
 ## Connect
 
 ```bash
-openclaw plugins install @everyapp/yourbrand
+openclaw plugins install @everyapp/hiresheblyseo
 ```
 
-Then open OpenClaw Control UI: Settings, Plugins, YourBrand, **Sign in**. You sign in to your YourBrand account in the browser and approve the connection. There is no API key to configure, and the package holds no token or secret.
+Then open OpenClaw Control UI: Settings, Plugins, HireSheblySEO, **Sign in**. You sign in to your HireSheblySEO account in the browser and approve the connection. There is no API key to configure, and the package holds no token or secret.
 
-To check the connection without using credits, ask: "Use YourBrand to check my connection and list my projects."
+To check the connection without using credits, ask: "Use HireSheblySEO to check my connection and list my projects."
 
-You need a YourBrand account. The plugin package is free and open source. Hosted YourBrand plans and usage credits are described at [yourbrand.example/pricing](https://yourbrand.example/pricing), and YourBrand can also be [self-hosted](https://github.com/TayoAki/AISEOME#self-hosting).
+You need a HireSheblySEO account. The plugin package is free and open source. Hosted HireSheblySEO plans and usage credits are described at [hiresheblyseo.example/pricing](https://hiresheblyseo.example/pricing), and HireSheblySEO can also be [self-hosted](https://github.com/TayoAki/AISEOME#self-hosting).
 
 ## Try it
 
@@ -39,9 +39,9 @@ You need a YourBrand account. The plugin package is free and open source. Hosted
 
 ## Links
 
-- [YourBrand](https://yourbrand.example)
-- [MCP documentation](https://yourbrand.example/docs/mcp)
-- [Privacy policy](https://yourbrand.example/privacy)
-- [Terms](https://yourbrand.example/terms-and-conditions)
-- [Support](https://yourbrand.example/support)
-- [Source](https://github.com/TayoAki/AISEOME/tree/main/plugins/yourbrand)
+- [HireSheblySEO](https://hiresheblyseo.example)
+- [MCP documentation](https://hiresheblyseo.example/docs/mcp)
+- [Privacy policy](https://hiresheblyseo.example/privacy)
+- [Terms](https://hiresheblyseo.example/terms-and-conditions)
+- [Support](https://hiresheblyseo.example/support)
+- [Source](https://github.com/TayoAki/AISEOME/tree/main/plugins/hiresheblyseo)

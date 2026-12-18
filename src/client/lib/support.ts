@@ -1,1 +1,1 @@
-export const SUPPORT_EMAIL = "support@yourbrand.example";
+export const SUPPORT_EMAIL = "support@hiresheblyseo.example";

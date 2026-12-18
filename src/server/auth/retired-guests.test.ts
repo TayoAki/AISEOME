@@ -122,11 +122,11 @@ it("ignores both claim cookies and a cached guest session without touching the o
   const headers = new Headers({
     cookie:
       guest.cookie +
-      "; yourbrand_guest_claim=" +
+      "; hiresheblyseo_guest_claim=" +
       token +
-      "; __Host-yourbrand_guest_claim=" +
+      "; __Host-hiresheblyseo_guest_claim=" +
       token +
-      "; yourbrand_has_account=1",
+      "; hiresheblyseo_has_account=1",
   });
   const real = await account("person");
   const signedIn = await auth.api.signInEmail({
@@ -195,7 +195,7 @@ it("keeps the transferred workspace and projects accessible to the previous clai
   );
   const { headers } = await auth.api.signInEmail({
     body: claimant.body,
-    headers: new Headers({ cookie: "yourbrand_guest_claim=" + token }),
+    headers: new Headers({ cookie: "hiresheblyseo_guest_claim=" + token }),
     returnHeaders: true,
   });
   const context = await resolveHostedContext(
@@ -237,7 +237,7 @@ it("keeps an earlier claimant signed in and refuses a transfer to a retired memb
 });
 
 it("rejects a placeholder without a guest row, with or without the session cache", async () => {
-  const guest = await account("placeholder", "guest.yourbrand.invalid");
+  const guest = await account("placeholder", "guest.hiresheblyseo.invalid");
   const tokenOnly = guest.cookie
     .split("; ")
     .filter((c) => !c.includes("session_data="))
@@ -252,13 +252,13 @@ it("rejects a placeholder without a guest row, with or without the session cache
   ).rejects.toMatchObject({ status: "UNAUTHORIZED" });
   await expect(
     auth.api.signUpEmail({
-      body: { ...guest.body, email: "new@guest.yourbrand.invalid" },
+      body: { ...guest.body, email: "new@guest.hiresheblyseo.invalid" },
     }),
   ).rejects.toMatchObject({ status: "FORBIDDEN" });
 });
 
 it("registers a new account with a stale claim cookie and leaves the historical record alone", async () => {
-  const guest = await account("signup-guest", "guest.yourbrand.invalid");
+  const guest = await account("signup-guest", "guest.hiresheblyseo.invalid");
   const token = await recordGuest(guest.id);
   const { response, headers } = await auth.api.signUpEmail({
     body: {
@@ -266,10 +266,12 @@ it("registers a new account with a stale claim cookie and leaves the historical 
       email: "new@example.test",
       password: crypto.randomUUID(),
     },
-    headers: new Headers({ cookie: "__Host-yourbrand_guest_claim=" + token }),
+    headers: new Headers({
+      cookie: "__Host-hiresheblyseo_guest_claim=" + token,
+    }),
     returnHeaders: true,
   });
-  expect(cookies(headers)).not.toContain("yourbrand_has_account");
+  expect(cookies(headers)).not.toContain("hiresheblyseo_has_account");
   expect(
     await resolveHostedContext(new Headers({ cookie: cookies(headers) })),
   ).toMatchObject({ userId: response.user.id, role: "owner" });

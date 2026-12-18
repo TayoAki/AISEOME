@@ -14,12 +14,12 @@ import {
 // the others. The wildcard hostname derives from the same worker naming the
 // deploy stack uses (alchemy.access.ts).
 //
-// This gates the stable stage hostname (`yourbrand-<stage>.<sub>`). Cloudflare
-// version preview URLs (`<version>-yourbrand-<stage>.<sub>`) sit outside this
+// This gates the stable stage hostname (`hiresheblyseo-<stage>.<sub>`). Cloudflare
+// version preview URLs (`<version>-hiresheblyseo-<stage>.<sub>`) sit outside this
 // wildcard, but alchemy uploads each version with no preview provisioned
 // (`has_preview: false`), so none are served — see docs/maintainers/preview-deployments.md.
 export default Alchemy.Stack(
-  "yourbrand-preview-access",
+  "hiresheblyseo-preview-access",
   {
     providers: Cloudflare.providers(),
     state: Cloudflare.state(),
@@ -34,8 +34,8 @@ export default Alchemy.Stack(
     const application = yield* emailAccessGate({
       policyId: "PreviewAllowTeam",
       applicationId: "PreviewAccess",
-      policyName: "yourbrand preview team",
-      applicationName: "yourbrand preview environments",
+      policyName: "hiresheblyseo preview team",
+      applicationName: "hiresheblyseo preview environments",
       domain: hostname,
       emails: allowedEmails,
     });

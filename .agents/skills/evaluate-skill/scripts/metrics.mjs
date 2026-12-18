@@ -138,7 +138,7 @@ function callMetrics(entries) {
   };
 }
 
-// What the agent did outside YourBrand: its own shell commands and web searches
+// What the agent did outside HireSheblySEO: its own shell commands and web searches
 // fill most of the time between MCP calls.
 function agentActions(events) {
   const done = events.filter((e) => e.type === "item.completed");

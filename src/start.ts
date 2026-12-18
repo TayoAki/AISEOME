@@ -15,7 +15,7 @@ const csrfMiddleware = createCsrfMiddleware({
 // break it: a field the deploy renamed (the old dashboard read
 // `activation.ga4` after it became `activation.analytics`), or a server
 // function it removed. On a different build the tab reloads instead.
-const BUILD_HEADER = "x-yourbrand-build";
+const BUILD_HEADER = "x-hiresheblyseo-build";
 
 const buildHeaderMiddleware = createMiddleware().server(
   async ({ next, handlerType }) => {

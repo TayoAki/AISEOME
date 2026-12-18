@@ -22,7 +22,7 @@ import type { DashboardSetupStep } from "@/types/schemas/dashboard";
 import { parseResearchTarget } from "@/shared/researchScope";
 import { CopyButton } from "@/client/components/optic";
 
-const projectPrompt = `Use YourBrand to set up a separate project for each website below. List my existing projects first and reuse matches so you don’t create duplicates. Set the country and language for each site, and ask me about anything missing.
+const projectPrompt = `Use HireSheblySEO to set up a separate project for each website below. List my existing projects first and reuse matches so you don’t create duplicates. Set the country and language for each site, and ask me about anything missing.
 
 Replace this list with my websites:
 - Project name — website — country — language`;
@@ -107,7 +107,7 @@ export function DashboardSetupAction({
             variant="primary"
             value={getAgentSetupPrompt(
               typeof window === "undefined"
-                ? "https://app.yourbrand.example"
+                ? "https://app.hiresheblyseo.example"
                 : window.location.origin,
             )}
             label="Copy setup prompt"
@@ -223,7 +223,7 @@ export function DashboardSetupAction({
 
 function getSkillsSetupPrompt(domain: string | null) {
   const site = domain ? ` for ${domain}` : "";
-  return `Check whether I have the YourBrand skills set up in this agent. If not, walk me through installing them using https://yourbrand.example/docs/skills/setup. Then recommend the single most useful YourBrand skill to try first${site} and show me how to run it.`;
+  return `Check whether I have the HireSheblySEO skills set up in this agent. If not, walk me through installing them using https://hiresheblyseo.example/docs/skills/setup. Then recommend the single most useful HireSheblySEO skill to try first${site} and show me how to run it.`;
 }
 
 function DashboardSkillsAction({ domain }: { domain: string | null }) {

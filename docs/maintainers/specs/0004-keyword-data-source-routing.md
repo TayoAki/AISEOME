@@ -12,7 +12,7 @@ still hold.
 
 ## Context
 
-Keyword research is the largest credit spend for YourBrand users, and coverage
+Keyword research is the largest credit spend for HireSheblySEO users, and coverage
 has a hard gap: DataForSEO Labs supports 94 countries, so a customer in
 Iceland (location 2352) cannot run keyword research at all.
 
@@ -108,7 +108,7 @@ USD × 1.28 markup × 1000):
   (~64 → ~32 credits per seed); the opt-in keeps the refinement available to
   users who want it, priced visibly.
 - The direct Google Ads API is rejected on policy, not effort — revisit only
-  if YourBrand ships campaign management.
+  if HireSheblySEO ships campaign management.
 
 ## Consequences
 

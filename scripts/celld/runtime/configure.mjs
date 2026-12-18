@@ -12,7 +12,7 @@ try {
   secrets = Object.fromEntries(
     [
       "BETTER_AUTH_SECRET",
-      "YOURBRAND_OPERATOR_SECRET",
+      "HIRESHEBLYSEO_OPERATOR_SECRET",
       "CRAWL_GATEWAY_SECRET",
     ].map((key) => [key, randomBytes(32).toString("hex")]),
   );
@@ -45,7 +45,7 @@ if (
   url.password
 )
   throw new Error("BETTER_AUTH_URL must be an origin");
-await cp("/opt/yourbrand", `${root}/app`, { recursive: true });
+await cp("/opt/hiresheblyseo", `${root}/app`, { recursive: true });
 const config = JSON.parse(await readFile(`${root}/app/wrangler.json`, "utf8"));
 const allowed = [
   "DATAFORSEO_API_KEY",
@@ -67,7 +67,7 @@ config.vars = {
   CRAWL_GATEWAY_URL: "http://crawl-gateway:8090",
   AUTH_MODE: authMode,
   DATABASE_PROVIDER: "d1",
-  YOURBRAND_TELEMETRY_DISABLED: "true",
+  HIRESHEBLYSEO_TELEMETRY_DISABLED: "true",
   DO_NOT_TRACK: "1",
 };
 for (const key of allowed)

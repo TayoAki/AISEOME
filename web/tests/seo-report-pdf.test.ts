@@ -7,12 +7,12 @@ import { report } from "./seo-report-support";
 // What a report's PDF carries of what the model wrote. The site being
 // reported on shapes that text, so nothing in it may be an image or a link to
 // anywhere but the report's own site, a site from its search results, and
-// YourBrand.
+// HireSheblySEO.
 
 /** The links we put in every report: the wordmark and the account button. */
 const OURS = [
-  "https://yourbrand.example/",
-  "https://app.yourbrand.example/sign-up?domain=example.com&utm_source=seo-report&utm_medium=email&utm_content=report-pdf",
+  "https://hiresheblyseo.example/",
+  "https://app.hiresheblyseo.example/sign-up?domain=example.com&utm_source=seo-report&utm_medium=email&utm_content=report-pdf",
 ];
 
 /** The PDF of a report with this Markdown: every address it links to, and whether it holds an image. */
@@ -72,16 +72,16 @@ it("embeds a Japanese font for keywords alongside the English report", async () 
   expect(pdf).toContain("Roboto");
 });
 
-it("keeps links to the site, its search results and YourBrand", async () => {
+it("keeps links to the site, its search results and HireSheblySEO", async () => {
   const { links } = await pdfOf(
-    "[pricing](https://www.example.com/pricing), [a rival](https://rival.example/x), [YourBrand](https://yourbrand.example/pricing) and [by reference][own].\n\n[own]: https://example.com/about",
+    "[pricing](https://www.example.com/pricing), [a rival](https://rival.example/x), [HireSheblySEO](https://hiresheblyseo.example/pricing) and [by reference][own].\n\n[own]: https://example.com/about",
   );
   expect(links).toEqual(
     new Set([
       ...OURS,
       "https://www.example.com/pricing",
       "https://rival.example/x",
-      "https://yourbrand.example/pricing",
+      "https://hiresheblyseo.example/pricing",
       "https://example.com/about",
     ]),
   );

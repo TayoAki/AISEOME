@@ -29,7 +29,7 @@ export const Route = createFileRoute("/_marketing/library/")({
       title: "SEO Strategy Library",
       description,
       path: PATH,
-      titleSuffix: "YourBrand",
+      titleSuffix: "HireSheblySEO",
     }),
   component: StrategyLibraryIndexPage,
 });

@@ -1,6 +1,6 @@
 # Docker self-hosting
 
-YourBrand is written for Cloudflare Workers: D1, KV, R2, Durable Objects, Workflows and cron. Docker self-hosting runs that same code, unchanged, on a prebuilt image instead of rebuilding the app and running Cloudflare's local development server inside a container.
+HireSheblySEO is written for Cloudflare Workers: D1, KV, R2, Durable Objects, Workflows and cron. Docker self-hosting runs that same code, unchanged, on a prebuilt image instead of rebuilding the app and running Cloudflare's local development server inside a container.
 
 ## How it works
 

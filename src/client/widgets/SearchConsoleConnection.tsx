@@ -33,9 +33,9 @@ export function SearchConsoleConnection({
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
           {setupUrl
-            ? "This self-hosted YourBrand instance needs Google OAuth configuration before you can connect a property."
+            ? "This self-hosted HireSheblySEO instance needs Google OAuth configuration before you can connect a property."
             : connection
-              ? "Connect Google and choose a Search Console property in YourBrand. Then return here and check the connection. Your Google sign-in stays in YourBrand."
+              ? "Connect Google and choose a Search Console property in HireSheblySEO. Then return here and check the connection. Your Google sign-in stays in HireSheblySEO."
               : host.snapshot?.text}
         </p>
       </div>
@@ -48,8 +48,8 @@ export function SearchConsoleConnection({
             {setupUrl
               ? "Setup instructions"
               : connection
-                ? "Connect in YourBrand"
-                : "Check connection in YourBrand"}
+                ? "Connect in HireSheblySEO"
+                : "Check connection in HireSheblySEO"}
             <ArrowSquareOutIcon />
           </Button>
         )}
@@ -69,7 +69,7 @@ export function SearchConsoleConnection({
             disabled={busy}
             onClick={() =>
               conversation.ask(
-                "Help me research Google search results for this YourBrand project. Ask me which keyword and market to use first.",
+                "Help me research Google search results for this HireSheblySEO project. Ask me which keyword and market to use first.",
                 { projectId: input.projectId },
               )
             }

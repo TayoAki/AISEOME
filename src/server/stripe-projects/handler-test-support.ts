@@ -41,11 +41,14 @@ export function stripeCaller(
     if (options.bearer)
       headers.set("authorization", `Bearer ${options.bearer}`);
     return handler()(
-      new Request(`https://app.yourbrand.example/api/stripe-projects/${path}`, {
-        method,
-        headers,
-        body: method === "GET" ? undefined : body,
-      }),
+      new Request(
+        `https://app.hiresheblyseo.example/api/stripe-projects/${path}`,
+        {
+          method,
+          headers,
+          body: method === "GET" ? undefined : body,
+        },
+      ),
     );
   }
 

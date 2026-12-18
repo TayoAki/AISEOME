@@ -305,8 +305,8 @@ function SubscribePage() {
               : isUpgradeFlow
                 ? "Upgrade your plan"
                 : firstName
-                  ? `Welcome to YourBrand, ${firstName}!`
-                  : "Welcome to YourBrand!"}
+                  ? `Welcome to HireSheblySEO, ${firstName}!`
+                  : "Welcome to HireSheblySEO!"}
           </h1>
           <p>
             SEO on your terms. All your SEO tools in one place at a fair price.
@@ -395,7 +395,7 @@ function SubscribePage() {
 
       <p className="o-plan-foot flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
         <a
-          href="https://yourbrand.example/pricing"
+          href="https://hiresheblyseo.example/pricing"
           target="_blank"
           rel="noreferrer"
           onClick={() => captureClientEvent("billing:pricing_estimator_click")}

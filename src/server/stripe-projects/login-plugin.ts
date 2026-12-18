@@ -5,7 +5,7 @@ import { z } from "zod";
 import { AuthRepository } from "@/server/auth/repositories/AuthRepository";
 import { sha256Hex } from "@/server/lib/audit/ids";
 
-// `stripe projects open yourbrand` opens /stripe-projects/login?token=..., which
+// `stripe projects open hiresheblyseo` opens /stripe-projects/login?token=..., which
 // names the account and asks before signing in. Its button posts the token
 // here. The token is single-use, lasts ten minutes, and can only be minted by
 // a request carrying both Stripe's signature and the account's bearer

@@ -34,7 +34,7 @@ describe("privacy choices", () => {
   });
 
   it("lets Global Privacy Control override a saved advertising choice", () => {
-    const saved = readPrivacyCookie("other=1; yourbrand_privacy=a1.d1.m2");
+    const saved = readPrivacyCookie("other=1; hiresheblyseo_privacy=a1.d1.m2");
     expect(
       effectivePrivacyChoices({
         saved,
@@ -51,16 +51,16 @@ describe("privacy choices", () => {
         optIn: true,
         globalPrivacyControl: false,
       });
-    expect(readPrivacyCookie("yourbrand_privacy=a1.d1.m1")?.advertising).toBe(
-      undefined,
-    );
-    expect(choices("yourbrand_privacy=a1.d1.m1").advertising).toBe(false);
-    expect(choices("yourbrand_privacy=a1.d1.m0").advertising).toBe(false);
-    expect(choices("yourbrand_privacy=a1.d1.m2").advertising).toBe(true);
+    expect(
+      readPrivacyCookie("hiresheblyseo_privacy=a1.d1.m1")?.advertising,
+    ).toBe(undefined);
+    expect(choices("hiresheblyseo_privacy=a1.d1.m1").advertising).toBe(false);
+    expect(choices("hiresheblyseo_privacy=a1.d1.m0").advertising).toBe(false);
+    expect(choices("hiresheblyseo_privacy=a1.d1.m2").advertising).toBe(true);
   });
 
   it("applies the region default to Meta in a cookie saved before that choice existed", () => {
-    const saved = readPrivacyCookie("yourbrand_privacy=a1.d1");
+    const saved = readPrivacyCookie("hiresheblyseo_privacy=a1.d1");
     expect(
       effectivePrivacyChoices({
         saved,

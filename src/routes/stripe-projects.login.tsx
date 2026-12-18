@@ -15,7 +15,7 @@ import { getStripeProjectsLoginAccount } from "@/serverFunctions/stripe-projects
 const loginResultSchema = z.object({ path: z.string() });
 
 /**
- * Where `stripe projects open yourbrand` lands. Signing in takes a click on a
+ * Where `stripe projects open hiresheblyseo` lands. Signing in takes a click on a
  * page that names the account, so a link someone else sent can't quietly sign
  * the visitor in to that person's account.
  */
@@ -68,7 +68,8 @@ function StripeProjectsLoginPage() {
           helperText="Sign-in links work once and last ten minutes."
         >
           <Note>
-            Run <code>stripe projects open yourbrand</code> again for a new one.
+            Run <code>stripe projects open hiresheblyseo</code> again for a new
+            one.
           </Note>
           <Link
             to="/sign-in"
@@ -84,7 +85,7 @@ function StripeProjectsLoginPage() {
   return (
     <AuthPageShell>
       <AuthPageCard
-        title="Sign in to YourBrand"
+        title="Sign in to HireSheblySEO"
         helperText={`You opened this from Stripe Projects. You'll be signed in as ${account.email}.`}
       >
         <Btn

@@ -328,12 +328,12 @@ function createProvider(appFetch: AppFetch, resource: string) {
     resourceMetadata: {
       resource,
       scopes_supported: [MCP_SCOPE],
-      resource_name: "YourBrand MCP",
+      resource_name: "HireSheblySEO MCP",
     },
     tokenExchangeCallback: ({ props, requestedScope }) => {
       if (isRetiredGrant(props)) {
         throw new OAuthError("invalid_grant", {
-          description: "Sign in and reconnect YourBrand",
+          description: "Sign in and reconnect HireSheblySEO",
         });
       }
       if (!requestedScope.includes(MCP_SCOPE)) {

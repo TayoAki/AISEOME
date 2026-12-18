@@ -347,7 +347,7 @@ describe("RankTrackingService.triggerAutoCheck", () => {
     projectId: "project_1",
     billingCustomer: {
       userId: "user_1",
-      userEmail: "user@yourbrand.example",
+      userEmail: "user@hiresheblyseo.example",
       organizationId: "org_1",
       projectId: "project_1",
     },

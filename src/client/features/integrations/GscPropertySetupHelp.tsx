@@ -38,7 +38,7 @@ export function GscPropertySetupHelp({
           Open Search Console ↗
         </a>
         <a
-          href="https://yourbrand.example/blogs/google-search-console-setup"
+          href="https://hiresheblyseo.example/blogs/google-search-console-setup"
           target="_blank"
           rel="noopener noreferrer"
           className="o-ws-link"

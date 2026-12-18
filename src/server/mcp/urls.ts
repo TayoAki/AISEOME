@@ -32,7 +32,7 @@ export enum PlansLinkSource {
  * (ChatGPT adds utm_source).
  */
 export function buildPlansUrl(source: PlansLinkSource): string {
-  return buildDashboardUrl("https://yourbrand.example", "/pricing", {
+  return buildDashboardUrl("https://hiresheblyseo.example", "/pricing", {
     utm_content: source,
   });
 }

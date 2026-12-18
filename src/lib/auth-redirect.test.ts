@@ -15,7 +15,7 @@ const oauthSearch = new URLSearchParams({
   state: "state-123",
   code_challenge: "challenge-123",
   code_challenge_method: "S256",
-  resource: "https://app.yourbrand.example/mcp",
+  resource: "https://app.hiresheblyseo.example/mcp",
   exp: "1778271800",
   sig: "signed-value",
 }).toString();

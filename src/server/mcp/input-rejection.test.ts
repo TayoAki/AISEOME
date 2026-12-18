@@ -26,7 +26,7 @@ async function connectClient() {
       userEmail: "test@example.com",
       organizationId: "org_test",
       role: "owner",
-      baseUrl: "https://yourbrand.test",
+      baseUrl: "https://hiresheblyseo.test",
       clientId: "client_test",
       scopes: ["mcp"],
     }),

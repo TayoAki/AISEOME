@@ -103,7 +103,7 @@ async function signUpTarget(ctx: SignUpContext) {
         );
   if (!callbackURL) return null;
   try {
-    const url = new URL(callbackURL, "https://yourbrand.local");
+    const url = new URL(callbackURL, "https://hiresheblyseo.local");
     // Email sign-ups verify first, and carry the destination as `redirect`.
     const redirect =
       url.pathname === "/verify-email"

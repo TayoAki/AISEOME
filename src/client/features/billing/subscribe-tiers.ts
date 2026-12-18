@@ -11,7 +11,7 @@ import {
   type CheckoutPlanId,
 } from "@/shared/billing";
 
-// The tiers on yourbrand.example/pricing, with the same copy. Its "Get started"
+// The tiers on hiresheblyseo.example/pricing, with the same copy. Its "Get started"
 // links highlight one with ?plan=. Each tier's yearly plan costs ten months
 // and grants the same monthly credits.
 export const TIERS = {

@@ -161,14 +161,14 @@ function ConsentRequest({
         setError("Authorization response did not include a redirect URL.");
       }
     } catch {
-      setError("We couldn't reach YourBrand. Please try again.");
+      setError("We couldn't reach HireSheblySEO. Please try again.");
     }
     setPendingAction(null);
   }
 
   return (
     <AuthPageCard
-      title={`Allow ${request.clientName ?? "this app"} to access your YourBrand account?`}
+      title={`Allow ${request.clientName ?? "this app"} to access your HireSheblySEO account?`}
       footer={showPrompt ? <ConsentStarterPrompt /> : null}
     >
       <div className="flex items-center gap-3">

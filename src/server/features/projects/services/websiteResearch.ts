@@ -12,7 +12,7 @@ import {
   type ResearchSpend,
 } from "@/server/billing/researchSpend";
 import { fetchCloroLiveSerp } from "@/server/lib/cloro/serp";
-// oxlint-disable-next-line yourbrand/billing-imports -- billResearchSpend settles all searches together in finally
+// oxlint-disable-next-line hiresheblyseo/billing-imports -- billResearchSpend settles all searches together in finally
 import { fetchLiveSerp } from "@/server/lib/dataforseo/serp";
 import { DataforseoChargedTaskError } from "@/server/lib/dataforseo/envelope";
 import { chooseSerpProvider } from "@/server/lib/serp-provider";

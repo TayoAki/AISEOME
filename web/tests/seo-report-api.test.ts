@@ -20,7 +20,7 @@ const handlers = (
 ).server.handlers;
 const call = (method: string, origin?: string) =>
   handlers[method]!({
-    request: new Request("https://yourbrand.example/api/seo-report", {
+    request: new Request("https://hiresheblyseo.example/api/seo-report", {
       method,
       headers: {
         "content-type": "application/json",
@@ -91,7 +91,7 @@ it("tells a partner the tool is unavailable, with its CORS header, when a reques
   bindings.value.SEO_REPORT_STAND_INS = "model,email";
   Object.assign(bindings.value, MODEL);
   const answer = await handlers.POST!({
-    request: new Request("https://yourbrand.example/api/seo-report", {
+    request: new Request("https://hiresheblyseo.example/api/seo-report", {
       method: "POST",
       headers: {
         "content-type": "application/json",

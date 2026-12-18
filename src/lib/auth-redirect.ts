@@ -86,7 +86,7 @@ export function getExistingAccountRedirect(
 }
 
 export function getCurrentAuthRedirectFromHref(href: string) {
-  const url = new URL(href, "https://yourbrand.local");
+  const url = new URL(href, "https://hiresheblyseo.local");
   return normalizeAuthRedirect(`${url.pathname}${url.search}${url.hash}`);
 }
 

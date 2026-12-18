@@ -24,7 +24,7 @@ import { START_ANGLES } from "./src/lib/start-angles";
  */
 function requireTurnstileSiteKey(siteKey: string | undefined): Plugin {
   return {
-    name: "yourbrand:require-turnstile-site-key",
+    name: "hiresheblyseo:require-turnstile-site-key",
     apply: "build",
     buildStart() {
       if (process.env.VITE_REQUIRE_TURNSTILE !== "1") return;
@@ -38,7 +38,7 @@ function requireTurnstileSiteKey(siteKey: string | undefined): Plugin {
 
 // Vite checks both the file path and its raw-import ID against the allowlist.
 const publicPromptFiles = [
-  "../.agents/skills/setup-yourbrand/SKILL.md",
+  "../.agents/skills/setup-hiresheblyseo/SKILL.md",
   "../src/client/features/ai-mcp/agentUpdatePrompt.md",
 ].flatMap((relativePath) => {
   const file = fileURLToPath(new URL(relativePath, import.meta.url));

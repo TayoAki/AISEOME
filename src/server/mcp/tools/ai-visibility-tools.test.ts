@@ -89,7 +89,7 @@ describe("AI visibility assistant tools", () => {
       data: state,
       meta: {
         projectId,
-        url: `https://yourbrand.test/p/${projectId}/ai-visibility`,
+        url: `https://hiresheblyseo.test/p/${projectId}/ai-visibility`,
       },
     });
     expect(

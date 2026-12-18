@@ -56,7 +56,7 @@ export interface Ask {
   site: string;
   locationCode: number;
   email: string;
-  /** Where the form was: yourbrand.example/seo-report, or a partner's hostname. */
+  /** Where the form was: hiresheblyseo.example/seo-report, or a partner's hostname. */
   source: string;
   /** Hashes of the mailbox and the network, which the daily limits count. */
   mailbox: string;

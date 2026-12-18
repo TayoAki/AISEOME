@@ -35,13 +35,18 @@ vi.mock("@/server/lib/posthog", () => ({ captureServerError: vi.fn() }));
 const fetchMock = vi.fn<typeof fetch>();
 
 function browserRequest(headers: Record<string, string> = {}) {
-  return new Request("https://app.yourbrand.example/api/auth/sign-up/email", {
-    headers: { cookie: "_fbp=fb.1.1.1", ...headers },
-  });
+  return new Request(
+    "https://app.hiresheblyseo.example/api/auth/sign-up/email",
+    {
+      headers: { cookie: "_fbp=fb.1.1.1", ...headers },
+    },
+  );
 }
 
 function secondDeviceRequest(headers: Record<string, string> = {}) {
-  return new Request("https://app.yourbrand.example/onboarding", { headers });
+  return new Request("https://app.hiresheblyseo.example/onboarding", {
+    headers,
+  });
 }
 
 function sentBodies() {
@@ -76,7 +81,7 @@ describe("captureMetaSignup", () => {
       "user-1",
       browserRequest({
         "cf-ipcountry": "DE",
-        cookie: "_fbp=fb.1.1.1; yourbrand_privacy=a0.d0.m2",
+        cookie: "_fbp=fb.1.1.1; hiresheblyseo_privacy=a0.d0.m2",
       }),
     );
     expect(fetchMock).toHaveBeenCalledOnce();
@@ -87,7 +92,7 @@ describe("captureMetaSignup", () => {
       "user-1",
       browserRequest({
         "cf-ipcountry": "DE",
-        cookie: "_fbp=fb.1.1.1; yourbrand_privacy=a0.d0.m1",
+        cookie: "_fbp=fb.1.1.1; hiresheblyseo_privacy=a0.d0.m1",
       }),
     );
     expect(fetchMock).not.toHaveBeenCalled();
@@ -120,16 +125,16 @@ describe("signup pin across devices and MCP", () => {
     const bodies = sentBodies();
     expect(bodies).toHaveLength(5);
     expect(bodies[1]).toMatch(
-      /"event_name":"WebsiteAdded".*"event_source_url":"https:\/\/app\.yourbrand\.example\/onboarding".*"fbc":"fb\.1\.100\.click123"/,
+      /"event_name":"WebsiteAdded".*"event_source_url":"https:\/\/app\.hiresheblyseo\.example\/onboarding".*"fbc":"fb\.1\.100\.click123"/,
     );
     expect(bodies[2]).toMatch(
-      /"event_name":"SearchConsoleConnected".*"event_source_url":"https:\/\/app\.yourbrand\.example\/onboarding".*"fbp":"fb\.1\.mobile"/,
+      /"event_name":"SearchConsoleConnected".*"event_source_url":"https:\/\/app\.hiresheblyseo\.example\/onboarding".*"fbp":"fb\.1\.mobile"/,
     );
     expect(bodies[3]).toMatch(
-      /"event_name":"InitiateCheckout".*"event_source_url":"https:\/\/app\.yourbrand\.example\/subscribe".*"value":30\b/,
+      /"event_name":"InitiateCheckout".*"event_source_url":"https:\/\/app\.hiresheblyseo\.example\/subscribe".*"value":30\b/,
     );
     expect(bodies[4]).toMatch(
-      /"event_name":"Purchase".*"event_source_url":"https:\/\/app\.yourbrand\.example\/subscribe".*"value":30\b/,
+      /"event_name":"Purchase".*"event_source_url":"https:\/\/app\.hiresheblyseo\.example\/subscribe".*"value":30\b/,
     );
   });
 
@@ -168,7 +173,7 @@ describe("signup pin across devices and MCP", () => {
       "user-1",
       browserRequest({
         "cf-ipcountry": "DE",
-        cookie: "_fbp=fb.1.eu; yourbrand_privacy=a0.d0.m2",
+        cookie: "_fbp=fb.1.eu; hiresheblyseo_privacy=a0.d0.m2",
       }),
     );
     await markMetaSignupOrganization("user-1");
@@ -188,7 +193,7 @@ describe("signup pin across devices and MCP", () => {
     ["GPC", { "cf-ipcountry": "US", "sec-gpc": "1" }],
     [
       "saved m0",
-      { "cf-ipcountry": "US", cookie: "yourbrand_privacy=a1.d1.m0" },
+      { "cf-ipcountry": "US", cookie: "hiresheblyseo_privacy=a1.d1.m0" },
     ],
   ])(
     "suppresses downstream events and clears pins when a later browser opts out via %s",
@@ -236,7 +241,7 @@ describe("captureMetaSetupStep", () => {
     await captureMetaSetupStep(MetaSetupEvent.AgentConnected, "org-1", request);
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(sentBodies()[0]).toMatch(
-      /"event_name":"WebsiteAdded".*"event_source_url":"https:\/\/app\.yourbrand\.example\/onboarding"/,
+      /"event_name":"WebsiteAdded".*"event_source_url":"https:\/\/app\.hiresheblyseo\.example\/onboarding"/,
     );
   });
 

@@ -2,11 +2,11 @@ import { expect, it, vi } from "vitest";
 import { handleCspReport, reportOnlyCsp } from "./csp";
 
 const POSTHOG_HOST = "https://us.i.posthog.com";
-const ASSET = "https://app.yourbrand.example/assets/index.js";
+const ASSET = "https://app.hiresheblyseo.example/assets/index.js";
 
 const report = (fields: Record<string, unknown>, ip = "203.0.113.1") => {
   const body = JSON.stringify({ "csp-report": fields });
-  return new Request("https://app.yourbrand.example/api/csp-report", {
+  return new Request("https://app.hiresheblyseo.example/api/csp-report", {
     method: "POST",
     headers: {
       "cf-connecting-ip": ip,
@@ -35,7 +35,7 @@ it("logs a report without the query strings its URLs carried", async () => {
       "effective-directive": "img-src",
       "blocked-uri": "https://evil.example/px.png?d=secret",
       "document-uri":
-        "https://app.yourbrand.example/reset-password?token=secret",
+        "https://app.hiresheblyseo.example/reset-password?token=secret",
     }),
     undefined,
     POSTHOG_HOST,
@@ -47,7 +47,7 @@ it("logs a report without the query strings its URLs carried", async () => {
       ours: "no",
       directive: "img-src",
       blocked: "https://evil.example/px.png",
-      page: "https://app.yourbrand.example/reset-password",
+      page: "https://app.hiresheblyseo.example/reset-password",
     }),
   );
 });
@@ -113,7 +113,7 @@ it.each([
     "another site framing the page",
     {
       "violated-directive": "frame-ancestors 'self'",
-      "blocked-uri": "https://app.yourbrand.example/",
+      "blocked-uri": "https://app.hiresheblyseo.example/",
     },
   ],
 ])("marks ours %s for %s", async (ours, _case, fields) => {

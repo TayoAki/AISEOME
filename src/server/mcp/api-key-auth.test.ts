@@ -19,7 +19,7 @@ vi.mock("@/lib/auth", () => ({
       createOrganization: vi.fn(),
     },
   }),
-  getHostedBaseUrl: () => "https://app.yourbrand.example",
+  getHostedBaseUrl: () => "https://app.hiresheblyseo.example",
 }));
 
 vi.mock("@/server/auth/repositories/AuthRepository", () => ({
@@ -48,7 +48,10 @@ const ctx: ExecutionContext = {
 };
 
 function request(headers?: HeadersInit, method = "POST") {
-  return new Request("https://app.yourbrand.example/mcp", { method, headers });
+  return new Request("https://app.hiresheblyseo.example/mcp", {
+    method,
+    headers,
+  });
 }
 
 // What verifyApiKey returns for a key bound to org-1 at creation.
@@ -107,7 +110,7 @@ describe("handleMcpApiKeyRequest", () => {
           role: "owner",
           scopes: [...MCP_OAUTH_SCOPES],
           clientId: "api_key",
-          baseUrl: "https://app.yourbrand.example",
+          baseUrl: "https://app.hiresheblyseo.example",
         },
       });
     },
@@ -195,11 +198,11 @@ describe("handleMcpApiKeyRequest", () => {
 
   it.each([
     [
-      "non-YourBrand bearer tokens",
+      "non-HireSheblySEO bearer tokens",
       request({ Authorization: "Bearer oauth-access-token" }),
     ],
     [
-      "non-YourBrand x-api-key values",
+      "non-HireSheblySEO x-api-key values",
       request({
         "x-api-key": "some-foreign-key",
         Authorization: "Bearer oauth-access-token",

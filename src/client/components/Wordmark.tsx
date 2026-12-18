@@ -1,6 +1,6 @@
 import { cn } from "cn";
-import wordmarkBlackUrl from "@/client/assets/yourbrand-wordmark-black.png";
-import wordmarkWhiteUrl from "@/client/assets/yourbrand-wordmark-white.png";
+import wordmarkBlackUrl from "@/client/assets/hiresheblyseo-wordmark-black.png";
+import wordmarkWhiteUrl from "@/client/assets/hiresheblyseo-wordmark-white.png";
 
 export const WORDMARK_SRC = {
   black: wordmarkBlackUrl,
@@ -31,13 +31,13 @@ export const wordmarkPreloadLinks = [
 ];
 
 /**
- * The YourBrand wordmark in both shades, switched in CSS by `data-theme`.
+ * The HireSheblySEO wordmark in both shades, switched in CSS by `data-theme`.
  * Rendering both keeps the other shade loaded so switching themes never flashes
  * the wrong one, and matches both preload links above.
  */
 export function Wordmark({
   className,
-  alt = "YourBrand",
+  alt = "HireSheblySEO",
 }: {
   className?: string;
   alt?: string;

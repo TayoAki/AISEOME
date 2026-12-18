@@ -64,9 +64,9 @@ function formatDataforseoRequestPath(url: RequestInfo): string {
  * A refusal the Every App gateway made itself (the app doesn't ask for
  * DataForSEO, the gateway has no key, the call names no organization), as
  * opposed to DataForSEO's own answer
- * passed through, as YourBrand's error; null for DataForSEO's answer.
+ * passed through, as HireSheblySEO's error; null for DataForSEO's answer.
  *
- * A missing key gets YourBrand's own sentence as the message: rank checks store
+ * A missing key gets HireSheblySEO's own sentence as the message: rank checks store
  * error.message and the MCP tools answer with it, and the gateway's wording
  * is its operator's. The gateway's text stays in the details.
  */

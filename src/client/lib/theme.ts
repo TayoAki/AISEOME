@@ -11,8 +11,8 @@ import { isEveryAppClientAuthMode } from "@/lib/auth-mode";
 
 export type ThemePreference = "system" | "light" | "dark";
 
-const LIGHT_THEME_NAME = "yourbrand";
-const DARK_THEME_NAME = "yourbrand-dark";
+const LIGHT_THEME_NAME = "hiresheblyseo";
+const DARK_THEME_NAME = "hiresheblyseo-dark";
 
 const THEME_STORAGE_KEY = "theme-preference";
 const THEME_CHANGE_EVENT = "theme-preference-change";

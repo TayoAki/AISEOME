@@ -5,7 +5,7 @@ describe("postIdFromLink", () => {
   it("reads the status ID from X's copied link, with words around it", () => {
     expect(
       postIdFromLink(
-        "look https://x.com/yourbrand/status/2130000000000000001?s=46&t=abc",
+        "look https://x.com/hiresheblyseo/status/2130000000000000001?s=46&t=abc",
       ),
     ).toBe("2130000000000000001");
     expect(postIdFromLink("twitter.com/i/web/status/42")).toBe("42");
@@ -13,12 +13,12 @@ describe("postIdFromLink", () => {
 
   it("refuses an X-looking path on another host", () => {
     expect(
-      postIdFromLink("https://evil.com/x.com/yourbrand/status/1"),
+      postIdFromLink("https://evil.com/x.com/hiresheblyseo/status/1"),
     ).toBeNull();
-    expect(postIdFromLink("https://notx.com/yourbrand/status/1")).toBeNull();
+    expect(postIdFromLink("https://notx.com/hiresheblyseo/status/1")).toBeNull();
     expect(
-      postIdFromLink("https://x.com.evil.com/yourbrand/status/1"),
+      postIdFromLink("https://x.com.evil.com/hiresheblyseo/status/1"),
     ).toBeNull();
-    expect(postIdFromLink("http://x.com/yourbrand/status/1")).toBeNull();
+    expect(postIdFromLink("http://x.com/hiresheblyseo/status/1")).toBeNull();
   });
 });

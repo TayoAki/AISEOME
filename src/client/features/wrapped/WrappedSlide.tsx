@@ -84,7 +84,7 @@ export function WrappedSlide({
               key={option}
               className="wr-wordmark"
               src={WORDMARK_SRC[option]}
-              alt={option === shade ? "YourBrand" : ""}
+              alt={option === shade ? "HireSheblySEO" : ""}
               hidden={option !== shade}
             />
           ))}
@@ -100,7 +100,7 @@ export function WrappedSlide({
             {deck.project.domain ?? deck.project.name} ·{" "}
             {periodLabel(deck.period)}
           </span>
-          <span>yourbrand.example</span>
+          <span>hiresheblyseo.example</span>
         </footer>
       </div>
     </div>
@@ -291,7 +291,7 @@ function SlideBody({
       return (
         <>
           <p className="wr-big">{fmtInt(activityTotal(activity))}</p>
-          <p className="wr-label">actions you took in YourBrand</p>
+          <p className="wr-label">actions you took in HireSheblySEO</p>
           <figure className="wr-figure">
             <ActivityCalendar
               days={activity.days}

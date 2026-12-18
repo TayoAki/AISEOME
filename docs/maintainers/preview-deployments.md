@@ -1,16 +1,16 @@
 # Alchemy preview deployments
 
-YourBrand preview stages use isolated Cloudflare resources and a shared,
+HireSheblySEO preview stages use isolated Cloudflare resources and a shared,
 Alchemy-managed Cloudflare Access boundary.
 
 ## Security model
 
-- Preview Workers are named `yourbrand-<stage>` and served from
-  `yourbrand-<stage>.<WORKERS_SUBDOMAIN>`.
+- Preview Workers are named `hiresheblyseo-<stage>` and served from
+  `hiresheblyseo-<stage>.<WORKERS_SUBDOMAIN>`.
 - One persistent Access application protects
-  `yourbrand-*.<WORKERS_SUBDOMAIN>` before any preview Worker exists.
-- Production uses the unsuffixed `yourbrand` Worker on `app.yourbrand.example` and
-  `www.app.yourbrand.example`. It does not match the preview wildcard and is not
+  `hiresheblyseo-*.<WORKERS_SUBDOMAIN>` before any preview Worker exists.
+- Production uses the unsuffixed `hiresheblyseo` Worker on `app.hiresheblyseo.example` and
+  `www.app.hiresheblyseo.example`. It does not match the preview wildcard and is not
   placed behind preview Access.
 - A separate persistent Alchemy stack manages the shared Access boundary. A
   failed preview deploy or teardown therefore cannot remove the gate protecting
@@ -39,13 +39,13 @@ The persistent Access stack creates a self-hosted application with this public
 hostname:
 
 ```text
-yourbrand-*.your-subdomain.workers.dev
+hiresheblyseo-*.your-subdomain.workers.dev
 ```
 
 Use the account's Workers subdomain shown under **Workers & Pages**, not the
 Zero Trust team domain. Set that full value in `.env.preview` as
 `WORKERS_SUBDOMAIN`. Preview URLs derive from it as
-`https://yourbrand-<stage>.<WORKERS_SUBDOMAIN>` — hosted previews use that as
+`https://hiresheblyseo-<stage>.<WORKERS_SUBDOMAIN>` — hosted previews use that as
 `BETTER_AUTH_URL`, so check the subdomain before deploying.
 Previews in `local_noauth` or `cloudflare_access` mode deploy without
 it, since nothing reads `BETTER_AUTH_URL` there; `password` stages read the
@@ -91,7 +91,7 @@ A login redirect alone cannot tell you which Access application protects
 the preview or who can open it. Before sharing the URL, independently
 verify these settings in Cloudflare Zero Trust.
 
-1. The Access application is `yourbrand preview environments` in the expected
+1. The Access application is `hiresheblyseo preview environments` in the expected
    account. Match its application ID to the shared Access stack.
 2. The application's hostname rule covers the exact hostname in the URL you
    plan to share.
@@ -148,11 +148,11 @@ available.
 
 ```sh
 git fetch https://github.com/TayoAki/AISEOME.git pull/<pr>/head
-git worktree add --detach ../yourbrand-pub-<pr> FETCH_HEAD
-cp .env.preview ../yourbrand-pub-<pr>/
-(cd ../yourbrand-pub-<pr> && pnpm install --frozen-lockfile && pnpm exec vite build --mode preview)
-rm -rf dist && cp -R ../yourbrand-pub-<pr>/dist dist
-git worktree remove --force ../yourbrand-pub-<pr>
+git worktree add --detach ../hiresheblyseo-pub-<pr> FETCH_HEAD
+cp .env.preview ../hiresheblyseo-pub-<pr>/
+(cd ../hiresheblyseo-pub-<pr> && pnpm install --frozen-lockfile && pnpm exec vite build --mode preview)
+rm -rf dist && cp -R ../hiresheblyseo-pub-<pr>/dist dist
+git worktree remove --force ../hiresheblyseo-pub-<pr>
 pnpm alchemy deploy deploy/alchemy/alchemy.run.ts --env-file .env.preview --stage pub-<pr> --yes
 ```
 
@@ -165,7 +165,7 @@ pnpm destroy:preview --stage pub-<pr> --yes
 
 ## Production
 
-YourBrand's hosted production deploys through the manually dispatched
+HireSheblySEO's hosted production deploys through the manually dispatched
 `Deploy production` GitHub workflow (Alchemy stage `hosted-prod`, secrets held
 in the GitHub `production` environment). See
 [production deployment](production-deployment.md). Local preview deployment commands do

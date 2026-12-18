@@ -26,7 +26,7 @@ function dayOf(column: AnyColumn) {
   return sql<string>`substr(${column}, 1, 10)`;
 }
 
-/** What the project's team did in YourBrand since `sinceDate` (YYYY-MM-DD,
+/** What the project's team did in HireSheblySEO since `sinceDate` (YYYY-MM-DD,
  *  which sorts before any timestamp on that day in both dialects), counted
  *  per day. */
 async function getActivity(projectId: string, sinceDate: string) {

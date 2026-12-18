@@ -1,8 +1,8 @@
 import { FREE_TOOL_PATHS } from "@/lib/free-tools/free-tool-paths";
 
-const DEFAULT_SITE_URL = "https://yourbrand.example";
+const DEFAULT_SITE_URL = "https://hiresheblyseo.example";
 const DEFAULT_SOCIAL_IMAGE_PATH = "/social-card.jpg";
-const DEFAULT_SOCIAL_IMAGE_ALT = "YourBrand product preview";
+const DEFAULT_SOCIAL_IMAGE_ALT = "HireSheblySEO product preview";
 
 export const SITE_URL = (
   process.env.SITE_URL ??
@@ -21,14 +21,14 @@ export function toCanonicalUrl(path: string): string {
   return new URL(toCanonicalPath(path), `${SITE_URL}/`).href;
 }
 
-// Pages whose share preview shows the page title on a YourBrand card instead
+// Pages whose share preview shows the page title on a HireSheblySEO card instead
 // of the generic product card. An entry ending in "/" covers every page
 // below it, but not the index page itself. scripts/generate-social-cards.js
 // renders the cards from the built HTML.
 const TITLE_CARD_PATHS = [
   "/blogs/",
   "/library/",
-  "/yourbrand-vs-dataforseo",
+  "/hiresheblyseo-vs-dataforseo",
   "/semrush-alternative",
   "/semrush-pricing",
   "/ahrefs-alternative",
@@ -104,7 +104,7 @@ export function buildPageSeo({
     meta: [
       { title: fullTitle },
       ...(description ? [{ name: "description", content: description }] : []),
-      { property: "og:site_name", content: "YourBrand" },
+      { property: "og:site_name", content: "HireSheblySEO" },
       { property: "og:type", content: ogType },
       { property: "og:title", content: fullTitle },
       ...(description

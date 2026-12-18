@@ -7,10 +7,10 @@ describe("DataForSEO answer evidence", () => {
       {
         datetime: "2026-09-30 18:41:09 +00:00",
         markdown:
-          "- **YourBrand** is open source. [yourbrand.example](https://yourbrand.example/blog?utm_source=chatgpt.com) See [SerpBear on GitHub](https://github.com/towfiqi/serpbear).",
+          "- **HireSheblySEO** is open source. [hiresheblyseo.example](https://hiresheblyseo.example/blog?utm_source=chatgpt.com) See [SerpBear on GitHub](https://github.com/towfiqi/serpbear).",
         sources: [
           {
-            url: "https://yourbrand.example/blog?utm_source=chatgpt.com",
+            url: "https://hiresheblyseo.example/blog?utm_source=chatgpt.com",
             title: "Blog",
           },
           { url: "javascript:alert(1)" },
@@ -20,11 +20,11 @@ describe("DataForSEO answer evidence", () => {
       "chatgpt",
     );
     expect(result).toMatchObject({
-      answerText: "YourBrand is open source.  See SerpBear on GitHub.",
+      answerText: "HireSheblySEO is open source.  See SerpBear on GitHub.",
       citations: [
         {
-          url: "https://yourbrand.example/blog",
-          domain: "yourbrand.example",
+          url: "https://hiresheblyseo.example/blog",
+          domain: "hiresheblyseo.example",
           title: "Blog",
           position: 1,
         },
@@ -38,7 +38,7 @@ describe("DataForSEO answer evidence", () => {
       {
         markdown: "Rank\0Tracker",
         sources: [
-          { url: "https://yourbrand.example/", title: "Rank\0Tracker" },
+          { url: "https://hiresheblyseo.example/", title: "Rank\0Tracker" },
         ],
       },
       "chatgpt",
@@ -132,7 +132,7 @@ describe("DataForSEO answer evidence", () => {
   it("treats a results page without an AI Overview as no answer", () => {
     expect(
       parseDataforseoAnswer(
-        { items: [{ type: "organic", url: "https://yourbrand.example/" }] },
+        { items: [{ type: "organic", url: "https://hiresheblyseo.example/" }] },
         "google_ai_overview",
       ),
     ).toMatchObject({ answerMarkdown: null, citations: [] });

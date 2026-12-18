@@ -92,7 +92,7 @@ export function StartLandingPage({ angle }: { angle: StartAngle }) {
   return (
     <div className="itc-start">
       <header className="itc-start-bar">
-        <span className="itc-start-logo">YourBrand</span>
+        <span className="itc-start-logo">HireSheblySEO</span>
       </header>
 
       <section className="itc-start-hero">
@@ -137,7 +137,7 @@ export function StartLandingPage({ angle }: { angle: StartAngle }) {
             </p>
             <div className="itc-start-price-cards">
               <div>
-                <span className="itc-start-price-name">YourBrand</span>
+                <span className="itc-start-price-name">HireSheblySEO</span>
                 <span className="itc-start-price-amount">
                   $10<span>/mo</span>
                 </span>
@@ -204,7 +204,7 @@ function HeadlineText({ headline }: { headline: Headline }) {
   );
 }
 
-/** What an agent connected to YourBrand answers, on real data. */
+/** What an agent connected to HireSheblySEO answers, on real data. */
 function ProductCard() {
   return (
     <div className="itc-start-card">

@@ -19,12 +19,12 @@ if (!source || !destination)
   );
 const output = resolve(destination);
 await mkdir(output, { mode: 0o700 });
-const scratch = await mkdtemp(join(tmpdir(), "yourbrand-export-"));
+const scratch = await mkdtemp(join(tmpdir(), "hiresheblyseo-export-"));
 // No timestamp: the import is identified by the manifest's hash, so exporting
 // the same volume again must give the same manifest to resume it.
 const manifest = {
   format: 1,
-  source: "YourBrand Miniflare state/v3",
+  source: "HireSheblySEO Miniflare state/v3",
   tables: [],
   sam: [], // Format 1 importers expect this array, even without chats.
   artifacts: [],
@@ -45,7 +45,7 @@ try {
   // with d1/ and r2/ beneath it.
   mf = new Miniflare(
     convertV4MiniflareOptions({
-      name: "yourbrand",
+      name: "hiresheblyseo",
       modules: true,
       compatibilityDate: "2025-09-02",
       script:
@@ -53,7 +53,7 @@ try {
       d1Databases: {
         DB: process.env.LEGACY_D1_ID ?? "37bee90a-e1aa-404f-b01e-b0d1d479bda1",
       },
-      r2Buckets: { R2: "yourbrand" },
+      r2Buckets: { R2: "hiresheblyseo" },
       resourcePersistencePath: scratch,
     }),
   );
@@ -67,7 +67,7 @@ try {
   ).results.map((r) => r.name);
   if (!all.includes("projects") || !all.includes("user"))
     throw new Error(
-      "YourBrand database not found. Check state/v3 path and LEGACY_D1_ID.",
+      "HireSheblySEO database not found. Check state/v3 path and LEGACY_D1_ID.",
     );
   for (const table of ["audits", "rank_check_runs"])
     if (all.includes(table)) {

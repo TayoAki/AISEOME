@@ -56,7 +56,7 @@ export async function runScheduledAiVisibility() {
       await startRun(config, "scheduled", {
         organizationId,
         userId: "system",
-        userEmail: "system@yourbrand.example",
+        userEmail: "system@hiresheblyseo.example",
         projectId: tracker.projectId,
       });
       started++;

@@ -20,8 +20,8 @@ import { reportSite } from "./site";
 // Cloudflare's front door with its security settings applied.
 
 /** This crawler's name, as a site would write it in robots.txt. */
-const ROBOTS_AGENT = "yourbrand-reports";
-const USER_AGENT = "YourBrand-Reports/1.0 (+https://yourbrand.example/seo-report)";
+const ROBOTS_AGENT = "hiresheblyseo-reports";
+const USER_AGENT = "HireSheblySEO-Reports/1.0 (+https://hiresheblyseo.example/seo-report)";
 /** For one page, redirects and body included. A robots.txt has as long again of its own. */
 const FETCH_MS = 10_000;
 const MAX_REDIRECTS = 3;

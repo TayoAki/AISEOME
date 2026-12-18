@@ -35,7 +35,7 @@ describe("archive_project MCP tool", () => {
       archived: true,
     });
     expect(textContent(result)).toBe(
-      "Archived project Acme (acme.com), id project_1. The user can restore it from the Projects page: https://yourbrand.test/projects",
+      "Archived project Acme (acme.com), id project_1. The user can restore it from the Projects page: https://hiresheblyseo.test/projects",
     );
   });
 

@@ -41,13 +41,13 @@ export const setupSteps: {
   {
     id: "mcp",
     label: "Connect your AI agent",
-    detail: "Use YourBrand inside Claude or your favorite agent.",
+    detail: "Use HireSheblySEO inside Claude or your favorite agent.",
     icon: TerminalWindowIcon,
     skipLabel: "Skip for now",
   },
   {
     id: "skills",
-    label: "Try YourBrand skills",
+    label: "Try HireSheblySEO skills",
     detail: "Give your agent repeatable SEO workflows.",
     icon: SparkleIcon,
     skipLabel: "Dismiss",

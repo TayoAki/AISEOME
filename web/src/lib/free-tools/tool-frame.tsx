@@ -3,7 +3,7 @@ import { trackTool } from "@/lib/free-tools/analytics";
 import { type FreeTool, freeTools } from "@/lib/free-tools/tool-pages";
 import { buildBreadcrumbJsonLd, SITE_URL, toCanonicalUrl } from "@/lib/seo";
 
-const SIGNUP_URL = "https://app.yourbrand.example/sign-up";
+const SIGNUP_URL = "https://app.hiresheblyseo.example/sign-up";
 
 type ToolHighlight = { title: string; description: string };
 
@@ -117,7 +117,7 @@ export function ToolFrame({
             onClick={() => trackTool("tool_cta_click", tool.slug)}
             className="inline-flex h-10 items-center justify-center rounded-lg bg-neutral-950 px-4 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
           >
-            Try YourBrand
+            Try HireSheblySEO
             <span aria-hidden="true" className="ml-2">
               &rarr;
             </span>
@@ -203,7 +203,7 @@ function buildToolJsonLd(tool: FreeTool, faqs: ToolFaq[]) {
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      name: `YourBrand ${tool.name}`,
+      name: `HireSheblySEO ${tool.name}`,
       applicationCategory: "SEO",
       operatingSystem: "Web",
       url: toCanonicalUrl(tool.path),
@@ -215,7 +215,7 @@ function buildToolJsonLd(tool: FreeTool, faqs: ToolFaq[]) {
       },
       provider: {
         "@type": "Organization",
-        name: "YourBrand",
+        name: "HireSheblySEO",
         url: SITE_URL,
       },
     },

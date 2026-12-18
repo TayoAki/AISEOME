@@ -84,7 +84,8 @@ async function checkKeyFile(host: string, key: string): Promise<KeyFileStatus> {
     // address it checked, so a domain can't rebind to an internal host.
     response = await publicFetch(await normalizeAndValidateStartUrl(url), {
       headers: {
-        "user-agent": "YourBrand-IndexNow/1.0 (+https://yourbrand.example)",
+        "user-agent":
+          "HireSheblySEO-IndexNow/1.0 (+https://hiresheblyseo.example)",
       },
       redirect: "manual",
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),

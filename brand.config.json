@@ -1,8 +1,8 @@
 {
-  "name": "YourBrand",
-  "slug": "yourbrand",
-  "domain": "yourbrand.example",
+  "name": "HireSheblySEO",
+  "slug": "hiresheblyseo",
+  "domain": "hiresheblyseo.example",
   "githubRepo": "TayoAki/AISEOME",
   "containerImage": "ghcr.io/tayoaki/aiseome",
-  "mcpRegistryName": "io.github.tayoaki/yourbrand"
+  "mcpRegistryName": "io.github.tayoaki/hiresheblyseo"
 }

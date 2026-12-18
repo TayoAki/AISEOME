@@ -49,7 +49,7 @@ export const Route = createFileRoute(
       title: "Search Console Keyword Research: Striking-Distance Queries",
       description: frontmatter.description,
       path: PATH,
-      titleSuffix: "YourBrand Library",
+      titleSuffix: "HireSheblySEO Library",
       ogType: "article",
     }),
   component: () => (

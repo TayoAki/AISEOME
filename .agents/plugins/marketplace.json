@@ -1,14 +1,14 @@
 {
-  "name": "yourbrand",
+  "name": "hiresheblyseo",
   "owner": {
-    "name": "YourBrand",
-    "url": "https://yourbrand.example"
+    "name": "HireSheblySEO",
+    "url": "https://hiresheblyseo.example"
   },
-  "description": "YourBrand's official Codex plugin marketplace.",
+  "description": "HireSheblySEO's official Codex plugin marketplace.",
   "plugins": [
     {
-      "name": "yourbrand",
-      "source": "./plugins/yourbrand",
+      "name": "hiresheblyseo",
+      "source": "./plugins/hiresheblyseo",
       "description": "Without good data, your agent gives generic advice. Keyword research, competitor research, backlinks, and site audits. All for $10/month.",
       "category": "Productivity"
     }

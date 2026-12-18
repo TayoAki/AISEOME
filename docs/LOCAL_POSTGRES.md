@@ -1,6 +1,6 @@
-# Running YourBrand on Postgres locally
+# Running HireSheblySEO on Postgres locally
 
-YourBrand runs on **Cloudflare D1 (SQLite) by default**. Postgres is an opt-in
+HireSheblySEO runs on **Cloudflare D1 (SQLite) by default**. Postgres is an opt-in
 backend for installs that outgrow D1's storage ceiling. The application code is
 written once against a provider-aware `db` layer (see `src/db/`), so the only
 difference at runtime is the `DATABASE_PROVIDER` flag and a connection string.
@@ -20,10 +20,10 @@ Port `5433` is used on the host to avoid clashing with a system Postgres on the
 default `5432`.
 
 ```sh
-docker run --name yourbrand-postgres \
-  -e POSTGRES_USER=yourbrand \
-  -e POSTGRES_PASSWORD=yourbrand \
-  -e POSTGRES_DB=yourbrand \
+docker run --name hiresheblyseo-postgres \
+  -e POSTGRES_USER=hiresheblyseo \
+  -e POSTGRES_PASSWORD=hiresheblyseo \
+  -e POSTGRES_DB=hiresheblyseo \
   -p 5433:5432 \
   -d postgres:16
 ```
@@ -31,13 +31,13 @@ docker run --name yourbrand-postgres \
 Wait until it accepts connections:
 
 ```sh
-docker exec yourbrand-postgres pg_isready -U yourbrand -d yourbrand
+docker exec hiresheblyseo-postgres pg_isready -U hiresheblyseo -d hiresheblyseo
 ```
 
 The connection string is:
 
 ```
-postgres://yourbrand:yourbrand@localhost:5433/yourbrand
+postgres://hiresheblyseo:hiresheblyseo@localhost:5433/hiresheblyseo
 ```
 
 ## 2. Apply the Postgres migrations
@@ -48,7 +48,7 @@ them with `POSTGRES_DATABASE_URL` set — `drizzle-kit` reads it from the shell
 environment:
 
 ```sh
-POSTGRES_DATABASE_URL=postgres://yourbrand:yourbrand@localhost:5433/yourbrand \
+POSTGRES_DATABASE_URL=postgres://hiresheblyseo:hiresheblyseo@localhost:5433/hiresheblyseo \
   pnpm db:migrate:pg
 ```
 
@@ -90,10 +90,10 @@ restart.
 
 ```sh
 # Tables created by the migrations
-docker exec yourbrand-postgres psql -U yourbrand -d yourbrand -c "\dt"
+docker exec hiresheblyseo-postgres psql -U hiresheblyseo -d hiresheblyseo -c "\dt"
 
 # Inspect rows the app writes (e.g. after creating a project / saving keywords)
-docker exec yourbrand-postgres psql -U yourbrand -d yourbrand -c "select count(*) from projects;"
+docker exec hiresheblyseo-postgres psql -U hiresheblyseo -d hiresheblyseo -c "select count(*) from projects;"
 ```
 
 ## Schema changes
@@ -115,7 +115,7 @@ Run the migrations locally as well to check how the SQL affects existing rows.
 ## Teardown
 
 ```sh
-docker rm -f yourbrand-postgres
+docker rm -f hiresheblyseo-postgres
 ```
 
 This deletes the container and all its data. Re-run from step 1 for a clean slate.

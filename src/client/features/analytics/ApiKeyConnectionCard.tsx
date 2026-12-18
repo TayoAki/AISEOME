@@ -152,7 +152,7 @@ export function ApiKeyConnectionCard({
         ) : (
           <SetupWarning title="BETTER_AUTH_SECRET not set.">
             Set BETTER_AUTH_SECRET to a random string of at least 32 characters
-            on this YourBrand deployment. It encrypts saved {name} API keys.
+            on this HireSheblySEO deployment. It encrypts saved {name} API keys.
           </SetupWarning>
         )
       ) : !canManage ? (
@@ -233,7 +233,7 @@ export function ApiKeyConnectionCard({
         ) : null
       }
     >
-      YourBrand stops reading {name} for this project.
+      HireSheblySEO stops reading {name} for this project.
     </ConfirmAction>
   ) : null;
 

@@ -181,7 +181,7 @@ function SignInPage() {
             ) : (
               // Mirrors sign-up's "Already have an account? Sign in".
               <span>
-                New to YourBrand?{" "}
+                New to HireSheblySEO?{" "}
                 <Link
                   to="/sign-up"
                   search={getSignInSearch(redirectTo)}

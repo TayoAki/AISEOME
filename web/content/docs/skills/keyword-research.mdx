@@ -15,10 +15,10 @@ You get a prioritized set of opportunities, with notes on why each keyword fits,
 
 ## Install the skill
 
-The YourBrand plugins for [Claude](/docs/claude-code-plugin) and [Codex](/docs/codex-plugin) include it. For another agent, install it with the skills CLI and pick Keyword Research when it asks:
+The HireSheblySEO plugins for [Claude](/docs/claude-code-plugin) and [Codex](/docs/codex-plugin) include it. For another agent, install it with the skills CLI and pick Keyword Research when it asks:
 
 ```bash
-npx skills add https://github.com/TayoAki/AISEOME/tree/main/plugins/yourbrand/skills
+npx skills add https://github.com/TayoAki/AISEOME/tree/main/plugins/hiresheblyseo/skills
 ```
 
 The skill is open source. Read the [keyword research SKILL.md on GitHub](https://github.com/TayoAki/AISEOME/tree/main/.agents/skills/keyword-research) to see every step your agent follows.
@@ -29,7 +29,7 @@ The skill is open source. Read the [keyword research SKILL.md on GitHub](https:/
 - Evaluate volume, difficulty, CPC, intent, and SERP competitiveness.
 - Filter out irrelevant, duplicate, branded-only, or off-strategy terms.
 - Decide which keywords are worth targeting now, saving for later, or sending into clustering.
-- Ask before saving keywords back to YourBrand.
+- Ask before saving keywords back to HireSheblySEO.
 
 ## When to use it
 
@@ -47,11 +47,11 @@ Your agent should return the one to three pages to create or rework first, each 
 - Tell it the product, audience, or page type you care about.
 - Mention the target country or language when it matters.
 - Ask the agent to inspect SERPs for ambiguous or high-value terms.
-- Confirm before saving selected keywords to YourBrand.
+- Confirm before saving selected keywords to HireSheblySEO.
 
-## Use it with YourBrand MCP
+## Use it with HireSheblySEO MCP
 
-Set up [YourBrand MCP](/docs/mcp) so your agent can research live keyword metrics, inspect Google SERPs, check saved keywords, and save selected terms with your approval. The [keyword research MCP](/keyword-research-mcp) page lists the tools the skill calls and what each lookup costs.
+Set up [HireSheblySEO MCP](/docs/mcp) so your agent can research live keyword metrics, inspect Google SERPs, check saved keywords, and save selected terms with your approval. The [keyword research MCP](/keyword-research-mcp) page lists the tools the skill calls and what each lookup costs.
 
 ## Related skills
 

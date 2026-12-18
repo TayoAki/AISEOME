@@ -17,11 +17,11 @@
 
 ## Every App
 
-YourBrand also runs behind an Every App Gateway (`AUTH_MODE=everyapp`; how it works is in `docs/maintainers/every-app.md`).
+HireSheblySEO also runs behind an Every App Gateway (`AUTH_MODE=everyapp`; how it works is in `docs/maintainers/every-app.md`).
 
 - Before running everyapp, read the everyapp skill. It ships with the installed CLI: `node_modules/everyapp/skills/everyapp/SKILL.md`.
 - Run the app with `pnpm dev:everyapp` (everyapp dev): both Workers behind a local gateway with a seeded dev user. The keys it needs locally go in `.dev.vars`, written by hand.
-- Deploy only through the Every App CLI: `pnpm everyapp install https://github.com/TayoAki/AISEOME` from an Every App checkout (the npm CLI installed here cannot deploy). Never run `cf deploy` or `wrangler deploy` for this mode. `deploy:selfhost` is the other self-hosting path, `pnpm run deploy` applies the remote D1 migrations and builds before two `wrangler deploy`s (the audit Worker, then the app), and `deploy:prod` (`gh workflow run deploy-production.yml`) is app.yourbrand.example's production deploy; none of them is this one.
+- Deploy only through the Every App CLI: `pnpm everyapp install https://github.com/TayoAki/AISEOME` from an Every App checkout (the npm CLI installed here cannot deploy). Never run `cf deploy` or `wrangler deploy` for this mode. `deploy:selfhost` is the other self-hosting path, `pnpm run deploy` applies the remote D1 migrations and builds before two `wrangler deploy`s (the audit Worker, then the app), and `deploy:prod` (`gh workflow run deploy-production.yml`) is app.hiresheblyseo.example's production deploy; none of them is this one.
 - Declare resources (D1, KV, Durable Objects, Workflows, the audit Worker) and settings (`providers`, `capabilities`, `secrets`, each with its need and `why`) in `everyapp.config.ts`; `cloudflare.config.ts` builds the Workers from it.
 - The Gateway signs people in: read identity only through the SDK (`src/middleware/ensure-user/everyApp.ts`), never from a client-supplied header or cookie, and treat every route listed under `public` in `everyapp.config.ts` as open to the internet.
 
@@ -42,13 +42,13 @@ YourBrand also runs behind an Every App Gateway (`AUTH_MODE=everyapp`; how it wo
 
 ## Plugin versions
 
-- Bump the YourBrand plugin version when a PR adds a new MCP tool, adds a new shipped skill, or substantially changes a shipped skill's workflow or instructions. Substantial skill changes include changing its required steps, tool choices, or expected output.
+- Bump the HireSheblySEO plugin version when a PR adds a new MCP tool, adds a new shipped skill, or substantially changes a shipped skill's workflow or instructions. Substantial skill changes include changing its required steps, tool choices, or expected output.
 - Routine fixes, refactors, and changes to existing tools' implementation, behavior, schemas, or descriptions do not require a bump. Neither do minor skill edits, internal-only skills, tests, website or app changes, or routine plugin configuration edits. Use judgment for other major plugin changes; do not bump merely because a plugin-related file changed.
 - The plugin points at the hosted MCP server, so server changes reach users on deploy without a plugin version bump. When a fix applies to both the app and an MCP tool, ship it to both.
-- When a bump is warranted, keep `plugins/yourbrand/.codex-plugin/plugin.json`, `plugins/yourbrand/.claude-plugin/plugin.json`, and `plugins/yourbrand/.cursor-plugin/plugin.json` on the same version. Default to a patch bump unless the maintainer requests a minor or major bump.
+- When a bump is warranted, keep `plugins/hiresheblyseo/.codex-plugin/plugin.json`, `plugins/hiresheblyseo/.claude-plugin/plugin.json`, and `plugins/hiresheblyseo/.cursor-plugin/plugin.json` on the same version. Default to a patch bump unless the maintainer requests a minor or major bump.
 - Bump once per PR relative to `origin/main`, not once per edit or tool. For a PR that requires a bump, if main advances the plugin version before merge, update the branch to a version newer than main. Otherwise, keep main's version. The app's `package.json` version follows its separate release process.
 - Run `pnpm sync-plugin-skills` after changing a shipped skill and include the updated plugin copy, even when no version bump is needed. Call out plugin version and instruction changes for maintainer review.
-- A maintainer uploads the ChatGPT plugin by hand as a zip built with `pnpm chatgpt:zip`. Only changes to shipped skills, `plugins/yourbrand/assets`, `.mcp.json`, or the Codex manifest's listing (`interface`) need a new upload. MCP tool changes need none: OpenAI rescans the hosted server daily, so they reach ChatGPT after a production deploy.
+- A maintainer uploads the ChatGPT plugin by hand as a zip built with `pnpm chatgpt:zip`. Only changes to shipped skills, `plugins/hiresheblyseo/assets`, `.mcp.json`, or the Codex manifest's listing (`interface`) need a new upload. MCP tool changes need none: OpenAI rescans the hosted server daily, so they reach ChatGPT after a production deploy.
 
 ## Documentation audience
 

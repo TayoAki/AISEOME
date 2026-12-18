@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hiresheblyseo": {
+      "type": "http",
+      "url": "https://app.hiresheblyseo.example/mcp"
+    }
+  }
+}

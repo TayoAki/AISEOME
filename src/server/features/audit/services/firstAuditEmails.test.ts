@@ -13,7 +13,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("cloudflare:workers", () => ({
   env: {
     LOOPS_API_KEY: "loops-key",
-    BETTER_AUTH_URL: "https://app.yourbrand.example",
+    BETTER_AUTH_URL: "https://app.hiresheblyseo.example",
   },
   waitUntil: vi.fn(),
 }));
@@ -72,7 +72,7 @@ it("emails a user the summary of their first completed audit", async () => {
           topIssue2: "Broken internal link",
           topIssue3: "Missing meta description",
           auditUrl:
-            "https://app.yourbrand.example/p/project-1/audit?auditId=audit-1",
+            "https://app.hiresheblyseo.example/p/project-1/audit?auditId=audit-1",
         },
       },
     }),

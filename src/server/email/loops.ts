@@ -116,7 +116,7 @@ export async function upsertHostedSignupContact({
     payload: {
       email,
       userId,
-      source: "yourbrand-signup",
+      source: "hiresheblyseo-signup",
       userGroup: "app-user",
       ...getContactNameParts(name),
       // Only ever adds: someone who joined the list through the website's
@@ -175,7 +175,7 @@ export async function sendHostedVerificationEmail({
     email,
     transactionalId: config.verificationTemplateId,
     dataVariables: {
-      appName: "YourBrand",
+      appName: "HireSheblySEO",
       confirmationUrl,
     },
   });
@@ -203,7 +203,7 @@ export async function sendHostedInvitationEmail({
     email,
     transactionalId: templateId,
     dataVariables: {
-      appName: "YourBrand",
+      appName: "HireSheblySEO",
       inviteUrl,
       organizationName,
       inviterName,
@@ -225,7 +225,7 @@ export async function sendHostedPasswordResetEmail({
     email,
     transactionalId: config.passwordResetTemplateId,
     dataVariables: {
-      appName: "YourBrand",
+      appName: "HireSheblySEO",
       resetUrl,
     },
   });

@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "yourbrand-landing",
+  "name": "hiresheblyseo-landing",
   "compatibility_date": "2026-02-19",
   // global_fetch_strictly_public: the SEO report reads pages of sites it is
   // asked about. With the flag, a request to a site on this Cloudflare account
@@ -50,11 +50,11 @@
   },
   "routes": [
     {
-      "pattern": "yourbrand.example",
+      "pattern": "hiresheblyseo.example",
       "custom_domain": true,
     },
     {
-      "pattern": "www.yourbrand.example",
+      "pattern": "www.hiresheblyseo.example",
       "custom_domain": true,
     },
   ],
@@ -71,7 +71,7 @@
   "env": {
     // Bindings are not inherited by named envs; keep preview's copies in sync.
     "preview": {
-      "name": "yourbrand-landing-preview",
+      "name": "hiresheblyseo-landing-preview",
       "workers_dev": true,
       "preview_urls": true,
       "routes": [],

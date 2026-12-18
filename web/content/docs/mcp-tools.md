@@ -1,9 +1,9 @@
 ---
-title: "YourBrand MCP tools"
-description: "Everything your agent can do through YourBrand MCP, and which tools use credits."
+title: "HireSheblySEO MCP tools"
+description: "Everything your agent can do through HireSheblySEO MCP, and which tools use credits."
 ---
 
-YourBrand MCP exposes tools for SEO research workflows:
+HireSheblySEO MCP exposes tools for SEO research workflows:
 
 - Research keywords with volume, difficulty, and CPC.
 - Fetch live Google organic SERP results for keywords.
@@ -16,8 +16,8 @@ YourBrand MCP exposes tools for SEO research workflows:
 - Look up valid Google Business category slugs.
 - Check Google Maps rank at each point of a grid around a business.
 - Hydrate keywords with search volume, difficulty, intent, CPC, and trends.
-- List saved keywords from a YourBrand project.
-- Save useful keywords back to YourBrand.
+- List saved keywords from a HireSheblySEO project.
+- Save useful keywords back to HireSheblySEO.
 - Create and run rank trackers, add or remove keywords, change a tracker's schedule or archive it, and read the latest positions and rank history. Estimating a check's cost is free; running one uses credits, and a daily, weekly, or monthly schedule uses credits on every check.
 - Summarize a domain's organic footprint.
 - Find keywords a domain already ranks for.
@@ -33,7 +33,7 @@ YourBrand MCP exposes tools for SEO research workflows:
 - Inspect index status, crawl, and canonical for specific URLs (up to 10 per call).
 - Tell Bing and other IndexNow search engines which pages on your site were added, changed, or removed (free, no credits). Your site hosts the project's key file, shown in Settings > Integrations. Google doesn't use IndexNow.
 - Read and update a project's shared context: business, goal, positioning, writing preferences, competitors, key pages, and a research log. Reading it also reports whether Search Console and Google Analytics are connected, and the latest reports (free, no credits).
-- Get the current report format, and save and read HTML reports on a project (free, no credits). New reports are private. On hosted YourBrand, explicitly ask the agent to publish with `set_report_sharing` (`public: true`) or revoke the link (`public: false`). `get_report` returns `report.shareUrl` for an existing public link, or `null` when unavailable.
+- Get the current report format, and save and read HTML reports on a project (free, no credits). New reports are private. On hosted HireSheblySEO, explicitly ask the agent to publish with `set_report_sharing` (`public: true`) or revoke the link (`public: false`). `get_report` returns `report.shareUrl` for an existing public link, or `null` when unavailable.
 - List a project's report templates, and save a reusable report brief to the project (free, no credits).
 
-To connect an agent, see [Set up YourBrand MCP](/docs/mcp).
+To connect an agent, see [Set up HireSheblySEO MCP](/docs/mcp).

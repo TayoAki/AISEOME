@@ -37,7 +37,7 @@ function SeoApiStatusBanners({
             </>
           ) : (
             <>
-              Setup needed: add your DataForSEO API key to use YourBrand
+              Setup needed: add your DataForSEO API key to use HireSheblySEO
               features. See the quick steps on the {helpLink}.
             </>
           )}
@@ -56,7 +56,7 @@ function SeoApiStatusBanners({
 
 const DOCKER_MOVE_URL =
   "https://github.com/TayoAki/AISEOME/blob/main/docs/SELF_HOSTING_DOCKER.md#move-from-the-old-docker-image";
-const DOCKER_MOVE_DISMISSED_KEY = "yourbrand:docker-move-dismissed";
+const DOCKER_MOVE_DISMISSED_KEY = "hiresheblyseo:docker-move-dismissed";
 
 // The old single-container Docker image builds the app at startup with this
 // flag set (deploy/docker/Dockerfile), so only its users see the notice.
@@ -64,13 +64,16 @@ function LegacyDockerBanner() {
   const [dismissed, setDismissed] = useState(
     () => localStorage.getItem(DOCKER_MOVE_DISMISSED_KEY) === "1",
   );
-  if (import.meta.env.VITE_YOURBRAND_LEGACY_DOCKER !== "true" || dismissed) {
+  if (
+    import.meta.env.VITE_HIRESHEBLYSEO_LEGACY_DOCKER !== "true" ||
+    dismissed
+  ) {
     return null;
   }
   return (
     <AppBanner variant="info" icon={<InfoIcon className="size-4 shrink-0" />}>
-      A new YourBrand Docker setup starts in seconds and supports accounts. This
-      image keeps getting updates, and moving keeps your data.{" "}
+      A new HireSheblySEO Docker setup starts in seconds and supports accounts.
+      This image keeps getting updates, and moving keeps your data.{" "}
       <a
         href={DOCKER_MOVE_URL}
         target="_blank"
@@ -117,7 +120,7 @@ function MissingSeoSetupModal({ onClose }: { onClose: () => void }) {
             <code>TREG_API_TOKEN</code> to use treg instead.
           </>
         ) : (
-          "Add your DataForSEO API key to start using YourBrand."
+          "Add your DataForSEO API key to start using HireSheblySEO."
         )
       }
       actions={

@@ -7,7 +7,7 @@ import {
 export function AgentPrompt({ kind }: { kind: "setup" | "update" }) {
   const prompt =
     kind === "setup"
-      ? getAgentSetupPrompt("https://app.yourbrand.example")
+      ? getAgentSetupPrompt("https://app.hiresheblyseo.example")
       : agentUpdatePrompt;
 
   return (

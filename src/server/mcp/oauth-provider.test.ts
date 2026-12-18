@@ -55,7 +55,7 @@ vi.mock("@cloudflare/workers-oauth-provider", async (importOriginal) => {
 });
 
 vi.mock("@/lib/auth", () => ({
-  getHostedBaseUrl: () => "https://app.yourbrand.example",
+  getHostedBaseUrl: () => "https://app.hiresheblyseo.example",
 }));
 
 vi.mock("@/middleware/ensure-user/hosted", () => ({
@@ -97,7 +97,7 @@ function tokenExchangeOptions(requestedScope: string[]) {
     subjectClientId: "client-1",
     userId: "user-1",
     grantId: "grant-1",
-    resource: "https://app.yourbrand.example/mcp",
+    resource: "https://app.hiresheblyseo.example/mcp",
     env: {},
     scope: ["offline_access", "mcp"],
     requestedScope,
@@ -106,7 +106,7 @@ function tokenExchangeOptions(requestedScope: string[]) {
         userId: "user-1",
         userEmail: "user@example.com",
         organizationId: "org-1",
-        baseUrl: "https://app.yourbrand.example",
+        baseUrl: "https://app.hiresheblyseo.example",
         clientId: "client-1",
         scopes: ["offline_access", "mcp"],
       },
@@ -143,7 +143,7 @@ async function invokeDefaultHandler(
   return rawResponse;
 }
 
-describe("YourBrand OAuth provider configuration", () => {
+describe("HireSheblySEO OAuth provider configuration", () => {
   beforeEach(() => {
     mocks.options.length = 0;
     mocks.requests.length = 0;
@@ -158,12 +158,12 @@ describe("YourBrand OAuth provider configuration", () => {
 
     await dispatch(
       provider,
-      new Request("https://app.yourbrand.example/health"),
+      new Request("https://app.hiresheblyseo.example/health"),
     );
 
     expect(mocks.options).toHaveLength(1);
     expect(mocks.options[0]?.resourceMetadata).toMatchObject({
-      resource: "https://app.yourbrand.example/mcp",
+      resource: "https://app.hiresheblyseo.example/mcp",
     });
   });
 
@@ -172,7 +172,7 @@ describe("YourBrand OAuth provider configuration", () => {
 
     await dispatch(
       provider,
-      new Request("https://app.yourbrand.example/health"),
+      new Request("https://app.hiresheblyseo.example/health"),
     );
 
     const callback = mocks.options[0]?.tokenExchangeCallback;
@@ -186,7 +186,7 @@ describe("YourBrand OAuth provider configuration", () => {
           userId: "user-1",
           userEmail: "user@example.com",
           organizationId: "org-1",
-          baseUrl: "https://app.yourbrand.example",
+          baseUrl: "https://app.hiresheblyseo.example",
           clientId: "client-1",
           scopes: ["mcp"],
         },
@@ -196,14 +196,14 @@ describe("YourBrand OAuth provider configuration", () => {
 
   it.each([
     { guestClaimToken: "retired" },
-    { userEmail: "former@guest.yourbrand.invalid" },
+    { userEmail: "former@guest.hiresheblyseo.invalid" },
   ])(
     "rejects refresh of an otherwise valid former guest grant (%o)",
     async (legacy) => {
       const provider = createOpenSeoOAuthProvider(() => new Response("app"));
       await dispatch(
         provider,
-        new Request("https://app.yourbrand.example/health"),
+        new Request("https://app.hiresheblyseo.example/health"),
       );
       const callback = mocks.options[0]?.tokenExchangeCallback;
       if (!callback) throw new Error("Missing token exchange callback");
@@ -222,14 +222,17 @@ describe("YourBrand OAuth provider configuration", () => {
 
     await dispatch(
       provider,
-      new Request("https://app.yourbrand.example/api/auth/oauth2/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          client_name: "Perplexity",
-          redirect_uris: ["https://www.perplexity.ai/api/mcp/oauth/callback"],
-        }),
-      }),
+      new Request(
+        "https://app.hiresheblyseo.example/api/auth/oauth2/register",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            client_name: "Perplexity",
+            redirect_uris: ["https://www.perplexity.ai/api/mcp/oauth/callback"],
+          }),
+        },
+      ),
     );
 
     await expect(mocks.requests[0]?.json()).resolves.toMatchObject({
@@ -241,15 +244,15 @@ describe("YourBrand OAuth provider configuration", () => {
     const provider = createOpenSeoOAuthProvider(() => new Response("app"));
     await dispatch(
       provider,
-      new Request("https://app.yourbrand.example/health"),
+      new Request("https://app.hiresheblyseo.example/health"),
     );
 
     const response = await invokeDefaultHandler(
-      new Request("https://app.yourbrand.example/api/oauth/consent", {
+      new Request("https://app.hiresheblyseo.example/api/oauth/consent", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Origin: "https://app.yourbrand.example",
+          Origin: "https://app.hiresheblyseo.example",
         },
         body: JSON.stringify({ accept: false, query: "state=state-1" }),
       }),
@@ -261,7 +264,7 @@ describe("YourBrand OAuth provider configuration", () => {
               redirectUri: "https://client.example/callback",
               scope: ["mcp"],
               state: "state-1",
-              issuer: "https://app.yourbrand.example",
+              issuer: "https://app.hiresheblyseo.example",
             }),
         },
       },
@@ -275,7 +278,7 @@ describe("YourBrand OAuth provider configuration", () => {
     ).toMatchObject({
       error: "access_denied",
       state: "state-1",
-      iss: "https://app.yourbrand.example",
+      iss: "https://app.hiresheblyseo.example",
     });
   });
 
@@ -283,11 +286,13 @@ describe("YourBrand OAuth provider configuration", () => {
     const provider = createOpenSeoOAuthProvider(() => new Response("app"));
     await dispatch(
       provider,
-      new Request("https://app.yourbrand.example/health"),
+      new Request("https://app.hiresheblyseo.example/health"),
     );
 
     const response = await invokeDefaultHandler(
-      new Request("https://app.yourbrand.example/api/auth/oauth2/authorize"),
+      new Request(
+        "https://app.hiresheblyseo.example/api/auth/oauth2/authorize",
+      ),
       {
         OAUTH_PROVIDER: {
           parseAuthRequest: () =>
@@ -296,7 +301,7 @@ describe("YourBrand OAuth provider configuration", () => {
                 description: "Unsupported scope",
                 redirectUri: "https://client.example/callback",
                 state: "state-1",
-                issuer: "https://app.yourbrand.example",
+                issuer: "https://app.hiresheblyseo.example",
               }),
             ),
         },
@@ -310,13 +315,15 @@ describe("YourBrand OAuth provider configuration", () => {
       error: "invalid_scope",
       error_description: "Unsupported scope",
       state: "state-1",
-      iss: "https://app.yourbrand.example",
+      iss: "https://app.hiresheblyseo.example",
     });
 
     // Anything other than a provider AuthorizationError is not a client error.
     await expect(
       invokeDefaultHandler(
-        new Request("https://app.yourbrand.example/api/auth/oauth2/authorize"),
+        new Request(
+          "https://app.hiresheblyseo.example/api/auth/oauth2/authorize",
+        ),
         {
           OAUTH_PROVIDER: {
             parseAuthRequest: () =>
@@ -333,10 +340,10 @@ describe("YourBrand OAuth provider configuration", () => {
     );
     await dispatch(
       provider,
-      new Request("https://app.yourbrand.example/health"),
+      new Request("https://app.hiresheblyseo.example/health"),
     );
     const response = await invokeDefaultHandler(
-      new Request("https://app.yourbrand.example/api/oauth/guest", {
+      new Request("https://app.hiresheblyseo.example/api/oauth/guest", {
         method: "POST",
       }),
       {},
@@ -348,12 +355,12 @@ describe("YourBrand OAuth provider configuration", () => {
     const provider = createOpenSeoOAuthProvider(() => new Response("app"));
     await dispatch(
       provider,
-      new Request("https://app.yourbrand.example/health"),
+      new Request("https://app.hiresheblyseo.example/health"),
     );
     const authorize = async (query: string, clientId = "client-1") => {
       const response = await invokeDefaultHandler(
         new Request(
-          `https://app.yourbrand.example/api/auth/oauth2/authorize${query}`,
+          `https://app.hiresheblyseo.example/api/auth/oauth2/authorize${query}`,
         ),
         {
           OAUTH_PROVIDER: {
