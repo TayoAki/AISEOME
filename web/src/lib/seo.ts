@@ -27,7 +27,6 @@ export function toCanonicalUrl(path: string): string {
 // renders the cards from the built HTML.
 const TITLE_CARD_PATHS = [
   "/blogs/",
-  "/careers/",
   "/library/",
   "/aiseome-vs-dataforseo",
   "/semrush-alternative",

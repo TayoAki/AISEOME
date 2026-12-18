@@ -1,14 +1,20 @@
+import { env } from "cloudflare:workers";
 import { createFileRoute } from "@tanstack/react-router";
 
-const PLAUSIBLE_SCRIPT_URL =
-  "https://plausible.io/js/pa-f6y3kIQsae-ldmIxlnaPu.js";
-
+// Plausible's script for this site, served first-party. Set PLAUSIBLE_SCRIPT_URL
+// on the worker to your site's script from Plausible (for example
+// https://plausible.io/js/pa-XXXXXXXX.js). Without it, or if Plausible can't be
+// reached, this serves a stub that queues calls and sends nothing.
 export const Route = createFileRoute("/js/script.js")({
   server: {
     handlers: {
       GET: async () => {
+        const value: unknown = Reflect.get(env, "PLAUSIBLE_SCRIPT_URL");
+        const scriptUrl = typeof value === "string" ? value.trim() : "";
+        if (!scriptUrl) return buildFallbackScriptResponse();
+
         try {
-          const upstreamResponse = await fetch(PLAUSIBLE_SCRIPT_URL);
+          const upstreamResponse = await fetch(scriptUrl);
 
           if (!upstreamResponse.ok) {
             return buildFallbackScriptResponse();

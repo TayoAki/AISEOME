@@ -1,11 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { buildPageSeo } from "@/lib/seo";
-import { SocialLinks } from "@/components/social-links";
 
 const SUPPORT_EMAIL = "support@aiseome.com";
 const PRIVACY_EMAIL = "privacy@aiseome.com";
-const DISCORD_URL = "https://discord.gg/c9uGs3cFXr";
 const GITHUB_ISSUES_URL = "https://github.com/TayoAki/AISEOME/issues";
 
 export const Route = createFileRoute("/_marketing/support")({
@@ -13,7 +11,7 @@ export const Route = createFileRoute("/_marketing/support")({
     buildPageSeo({
       title: "Support",
       description:
-        "Get help with AISEOME, share feedback, or report an issue by email, Discord, or GitHub.",
+        "Get help with AISEOME, share feedback, or report an issue by email or GitHub.",
       path: "/support",
       titleSuffix: "AISEOME",
     }),
@@ -44,7 +42,7 @@ function SupportPage() {
         </p>
       </header>
 
-      <div className="mt-12 grid gap-4 md:grid-cols-3">
+      <div className="mt-12 grid gap-4 md:grid-cols-2">
         <section className="flex min-h-64 flex-col rounded-xl border border-[var(--color-border-subtle)] bg-white p-6">
           <p className="font-mono text-xs text-[var(--color-brand-accent)]">
             01
@@ -69,14 +67,6 @@ function SupportPage() {
 
         <SupportCard
           number="02"
-          title="Discord"
-          description="Ask for help, share ideas and learn from the community."
-          href={DISCORD_URL}
-          linkText="Join the Discord"
-        />
-
-        <SupportCard
-          number="03"
           title="GitHub Issues"
           description="Report bugs or request features on GitHub."
           href={GITHUB_ISSUES_URL}
@@ -98,18 +88,6 @@ function SupportPage() {
           </a>{" "}
           from the email address on your account.
         </p>
-      </section>
-
-      <section className="mt-10 border-t border-[var(--color-border-subtle)] pt-8">
-        <h2 className="text-xl font-semibold tracking-tight text-neutral-950">
-          Follow AISEOME
-        </h2>
-        <p className="mt-2 text-sm leading-6 text-[var(--color-brand-muted)]">
-          Keep up with AISEOME on social media.
-        </p>
-        <div className="mt-3 text-sm text-neutral-700">
-          <SocialLinks />
-        </div>
       </section>
     </article>
   );

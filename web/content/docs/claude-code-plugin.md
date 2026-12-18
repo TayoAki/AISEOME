@@ -3,7 +3,7 @@ title: "Use AISEOME with Claude"
 description: "Add the AISEOME connector to Claude, or install the plugin to get AISEOME MCP and Agent Skills in Claude Code and Claude Cowork."
 ---
 
-**Quickest way:** add the [AISEOME connector](https://claude.ai/directory/connectors/aiseome) from Claude's directory. It gives Claude AISEOME's tools on the web, desktop and mobile, and in Cowork and Claude Code when you're signed in to the same Claude account. Sign in with your AISEOME account when Claude asks. If the link doesn't open the listing, open **Customize → Connectors** in Claude, search for AISEOME, and select **Connect to Claude**.
+**Quickest way:** add the [AISEOME connector](https://aiseome.com/docs/claude-code-plugin#custom-connector) from Claude's directory. It gives Claude AISEOME's tools on the web, desktop and mobile, and in Cowork and Claude Code when you're signed in to the same Claude account. Sign in with your AISEOME account when Claude asks. If the link doesn't open the listing, open **Customize → Connectors** in Claude, search for AISEOME, and select **Connect to Claude**.
 
 The connector doesn't include the SEO skills. To get them, install the AISEOME plugin below instead. It includes the same tools, so you don't need both. Added under **Customize → Plugins**, it works in Claude chat, Cowork and Claude Code. On the Free plan, keep the connector and [upload the skills](/docs/skills/setup#claude) instead.
 
@@ -11,7 +11,7 @@ The connector doesn't include the SEO skills. To get them, install the AISEOME p
 
 | Where you want to work                        | How to connect                                                              |
 | --------------------------------------------- | --------------------------------------------------------------------------- |
-| Claude on the web, desktop or mobile          | Add the [AISEOME connector](https://claude.ai/directory/connectors/aiseome) |
+| Claude on the web, desktop or mobile          | Add the [AISEOME connector](https://aiseome.com/docs/claude-code-plugin#custom-connector) |
 | Claude Code                                   | [Install the plugin](#install-in-claude-code)                               |
 | Claude Cowork                                 | [Install the plugin](#install-in-claude-cowork)                             |
 | Self-hosted, or the connector isn't available | [Add a custom connector](#custom-connector)                                 |
@@ -90,7 +90,7 @@ Claude Cowork and the Claude desktop app install plugins through the Customize m
 
 If Claude can list your projects but no AISEOME skills appear under `/`, you have a connector, not the plugin. Install the plugin, then remove the AISEOME connector under **Customize → Connectors** so you keep one connection.
 
-Plugins need a paid Claude plan (Pro, Max, Team, or Enterprise). Your organization can limit which marketplaces you can add. On the Free plan, add the [AISEOME connector](https://claude.ai/directory/connectors/aiseome) and [upload the skills](/docs/skills/setup#claude) under **Customize → Skills**. With a self-hosted instance, [add a custom connector](#custom-connector) instead. The plugin connects only to hosted AISEOME. See [Anthropic's plugin guide](https://support.claude.com/en/articles/13837440-use-plugins-in-claude).
+Plugins need a paid Claude plan (Pro, Max, Team, or Enterprise). Your organization can limit which marketplaces you can add. On the Free plan, add the [AISEOME connector](https://aiseome.com/docs/claude-code-plugin#custom-connector) and [upload the skills](/docs/skills/setup#claude) under **Customize → Skills**. With a self-hosted instance, [add a custom connector](#custom-connector) instead. The plugin connects only to hosted AISEOME. See [Anthropic's plugin guide](https://support.claude.com/en/articles/13837440-use-plugins-in-claude).
 
 ## Custom connector
 

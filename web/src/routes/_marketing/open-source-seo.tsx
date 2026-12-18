@@ -1,4 +1,4 @@
-import { createFileRoute, getRouteApi } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import { DocsBody } from "fumadocs-ui/page";
 import OpenSourceSeoContent, {
@@ -7,9 +7,6 @@ import OpenSourceSeoContent, {
 import { buildPageSeo } from "@/lib/seo";
 
 const GITHUB_URL = "https://github.com/TayoAki/AISEOME";
-
-// The star count is fetched once per build by the marketing layout.
-const marketingRoute = getRouteApi("/_marketing");
 
 export const Route = createFileRoute("/_marketing/open-source-seo")({
   head: () =>
@@ -24,10 +21,8 @@ export const Route = createFileRoute("/_marketing/open-source-seo")({
 });
 
 function OpenSourceSeoPage() {
-  const { githubStarCount } = marketingRoute.useLoaderData();
   const facts = [
     { label: "License", value: "MIT" },
-    { label: "GitHub stars", value: githubStarCount },
     { label: "Self-host with", value: "Docker or Cloudflare" },
     { label: "Hosted", value: "From $10 a month" },
   ];
@@ -46,7 +41,7 @@ function OpenSourceSeoPage() {
             {openSourceSeoFrontmatter.description}
           </p>
         ) : null}
-        <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
+        <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3">
           {facts.map((fact) => (
             <div key={fact.label}>
               <dt className="text-xs font-medium uppercase tracking-wide text-neutral-500">

@@ -1,19 +1,13 @@
 /**
  * /start/<angle>: the landing page for our Meta ads. Nearly every visitor is on
  * a phone inside Instagram's or Facebook's browser, where the first screen is
- * about 390 × 664. The ad's headline, one product shot, the Google button and
- * proof all fit inside it, and nothing else on the page leads away.
+ * about 390 × 664. The ad's headline, one product shot and the Google button
+ * all fit inside it, and nothing else on the page leads away.
  */
 
 import { type RefObject, useEffect, useRef, useState } from "react";
-import { GABE_TESTIMONIAL } from "@/components/campaign-pages";
-import { SIGNUP_URL, TESTIMONIALS } from "@/components/landing-page";
+import { SIGNUP_URL } from "@/components/landing-page";
 import { MoneyBackGuarantee } from "@/components/money-back-guarantee";
-import {
-  hasTrustpilotReviews,
-  TrustpilotRating,
-  TrustpilotReviews,
-} from "@/components/trustpilot";
 import type { StartAngle } from "@/lib/start-angles";
 
 // The app's sign-up page reads `method`: Google goes straight to Google's
@@ -59,17 +53,6 @@ const EXAMPLE_KEYWORDS = [
   { keyword: "sourdough cinnamon rolls", searches: 40_500, position: 12 },
 ];
 
-const PROOF_AVATARS = [
-  "/avatars/fed-avatar.jpg",
-  "/avatars/gabe-avatar.jpg",
-  "/avatars/samik-avatar.jpg",
-];
-
-const QUOTES = [
-  GABE_TESTIMONIAL,
-  ...TESTIMONIALS.filter((t) => t.name === "Fed"),
-];
-
 const FIRST_STEPS = [
   { title: "Continue with Google", body: "No credit card needed." },
   {
@@ -110,22 +93,6 @@ export function StartLandingPage({ angle }: { angle: StartAngle }) {
     <div className="itc-start">
       <header className="itc-start-bar">
         <span className="itc-start-logo">AISEOME</span>
-        {/* Most people tapping an ad aren't developers, so the badge says who
-            backs us. The open-source ad promises an open-source tool, so its
-            page shows the repo's stars instead. */}
-        <span className="itc-start-badge">
-          {angle === "open-source" ? (
-            <>
-              <IconStar />
-              26k+ GitHub stars
-            </>
-          ) : (
-            <>
-              <img src="/y-combinator.svg" alt="" width={16} height={16} />
-              Backed by Y Combinator
-            </>
-          )}
-        </span>
       </header>
 
       <section className="itc-start-hero">
@@ -139,19 +106,6 @@ export function StartLandingPage({ angle }: { angle: StartAngle }) {
         <div ref={heroCta} className="itc-start-cta">
           <SignUpButtons />
         </div>
-        <p className="itc-start-proof">
-          <span className="itc-start-avatars" aria-hidden="true">
-            {PROOF_AVATARS.map((src) => (
-              <img key={src} src={src} alt="" width={26} height={26} />
-            ))}
-          </span>
-          {/* Recent sign-ups read as momentum. Kept by hand, so check it
-              against last week's count when it's updated. */}
-          <span>
-            <strong>10,000+</strong> people signed up last week
-          </span>
-        </p>
-        <TrustpilotRating className="itc-start-rating" />
       </section>
 
       <section className="itc-start-section itc-start-steps">
@@ -170,44 +124,6 @@ export function StartLandingPage({ angle }: { angle: StartAngle }) {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section
-        className={`itc-start-section itc-start-quotes${
-          hasTrustpilotReviews ? " itc-start-quotes-trustpilot" : ""
-        }`}
-      >
-        <div className="itc-start-inner">
-          <h2 className="itc-start-h3">What people say</h2>
-          {hasTrustpilotReviews ? (
-            <>
-              <p className="itc-start-quotes-rating">
-                <TrustpilotRating />
-              </p>
-              <TrustpilotReviews layout="grid" limit={3} />
-            </>
-          ) : (
-            <div className="itc-start-quote-list">
-              {QUOTES.map((t) => (
-                <figure key={t.name}>
-                  <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
-                  <figcaption>
-                    {t.avatarSrc ? (
-                      <img src={t.avatarSrc} alt="" width={32} height={32} />
-                    ) : null}
-                    <span>
-                      <strong>{t.name}</strong>
-                      <span className="itc-start-quote-role">
-                        {" "}
-                        · {t.role ?? t.handle}
-                      </span>
-                    </span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          )}
         </div>
       </section>
 
@@ -367,17 +283,6 @@ function useStickyCta(
   }, [hero, closing]);
 
   return shown;
-}
-
-function IconStar() {
-  return (
-    <svg width={13} height={13} viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="var(--orange)"
-        d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"
-      />
-    </svg>
-  );
 }
 
 function IconGoogle() {

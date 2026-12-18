@@ -1,7 +1,7 @@
 /**
  * Paid-traffic landing pages. Each one repeats its Meta ad's headline, keeps
- * proof and the first action on the first phone screen, and is assembled from
- * the homepage's own sections so the two never drift apart in style.
+ * the first action on the first phone screen, and is assembled from the
+ * homepage's own sections so the two never drift apart in style.
  */
 
 import { type ReactNode, useState } from "react";
@@ -17,9 +17,6 @@ import {
   OpenSourceSection,
   SIGNUP_URL,
   SkillsList,
-  TESTIMONIALS,
-  type Testimonial,
-  Testimonials,
 } from "@/components/landing-page";
 import { AddToAgentLinks } from "@/components/add-to-agent-links";
 import { MoneyBackGuarantee } from "@/components/money-back-guarantee";
@@ -31,7 +28,7 @@ import { formatCount } from "@/lib/free-tools/metric-grid";
 import { useToolRun } from "@/lib/free-tools/use-tool-run";
 
 const EXAMPLE_REPORT_URL =
-  "https://app.aiseome.com/s/QEZZWxoLl4TpzhKxeiNRGuM_Hj15eUzY";
+  "https://aiseome.com/docs/reports";
 
 // ─── Shared pieces ───────────────────────────────────────────────────
 
@@ -47,28 +44,6 @@ function CampaignNav() {
           Start free trial
         </a>
       </nav>
-    </div>
-  );
-}
-
-function ProofRow() {
-  return (
-    <div className="itc-proof">
-      <span className="itc-proof-avatars" aria-hidden="true">
-        {TESTIMONIALS.map((t) => (
-          <img key={t.name} src={t.avatarSrc} alt="" width={30} height={30} />
-        ))}
-      </span>
-      <span>
-        <strong>8,000+</strong> users
-      </span>
-      <span className="itc-proof-divider" aria-hidden="true" />
-      <span>
-        <span className="itc-proof-star" aria-hidden="true">
-          ★
-        </span>{" "}
-        <strong>26k+</strong> GitHub stars
-      </span>
     </div>
   );
 }
@@ -207,23 +182,6 @@ const BILLING_ANSWER =
   "Starting from $10/mo, with $10 of usage every month. Buy extra usage when you need it, or let auto-reload buy it for you up to a monthly limit; top-ups never expire. Cancel anytime from your billing portal.";
 
 // ─── /agencies ───────────────────────────────────────────────────────
-
-export const GABE_TESTIMONIAL: Testimonial = {
-  quote:
-    "Our agency killed $2,000 in Semrush and $1,000 in Ahrefs costs because of AISEOME & DataForSEO. We went from $3,000 a month to $30 in API calls to DataForSEO.",
-  name: "Gabe Fletcher",
-  role: "NannerAds",
-  initial: "G",
-  handle: "@gabefletcher",
-  href: "https://x.com/gabefletcher/status/2108388926281167057",
-  network: "x",
-  avatarSrc: "/avatars/gabe-avatar.jpg",
-};
-
-const AGENCY_TESTIMONIALS: Testimonial[] = [
-  GABE_TESTIMONIAL,
-  ...TESTIMONIALS.filter((t) => t.name !== "Tom Raine"),
-];
 
 const AGENCY_FEATURES = [
   {
@@ -469,7 +427,6 @@ export function AgencyLandingPage() {
             Enter a client&apos;s site. See the keywords they&apos;re closest to
             winning, for free.
           </p>
-          <ProofRow />
           <ClientWinsCheck />
         </Container>
       </section>
@@ -517,8 +474,6 @@ export function AgencyLandingPage() {
           </div>
         </Container>
       </section>
-
-      <Testimonials items={AGENCY_TESTIMONIALS} />
 
       <PriceCompare
         heading="Priced for client work"
@@ -592,7 +547,6 @@ export function AgentLandingPage() {
             client. Set up in 2 minutes, for free.
           </p>
           <AgentCtas />
-          <ProofRow />
         </Container>
       </section>
 
@@ -620,8 +574,6 @@ export function AgentLandingPage() {
       <BeyondDataSection />
 
       <OpenSourceSection />
-
-      <Testimonials />
 
       <PriceCompare
         heading="Starts at $10/month"

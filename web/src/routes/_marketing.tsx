@@ -3,18 +3,12 @@ import { useEffect } from "react";
 import { NewsletterSignup } from "@/components/newsletter-signup";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { loadGithubStarCount } from "@/lib/github-stars";
 
 export const Route = createFileRoute("/_marketing")({
-  // Fetch once at SSR/prerender time, not once per visitor.
-  loader: async () => ({ githubStarCount: await loadGithubStarCount() }),
-  // The value is fixed per build; never refetch it on client navigation.
-  staleTime: Infinity,
   component: MarketingLayout,
 });
 
 function MarketingLayout() {
-  const { githubStarCount } = Route.useLoaderData();
   const { pathname } = useLocation();
 
   // The home route owns the full viewport width and footer;
@@ -38,7 +32,7 @@ function MarketingLayout() {
 
   return (
     <main className="fd-light min-h-screen bg-[var(--color-surface)] text-[var(--color-brand)]">
-      <SiteHeader githubStarCount={githubStarCount} />
+      <SiteHeader />
 
       {isHome ? (
         <Outlet />

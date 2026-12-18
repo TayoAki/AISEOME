@@ -39,7 +39,7 @@ Both need a DataForSEO API key. The [self-hosting guide](/docs/self-hosting) cov
 
 ### Is there an open source alternative to Semrush or Ahrefs?
 
-Yes. AISEOME is MIT-licensed and covers the work most people use those tools for: keyword research, rank tracking, backlinks, site audits and competitor research. Semrush and Ahrefs run their own crawlers and have bigger keyword and backlink databases. AISEOME buys its data from DataForSEO and charges by usage. See the full comparisons with [Semrush](/semrush-alternative) and [Ahrefs](/ahrefs-alternative), or our list of [other open source SEO tools](/blogs/best-open-source-seo-tools).
+Yes. AISEOME is MIT-licensed and covers the work most people use those tools for: keyword research, rank tracking, backlinks, site audits and competitor research. Semrush and Ahrefs run their own crawlers and have bigger keyword and backlink databases. AISEOME buys its data from DataForSEO and charges by usage. See the full comparisons with [Semrush](/semrush-alternative) and [Ahrefs](/ahrefs-alternative).
 
 ### Is there an SEO tool I can self-host?
 
@@ -62,4 +62,4 @@ Open source puts the power in the hands of the users. Anyone can self-host AISEO
 
 It also means you can build on it. If you are thinking of building your own SEO tool with an AI coding agent, start from AISEOME's keyword research, backlinks and rank tracking instead of rebuilding them.
 
-Open source is our mission. Read why we care about it in [The Future of SEO Software Is Open Source](/blogs/why-aiseome-is-open-source).
+Open source is our mission.

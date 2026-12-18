@@ -68,7 +68,7 @@ Each tracker shows a table with each keyword's position, the ranking URL, search
 
 Sometimes Google returns no result for a keyword on a check. The keyword shows as **Not checked**, keeps its last known position, and the tracker says "Some keywords couldn't be checked."
 
-A keyword that wasn't checked hasn't lost its ranking. Before you report gains and losses, check that the latest check covered the keywords you're comparing. For a second opinion on your own site, compare with [Search Console](/docs/google-integrations), which shows the average position Google measured. [Rank tracking changes](/blogs/rank-tracking-changes) explains how AISEOME handles unreliable results.
+A keyword that wasn't checked hasn't lost its ranking. Before you report gains and losses, check that the latest check covered the keywords you're comparing. For a second opinion on your own site, compare with [Search Console](/docs/google-integrations), which shows the average position Google measured.
 
 ## Remove keywords or archive a tracker
 

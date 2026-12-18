@@ -21,15 +21,6 @@
   --inverse: #000000;
   --inverse-surface: #313130;
   --inverse-muted: #9c9fa5;
-  /* Testimonial band (light: deep greige band, white cards, charcoal text) */
-  --q-bg: #e3dccd;
-  --q-card: #ffffff;
-  --q-card-border: #d0c9bb;
-  --q-text: #111111;
-  --q-muted: #7b7b78;
-  --q-avatar-bg: #111111;
-  --q-avatar-fg: #ffffff;
-  --q-mark: #b8ac96;
   /* Dark "emphasis" surfaces: featured pricing card + MCP terminal */
   --feat-bg: #221f1b;
   --feat-text: #ffffff;
@@ -329,26 +320,6 @@
   position: relative;
   z-index: 1;
 }
-/* Launch proof leads into the headline. */
-.itc-hero-ph-laurel {
-  color: var(--ink);
-  display: inline-flex;
-  margin: 0 auto 24px;
-  opacity: 0.85;
-  transition: opacity 0.18s ease;
-}
-.itc-hero-ph-laurel:hover {
-  opacity: 1;
-}
-.itc-hero-ph-laurel svg {
-  height: 44px;
-  width: auto;
-}
-@media (max-width: 767px) {
-  .itc-hero-ph-laurel svg {
-    height: 38px;
-  }
-}
 .itc-hero-title {
   font-size: clamp(36px, 4.5vw, 58px);
   line-height: 1.1;
@@ -398,123 +369,6 @@
   .itc-hero-cta-note {
     text-align: center;
   }
-}
-
-/* ── Testimonial band (colors driven by --q-* palette vars) ── */
-.itc-inverse {
-  background: var(--q-bg);
-  color: var(--q-text);
-}
-.itc-testimonials {
-  padding: 72px 0;
-}
-.itc-testimonials-title {
-  max-width: none;
-  text-align: center;
-  white-space: nowrap;
-}
-.itc-testimonials-rating {
-  margin: 12px 0 32px;
-  text-align: center;
-}
-.itc-hero-rating {
-  margin-top: 20px;
-}
-.itc-quote-mark {
-  color: var(--q-mark);
-  font-size: 48px;
-  font-weight: 500;
-  line-height: 0.5;
-}
-.itc-quote-grid {
-  display: grid;
-  gap: 20px;
-}
-@media (min-width: 768px) {
-  .itc-quote-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-@media (max-width: 767px) {
-  .itc-testimonials {
-    padding: 56px 0;
-  }
-  .itc-testimonials-title {
-    white-space: normal;
-  }
-}
-.itc-quote-card {
-  margin: 0;
-  background: var(--q-card);
-  border: 1px solid var(--q-card-border);
-  border-radius: 12px;
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-.itc-quote-text {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: -0.01em;
-  color: var(--q-text);
-  text-wrap: pretty;
-  flex: 1;
-}
-.itc-quote-attr {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-}
-.itc-quote-avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 9999px;
-  background: var(--q-avatar-bg);
-  color: var(--q-avatar-fg);
-  font-size: 14px;
-  font-weight: 500;
-  flex: none;
-  overflow: hidden;
-}
-.itc-quote-avatar-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.itc-quote-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1px;
-  line-height: 1.3;
-}
-.itc-quote-name {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--q-text);
-}
-.itc-quote-handle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  color: var(--q-muted);
-  text-decoration: none;
-}
-.itc-quote-handle:hover {
-  color: var(--q-text);
-}
-.itc-quote-handle:focus-visible {
-  outline: 2px solid var(--q-text);
-  outline-offset: 3px;
-  border-radius: 4px;
 }
 
 /* ── Product grid ── */
@@ -844,8 +698,8 @@
 
 /* ── Campaign pages (/agencies, /agents) ──
    Paid-traffic landers built from the homepage's pieces. The hero is shorter
-   than the homepage's full-viewport one so proof and the first action fit on
-   one phone screen. */
+   than the homepage's full-viewport one so the first action fits on one phone
+   screen. */
 html:has(.itc-campaign),
 body:has(.itc-campaign) {
   background: var(--color-surface);
@@ -878,48 +732,6 @@ body:has(.itc-campaign) {
   text-underline-offset: 0.14em;
   text-decoration-skip-ink: none;
 }
-/* One line on every phone: avatars, user count, stars. */
-.itc-proof {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 24px;
-  color: var(--ink-muted);
-  font-size: 14px;
-  white-space: nowrap;
-}
-.itc-proof strong {
-  color: var(--ink);
-  font-weight: 500;
-}
-.itc-proof-divider {
-  width: 1px;
-  height: 14px;
-  background: var(--hairline);
-}
-@media (max-width: 379px) {
-  .itc-proof {
-    gap: 8px;
-    font-size: 13px;
-  }
-}
-.itc-proof-avatars {
-  display: flex;
-}
-.itc-proof-avatars img {
-  width: 30px;
-  height: 30px;
-  border-radius: 9999px;
-  border: 2px solid var(--canvas);
-  object-fit: cover;
-}
-.itc-proof-avatars img + img {
-  margin-left: -8px;
-}
-.itc-proof-star {
-  color: var(--orange);
-}
 /* Two equal-width calls to action side by side, stacked on phones. */
 .itc-cta-pair {
   display: grid;
@@ -950,10 +762,6 @@ body:has(.itc-campaign) {
   margin: 32px auto 0;
   text-align: left;
   scroll-margin-top: 24px;
-}
-.itc-quote-role {
-  color: var(--q-muted);
-  font-weight: 400;
 }
 .itc-section-ctas {
   display: flex;
@@ -1062,8 +870,8 @@ body:has(.itc-campaign) {
 
 /* ── /start/<angle>: the Meta ads' landing page ──
    Mobile first. Inside Instagram's browser the first screen is about
-   390 × 664, and the headline, product shot, Google button and proof all fit
-   inside it. Two columns from 960px. */
+   390 × 664, and the headline, product shot and Google button all fit inside
+   it. Two columns from 960px. */
 .itc-start {
   --start-muted: var(--color-brand-muted);
   --start-border: var(--color-border-subtle);
@@ -1082,21 +890,6 @@ body:has(.itc-campaign) {
   font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.01em;
-}
-.itc-start-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 28px;
-  padding: 0 10px;
-  border: 1px solid var(--start-border);
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: 12.5px;
-  font-weight: 500;
-}
-.itc-start-badge img {
-  border-radius: 3px;
 }
 
 .itc-start-hero {
@@ -1232,36 +1025,6 @@ body:has(.itc-campaign) {
   text-underline-offset: 2px;
 }
 
-.itc-start-proof {
-  margin: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  font-size: 13.5px;
-}
-.itc-start-proof strong {
-  font-weight: 600;
-}
-/* Sits close under the sign-up line, so the two read as one proof block. */
-.itc-start-rating {
-  justify-self: center;
-  margin-top: -8px;
-}
-.itc-start-avatars {
-  display: inline-flex;
-}
-.itc-start-avatars img {
-  width: 26px;
-  height: 26px;
-  border: 2px solid var(--canvas);
-  border-radius: 999px;
-  object-fit: cover;
-}
-.itc-start-avatars img + img {
-  margin-left: -8px;
-}
-
 .itc-start-section {
   padding: 40px 0;
 }
@@ -1337,60 +1100,6 @@ body:has(.itc-campaign) {
   color: #ffffff;
   font-size: 14px;
   font-weight: 600;
-}
-
-.itc-start-quotes {
-  padding: 36px 0 40px;
-  background: var(--ink);
-  color: #ffffff;
-}
-.itc-start-quotes-trustpilot {
-  background: var(--q-bg);
-  color: var(--q-text);
-}
-.itc-start-quotes-trustpilot .itc-start-h3 {
-  text-align: center;
-}
-.itc-start-quotes-rating {
-  margin: 10px 0 24px;
-  text-align: center;
-}
-.itc-start-quote-list {
-  margin-top: 16px;
-  display: grid;
-  gap: 16px;
-}
-.itc-start-quote-list figure {
-  margin: 0;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  border-radius: 14px;
-  background: var(--inverse-surface);
-}
-.itc-start-quote-list blockquote {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.5;
-}
-.itc-start-quote-list figcaption {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13.5px;
-}
-.itc-start-quote-list img {
-  width: 32px;
-  height: 32px;
-  border-radius: 999px;
-  object-fit: cover;
-}
-.itc-start-quote-list strong {
-  font-weight: 600;
-}
-.itc-start-quote-role {
-  color: #b5b3ae;
 }
 
 .itc-start-columns {
@@ -1542,21 +1251,14 @@ html[data-privacy-panel] .itc-start-sticky {
   .itc-start-logo {
     font-size: 18px;
   }
-  .itc-start-badge {
-    height: 30px;
-    padding: 0 12px;
-    font-size: 13px;
-  }
   .itc-start-hero {
     max-width: 1120px;
     padding: 72px 24px 80px;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     /* The outer rows soak up the difference, so the shorter side centers on
        the taller one. */
-    grid-template-rows: 1fr auto auto auto auto 1fr;
-    grid-template-areas:
-      ". card" "copy card" "cta card" "proof card" "rating card"
-      ". card";
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-areas: ". card" "copy card" "cta card" ". card";
     column-gap: 56px;
     row-gap: 24px;
   }
@@ -1609,18 +1311,8 @@ html[data-privacy-panel] .itc-start-sticky {
   .itc-start-google {
     height: 56px;
   }
-  .itc-start-proof {
-    grid-area: proof;
-    justify-content: flex-start;
-    font-size: 14px;
-  }
-  .itc-start-rating {
-    grid-area: rating;
-    justify-self: start;
-  }
   .itc-start-section,
   .itc-start-steps,
-  .itc-start-quotes,
   .itc-start-closing {
     padding: 64px 0;
   }
@@ -1638,21 +1330,6 @@ html[data-privacy-panel] .itc-start-sticky {
     margin-top: 32px;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 32px;
-  }
-  .itc-start-quotes-rating {
-    margin: 12px 0 32px;
-  }
-  .itc-start-quote-list {
-    margin-top: 24px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
-  .itc-start-quote-list figure {
-    padding: 24px;
-    gap: 18px;
-  }
-  .itc-start-quote-list blockquote {
-    font-size: 18px;
   }
   .itc-start-columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));

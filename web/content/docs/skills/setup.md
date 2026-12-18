@@ -10,7 +10,7 @@ Skills are instruction files that walk your agent through a complete SEO workflo
 | How you added AISEOME                                                                                                                     | Skills included |
 | ----------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | AISEOME plugin for [Claude](/docs/claude-code-plugin), [ChatGPT](/docs/chatgpt#install-the-aiseome-plugin) or [Codex](/docs/codex-plugin) | Yes             |
-| [Claude connector](https://claude.ai/directory/connectors/aiseome) from Claude's directory                                                | No              |
+| [Claude connector](https://aiseome.com/docs/claude-code-plugin#custom-connector) from Claude's directory                                                | No              |
 | Custom connector, custom connection, or MCP server added by hand                                                                          | No              |
 
 The Claude connector is tools-only in every Claude app, including Claude Code and Cowork.

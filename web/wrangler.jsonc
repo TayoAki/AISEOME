@@ -11,7 +11,7 @@
     "FREE_TOOLS_DAILY_BUDGET_USD": "100",
     // The SEO report tool (docs/maintainers/free-seo-report.md).
     // Other sites whose own forms may submit to it, comma-separated origins.
-    "SEO_REPORT_PARTNER_ORIGINS": "https://sfseo.dev",
+    "SEO_REPORT_PARTNER_ORIGINS": "",
     // The OpenRouter model that writes a report, and its reasoning effort.
     // The model must be one priced in SEO_REPORT_MODEL_PRICES
     // (src/lib/free-tools/spend.ts): a report counts its spend from that.

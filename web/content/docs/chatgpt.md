@@ -3,7 +3,7 @@ title: "Use AISEOME with ChatGPT"
 description: "Install the AISEOME plugin in ChatGPT, or add a custom connection, and check that it works."
 ---
 
-Install the [AISEOME plugin for ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6abddd2c7e4c819191f1398c4bd8e9b3) to use AISEOME on chatgpt.com and in the ChatGPT desktop app. It adds the AISEOME tools and SEO skills, and you sign in with your AISEOME account.
+Install the [AISEOME plugin for ChatGPT](https://aiseome.com/docs/chatgpt#custom-connection) to use AISEOME on chatgpt.com and in the ChatGPT desktop app. It adds the AISEOME tools and SEO skills, and you sign in with your AISEOME account.
 
 If you paste the setup prompt into a regular ChatGPT chat, it sends you to the plugin. ChatGPT cannot install it by itself.
 
@@ -19,7 +19,7 @@ AISEOME billing is separate from your ChatGPT subscription. See [OpenAI's plan s
 
 ## Install the AISEOME plugin
 
-1. Open the [AISEOME plugin in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6abddd2c7e4c819191f1398c4bd8e9b3).
+1. Open the [AISEOME plugin in ChatGPT](https://aiseome.com/docs/chatgpt#custom-connection).
 2. Select **Install plugin**, then sign in to AISEOME in the window that opens and approve the connection. No account yet? Create one from that sign-in page.
 3. Start a **new chat**. Type `@` and select AISEOME, or open the **+** menu and choose AISEOME.
 4. Send the [connection check](#check-that-aiseome-is-connected) below.

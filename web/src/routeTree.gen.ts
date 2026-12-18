@@ -18,10 +18,10 @@ import { Route as Char91DotwellKnownChar93PoppyChar91DotChar93jsonRouteImport } 
 import { Route as CampaignAgenciesRouteImport } from './routes/_campaign/agencies'
 import { Route as CampaignAgentsRouteImport } from './routes/_campaign/agents'
 import { Route as MarketingIndexRouteImport } from './routes/_marketing/index'
-import { Route as MarketingAboutRouteImport } from './routes/_marketing/about'
 import { Route as MarketingAhrefsAlternativeRouteImport } from './routes/_marketing/ahrefs-alternative'
 import { Route as MarketingAhrefsFreeTrialRouteImport } from './routes/_marketing/ahrefs-free-trial'
 import { Route as MarketingAhrefsPricingRouteImport } from './routes/_marketing/ahrefs-pricing'
+import { Route as MarketingAiseomeVsDataforseoRouteImport } from './routes/_marketing/aiseome-vs-dataforseo'
 import { Route as MarketingBacklinkCheckerRouteImport } from './routes/_marketing/backlink-checker'
 import { Route as MarketingCompetitorAnalysisRouteImport } from './routes/_marketing/competitor-analysis'
 import { Route as MarketingCompetitorKeywordFinderRouteImport } from './routes/_marketing/competitor-keyword-finder'
@@ -30,11 +30,8 @@ import { Route as MarketingGoogleSearchConsoleMcpRouteImport } from './routes/_m
 import { Route as MarketingKeywordGeneratorRouteImport } from './routes/_marketing/keyword-generator'
 import { Route as MarketingKeywordResearchMcpRouteImport } from './routes/_marketing/keyword-research-mcp'
 import { Route as MarketingOpenSourceSeoRouteImport } from './routes/_marketing/open-source-seo'
-import { Route as MarketingOpenseoVsDataforseoRouteImport } from './routes/_marketing/aiseome-vs-dataforseo'
-import { Route as MarketingPartnerTermsRouteImport } from './routes/_marketing/partner-terms'
 import { Route as MarketingPricingRouteImport } from './routes/_marketing/pricing'
 import { Route as MarketingPrivacyRouteImport } from './routes/_marketing/privacy'
-import { Route as MarketingRoadmapRouteImport } from './routes/_marketing/roadmap'
 import { Route as MarketingSemrushAlternativeRouteImport } from './routes/_marketing/semrush-alternative'
 import { Route as MarketingSemrushPricingRouteImport } from './routes/_marketing/semrush-pricing'
 import { Route as MarketingSeoReportRouteImport } from './routes/_marketing/seo-report'
@@ -44,7 +41,7 @@ import { Route as MarketingSupportRouteImport } from './routes/_marketing/suppor
 import { Route as MarketingTermsAndConditionsRouteImport } from './routes/_marketing/terms-and-conditions'
 import { Route as MarketingToolsRouteImport } from './routes/_marketing/tools'
 import { Route as MarketingWebsiteTrafficCheckerRouteImport } from './routes/_marketing/website-traffic-checker'
-import { Route as MarketingWhyOpenseoRouteImport } from './routes/_marketing/why-aiseome'
+import { Route as MarketingWhyAiseomeRouteImport } from './routes/_marketing/why-aiseome'
 import { Route as ApiBacklinkCheckRouteImport } from './routes/api/backlink-check'
 import { Route as ApiCompetitorAnalysisRouteImport } from './routes/api/competitor-analysis'
 import { Route as ApiCompetitorKeywordFinderRouteImport } from './routes/api/competitor-keyword-finder'
@@ -69,8 +66,6 @@ import { Route as JsMetaDotjsRouteImport } from './routes/js/meta[.]js'
 import { Route as JsScriptDotjsRouteImport } from './routes/js/script[.]js'
 import { Route as RSlugRouteImport } from './routes/r.$slug'
 import { Route as CampaignStartAngleRouteImport } from './routes/_campaign/start.$angle'
-import { Route as MarketingCareersIndexRouteImport } from './routes/_marketing/careers/index'
-import { Route as MarketingCareersHeadOfSeoAndEducationRouteImport } from './routes/_marketing/careers/head-of-seo-and-education'
 import { Route as MarketingFeaturesIndexRouteImport } from './routes/_marketing/features/index'
 import { Route as MarketingFeaturesAiBrandVisibilityRouteImport } from './routes/_marketing/features/ai-brand-visibility'
 import { Route as MarketingFeaturesAiSearchPromptsRouteImport } from './routes/_marketing/features/ai-search-prompts'
@@ -164,11 +159,6 @@ const MarketingIndexRoute = MarketingIndexRouteImport.update({
   path: '/',
   getParentRoute: () => MarketingRoute,
 } as any)
-const MarketingAboutRoute = MarketingAboutRouteImport.update({
-  id: '/about',
-  path: '/about',
-  getParentRoute: () => MarketingRoute,
-} as any)
 const MarketingAhrefsAlternativeRoute =
   MarketingAhrefsAlternativeRouteImport.update({
     id: '/ahrefs-alternative',
@@ -186,6 +176,12 @@ const MarketingAhrefsPricingRoute = MarketingAhrefsPricingRouteImport.update({
   path: '/ahrefs-pricing',
   getParentRoute: () => MarketingRoute,
 } as any)
+const MarketingAiseomeVsDataforseoRoute =
+  MarketingAiseomeVsDataforseoRouteImport.update({
+    id: '/aiseome-vs-dataforseo',
+    path: '/aiseome-vs-dataforseo',
+    getParentRoute: () => MarketingRoute,
+  } as any)
 const MarketingBacklinkCheckerRoute =
   MarketingBacklinkCheckerRouteImport.update({
     id: '/backlink-checker',
@@ -233,17 +229,6 @@ const MarketingOpenSourceSeoRoute = MarketingOpenSourceSeoRouteImport.update({
   path: '/open-source-seo',
   getParentRoute: () => MarketingRoute,
 } as any)
-const MarketingOpenseoVsDataforseoRoute =
-  MarketingOpenseoVsDataforseoRouteImport.update({
-    id: '/aiseome-vs-dataforseo',
-    path: '/aiseome-vs-dataforseo',
-    getParentRoute: () => MarketingRoute,
-  } as any)
-const MarketingPartnerTermsRoute = MarketingPartnerTermsRouteImport.update({
-  id: '/partner-terms',
-  path: '/partner-terms',
-  getParentRoute: () => MarketingRoute,
-} as any)
 const MarketingPricingRoute = MarketingPricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
@@ -252,11 +237,6 @@ const MarketingPricingRoute = MarketingPricingRouteImport.update({
 const MarketingPrivacyRoute = MarketingPrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
-  getParentRoute: () => MarketingRoute,
-} as any)
-const MarketingRoadmapRoute = MarketingRoadmapRouteImport.update({
-  id: '/roadmap',
-  path: '/roadmap',
   getParentRoute: () => MarketingRoute,
 } as any)
 const MarketingSemrushAlternativeRoute =
@@ -308,7 +288,7 @@ const MarketingWebsiteTrafficCheckerRoute =
     path: '/website-traffic-checker',
     getParentRoute: () => MarketingRoute,
   } as any)
-const MarketingWhyOpenseoRoute = MarketingWhyOpenseoRouteImport.update({
+const MarketingWhyAiseomeRoute = MarketingWhyAiseomeRouteImport.update({
   id: '/why-aiseome',
   path: '/why-aiseome',
   getParentRoute: () => MarketingRoute,
@@ -435,17 +415,6 @@ const CampaignStartAngleRoute = CampaignStartAngleRouteImport.update({
   path: '/start/$angle',
   getParentRoute: () => CampaignRoute,
 } as any)
-const MarketingCareersIndexRoute = MarketingCareersIndexRouteImport.update({
-  id: '/careers/',
-  path: '/careers/',
-  getParentRoute: () => MarketingRoute,
-} as any)
-const MarketingCareersHeadOfSeoAndEducationRoute =
-  MarketingCareersHeadOfSeoAndEducationRouteImport.update({
-    id: '/careers/head-of-seo-and-education',
-    path: '/careers/head-of-seo-and-education',
-    getParentRoute: () => MarketingRoute,
-  } as any)
 const MarketingFeaturesIndexRoute = MarketingFeaturesIndexRouteImport.update({
   id: '/features/',
   path: '/features/',
@@ -738,10 +707,10 @@ export interface FileRoutesByFullPath {
   '/.well-known/poppy.json': typeof Char91DotwellKnownChar93PoppyChar91DotChar93jsonRoute
   '/agencies': typeof CampaignAgenciesRoute
   '/agents': typeof CampaignAgentsRoute
-  '/about': typeof MarketingAboutRoute
   '/ahrefs-alternative': typeof MarketingAhrefsAlternativeRoute
   '/ahrefs-free-trial': typeof MarketingAhrefsFreeTrialRoute
   '/ahrefs-pricing': typeof MarketingAhrefsPricingRoute
+  '/aiseome-vs-dataforseo': typeof MarketingAiseomeVsDataforseoRoute
   '/backlink-checker': typeof MarketingBacklinkCheckerRoute
   '/competitor-analysis': typeof MarketingCompetitorAnalysisRoute
   '/competitor-keyword-finder': typeof MarketingCompetitorKeywordFinderRoute
@@ -750,11 +719,8 @@ export interface FileRoutesByFullPath {
   '/keyword-generator': typeof MarketingKeywordGeneratorRoute
   '/keyword-research-mcp': typeof MarketingKeywordResearchMcpRoute
   '/open-source-seo': typeof MarketingOpenSourceSeoRoute
-  '/aiseome-vs-dataforseo': typeof MarketingOpenseoVsDataforseoRoute
-  '/partner-terms': typeof MarketingPartnerTermsRoute
   '/pricing': typeof MarketingPricingRoute
   '/privacy': typeof MarketingPrivacyRoute
-  '/roadmap': typeof MarketingRoadmapRoute
   '/semrush-alternative': typeof MarketingSemrushAlternativeRoute
   '/semrush-pricing': typeof MarketingSemrushPricingRoute
   '/seo-report': typeof MarketingSeoReportRoute
@@ -764,7 +730,7 @@ export interface FileRoutesByFullPath {
   '/terms-and-conditions': typeof MarketingTermsAndConditionsRoute
   '/tools': typeof MarketingToolsRoute
   '/website-traffic-checker': typeof MarketingWebsiteTrafficCheckerRoute
-  '/why-aiseome': typeof MarketingWhyOpenseoRoute
+  '/why-aiseome': typeof MarketingWhyAiseomeRoute
   '/api/backlink-check': typeof ApiBacklinkCheckRoute
   '/api/competitor-analysis': typeof ApiCompetitorAnalysisRoute
   '/api/competitor-keyword-finder': typeof ApiCompetitorKeywordFinderRoute
@@ -789,7 +755,6 @@ export interface FileRoutesByFullPath {
   '/docs/': typeof DocsIndexRoute
   '/guides/': typeof GuidesIndexRoute
   '/start/$angle': typeof CampaignStartAngleRoute
-  '/careers/head-of-seo-and-education': typeof MarketingCareersHeadOfSeoAndEducationRoute
   '/features/ai-brand-visibility': typeof MarketingFeaturesAiBrandVisibilityRoute
   '/features/ai-search-prompts': typeof MarketingFeaturesAiSearchPromptsRoute
   '/features/backlink-checker': typeof MarketingFeaturesBacklinkCheckerRoute
@@ -800,7 +765,6 @@ export interface FileRoutesByFullPath {
   '/features/rank-tracking': typeof MarketingFeaturesRankTrackingRoute
   '/features/saved-keywords': typeof MarketingFeaturesSavedKeywordsRoute
   '/features/site-audit': typeof MarketingFeaturesSiteAuditRoute
-  '/careers/': typeof MarketingCareersIndexRoute
   '/features/': typeof MarketingFeaturesIndexRoute
   '/library/': typeof MarketingLibraryIndexRoute
   '/library/ai-agent-seo/human-in-the-loop-content': typeof MarketingLibraryAiAgentSeoHumanInTheLoopContentRoute
@@ -846,10 +810,10 @@ export interface FileRoutesByTo {
   '/.well-known/poppy.json': typeof Char91DotwellKnownChar93PoppyChar91DotChar93jsonRoute
   '/agencies': typeof CampaignAgenciesRoute
   '/agents': typeof CampaignAgentsRoute
-  '/about': typeof MarketingAboutRoute
   '/ahrefs-alternative': typeof MarketingAhrefsAlternativeRoute
   '/ahrefs-free-trial': typeof MarketingAhrefsFreeTrialRoute
   '/ahrefs-pricing': typeof MarketingAhrefsPricingRoute
+  '/aiseome-vs-dataforseo': typeof MarketingAiseomeVsDataforseoRoute
   '/backlink-checker': typeof MarketingBacklinkCheckerRoute
   '/competitor-analysis': typeof MarketingCompetitorAnalysisRoute
   '/competitor-keyword-finder': typeof MarketingCompetitorKeywordFinderRoute
@@ -858,11 +822,8 @@ export interface FileRoutesByTo {
   '/keyword-generator': typeof MarketingKeywordGeneratorRoute
   '/keyword-research-mcp': typeof MarketingKeywordResearchMcpRoute
   '/open-source-seo': typeof MarketingOpenSourceSeoRoute
-  '/aiseome-vs-dataforseo': typeof MarketingOpenseoVsDataforseoRoute
-  '/partner-terms': typeof MarketingPartnerTermsRoute
   '/pricing': typeof MarketingPricingRoute
   '/privacy': typeof MarketingPrivacyRoute
-  '/roadmap': typeof MarketingRoadmapRoute
   '/semrush-alternative': typeof MarketingSemrushAlternativeRoute
   '/semrush-pricing': typeof MarketingSemrushPricingRoute
   '/seo-report': typeof MarketingSeoReportRoute
@@ -872,7 +833,7 @@ export interface FileRoutesByTo {
   '/terms-and-conditions': typeof MarketingTermsAndConditionsRoute
   '/tools': typeof MarketingToolsRoute
   '/website-traffic-checker': typeof MarketingWebsiteTrafficCheckerRoute
-  '/why-aiseome': typeof MarketingWhyOpenseoRoute
+  '/why-aiseome': typeof MarketingWhyAiseomeRoute
   '/api/backlink-check': typeof ApiBacklinkCheckRoute
   '/api/competitor-analysis': typeof ApiCompetitorAnalysisRoute
   '/api/competitor-keyword-finder': typeof ApiCompetitorKeywordFinderRoute
@@ -897,7 +858,6 @@ export interface FileRoutesByTo {
   '/docs': typeof DocsIndexRoute
   '/guides': typeof GuidesIndexRoute
   '/start/$angle': typeof CampaignStartAngleRoute
-  '/careers/head-of-seo-and-education': typeof MarketingCareersHeadOfSeoAndEducationRoute
   '/features/ai-brand-visibility': typeof MarketingFeaturesAiBrandVisibilityRoute
   '/features/ai-search-prompts': typeof MarketingFeaturesAiSearchPromptsRoute
   '/features/backlink-checker': typeof MarketingFeaturesBacklinkCheckerRoute
@@ -908,7 +868,6 @@ export interface FileRoutesByTo {
   '/features/rank-tracking': typeof MarketingFeaturesRankTrackingRoute
   '/features/saved-keywords': typeof MarketingFeaturesSavedKeywordsRoute
   '/features/site-audit': typeof MarketingFeaturesSiteAuditRoute
-  '/careers': typeof MarketingCareersIndexRoute
   '/features': typeof MarketingFeaturesIndexRoute
   '/library': typeof MarketingLibraryIndexRoute
   '/library/ai-agent-seo/human-in-the-loop-content': typeof MarketingLibraryAiAgentSeoHumanInTheLoopContentRoute
@@ -957,10 +916,10 @@ export interface FileRoutesById {
   '/.well-known/poppy.json': typeof Char91DotwellKnownChar93PoppyChar91DotChar93jsonRoute
   '/_campaign/agencies': typeof CampaignAgenciesRoute
   '/_campaign/agents': typeof CampaignAgentsRoute
-  '/_marketing/about': typeof MarketingAboutRoute
   '/_marketing/ahrefs-alternative': typeof MarketingAhrefsAlternativeRoute
   '/_marketing/ahrefs-free-trial': typeof MarketingAhrefsFreeTrialRoute
   '/_marketing/ahrefs-pricing': typeof MarketingAhrefsPricingRoute
+  '/_marketing/aiseome-vs-dataforseo': typeof MarketingAiseomeVsDataforseoRoute
   '/_marketing/backlink-checker': typeof MarketingBacklinkCheckerRoute
   '/_marketing/competitor-analysis': typeof MarketingCompetitorAnalysisRoute
   '/_marketing/competitor-keyword-finder': typeof MarketingCompetitorKeywordFinderRoute
@@ -969,11 +928,8 @@ export interface FileRoutesById {
   '/_marketing/keyword-generator': typeof MarketingKeywordGeneratorRoute
   '/_marketing/keyword-research-mcp': typeof MarketingKeywordResearchMcpRoute
   '/_marketing/open-source-seo': typeof MarketingOpenSourceSeoRoute
-  '/_marketing/aiseome-vs-dataforseo': typeof MarketingOpenseoVsDataforseoRoute
-  '/_marketing/partner-terms': typeof MarketingPartnerTermsRoute
   '/_marketing/pricing': typeof MarketingPricingRoute
   '/_marketing/privacy': typeof MarketingPrivacyRoute
-  '/_marketing/roadmap': typeof MarketingRoadmapRoute
   '/_marketing/semrush-alternative': typeof MarketingSemrushAlternativeRoute
   '/_marketing/semrush-pricing': typeof MarketingSemrushPricingRoute
   '/_marketing/seo-report': typeof MarketingSeoReportRoute
@@ -983,7 +939,7 @@ export interface FileRoutesById {
   '/_marketing/terms-and-conditions': typeof MarketingTermsAndConditionsRoute
   '/_marketing/tools': typeof MarketingToolsRoute
   '/_marketing/website-traffic-checker': typeof MarketingWebsiteTrafficCheckerRoute
-  '/_marketing/why-aiseome': typeof MarketingWhyOpenseoRoute
+  '/_marketing/why-aiseome': typeof MarketingWhyAiseomeRoute
   '/api/backlink-check': typeof ApiBacklinkCheckRoute
   '/api/competitor-analysis': typeof ApiCompetitorAnalysisRoute
   '/api/competitor-keyword-finder': typeof ApiCompetitorKeywordFinderRoute
@@ -1009,7 +965,6 @@ export interface FileRoutesById {
   '/docs/': typeof DocsIndexRoute
   '/guides/': typeof GuidesIndexRoute
   '/_campaign/start/$angle': typeof CampaignStartAngleRoute
-  '/_marketing/careers/head-of-seo-and-education': typeof MarketingCareersHeadOfSeoAndEducationRoute
   '/_marketing/features/ai-brand-visibility': typeof MarketingFeaturesAiBrandVisibilityRoute
   '/_marketing/features/ai-search-prompts': typeof MarketingFeaturesAiSearchPromptsRoute
   '/_marketing/features/backlink-checker': typeof MarketingFeaturesBacklinkCheckerRoute
@@ -1020,7 +975,6 @@ export interface FileRoutesById {
   '/_marketing/features/rank-tracking': typeof MarketingFeaturesRankTrackingRoute
   '/_marketing/features/saved-keywords': typeof MarketingFeaturesSavedKeywordsRoute
   '/_marketing/features/site-audit': typeof MarketingFeaturesSiteAuditRoute
-  '/_marketing/careers/': typeof MarketingCareersIndexRoute
   '/_marketing/features/': typeof MarketingFeaturesIndexRoute
   '/_marketing/library/': typeof MarketingLibraryIndexRoute
   '/_marketing/library/ai-agent-seo/human-in-the-loop-content': typeof MarketingLibraryAiAgentSeoHumanInTheLoopContentRoute
@@ -1069,10 +1023,10 @@ export interface FileRouteTypes {
     | '/.well-known/poppy.json'
     | '/agencies'
     | '/agents'
-    | '/about'
     | '/ahrefs-alternative'
     | '/ahrefs-free-trial'
     | '/ahrefs-pricing'
+    | '/aiseome-vs-dataforseo'
     | '/backlink-checker'
     | '/competitor-analysis'
     | '/competitor-keyword-finder'
@@ -1081,11 +1035,8 @@ export interface FileRouteTypes {
     | '/keyword-generator'
     | '/keyword-research-mcp'
     | '/open-source-seo'
-    | '/aiseome-vs-dataforseo'
-    | '/partner-terms'
     | '/pricing'
     | '/privacy'
-    | '/roadmap'
     | '/semrush-alternative'
     | '/semrush-pricing'
     | '/seo-report'
@@ -1120,7 +1071,6 @@ export interface FileRouteTypes {
     | '/docs/'
     | '/guides/'
     | '/start/$angle'
-    | '/careers/head-of-seo-and-education'
     | '/features/ai-brand-visibility'
     | '/features/ai-search-prompts'
     | '/features/backlink-checker'
@@ -1131,7 +1081,6 @@ export interface FileRouteTypes {
     | '/features/rank-tracking'
     | '/features/saved-keywords'
     | '/features/site-audit'
-    | '/careers/'
     | '/features/'
     | '/library/'
     | '/library/ai-agent-seo/human-in-the-loop-content'
@@ -1177,10 +1126,10 @@ export interface FileRouteTypes {
     | '/.well-known/poppy.json'
     | '/agencies'
     | '/agents'
-    | '/about'
     | '/ahrefs-alternative'
     | '/ahrefs-free-trial'
     | '/ahrefs-pricing'
+    | '/aiseome-vs-dataforseo'
     | '/backlink-checker'
     | '/competitor-analysis'
     | '/competitor-keyword-finder'
@@ -1189,11 +1138,8 @@ export interface FileRouteTypes {
     | '/keyword-generator'
     | '/keyword-research-mcp'
     | '/open-source-seo'
-    | '/aiseome-vs-dataforseo'
-    | '/partner-terms'
     | '/pricing'
     | '/privacy'
-    | '/roadmap'
     | '/semrush-alternative'
     | '/semrush-pricing'
     | '/seo-report'
@@ -1228,7 +1174,6 @@ export interface FileRouteTypes {
     | '/docs'
     | '/guides'
     | '/start/$angle'
-    | '/careers/head-of-seo-and-education'
     | '/features/ai-brand-visibility'
     | '/features/ai-search-prompts'
     | '/features/backlink-checker'
@@ -1239,7 +1184,6 @@ export interface FileRouteTypes {
     | '/features/rank-tracking'
     | '/features/saved-keywords'
     | '/features/site-audit'
-    | '/careers'
     | '/features'
     | '/library'
     | '/library/ai-agent-seo/human-in-the-loop-content'
@@ -1287,10 +1231,10 @@ export interface FileRouteTypes {
     | '/.well-known/poppy.json'
     | '/_campaign/agencies'
     | '/_campaign/agents'
-    | '/_marketing/about'
     | '/_marketing/ahrefs-alternative'
     | '/_marketing/ahrefs-free-trial'
     | '/_marketing/ahrefs-pricing'
+    | '/_marketing/aiseome-vs-dataforseo'
     | '/_marketing/backlink-checker'
     | '/_marketing/competitor-analysis'
     | '/_marketing/competitor-keyword-finder'
@@ -1299,11 +1243,8 @@ export interface FileRouteTypes {
     | '/_marketing/keyword-generator'
     | '/_marketing/keyword-research-mcp'
     | '/_marketing/open-source-seo'
-    | '/_marketing/aiseome-vs-dataforseo'
-    | '/_marketing/partner-terms'
     | '/_marketing/pricing'
     | '/_marketing/privacy'
-    | '/_marketing/roadmap'
     | '/_marketing/semrush-alternative'
     | '/_marketing/semrush-pricing'
     | '/_marketing/seo-report'
@@ -1339,7 +1280,6 @@ export interface FileRouteTypes {
     | '/docs/'
     | '/guides/'
     | '/_campaign/start/$angle'
-    | '/_marketing/careers/head-of-seo-and-education'
     | '/_marketing/features/ai-brand-visibility'
     | '/_marketing/features/ai-search-prompts'
     | '/_marketing/features/backlink-checker'
@@ -1350,7 +1290,6 @@ export interface FileRouteTypes {
     | '/_marketing/features/rank-tracking'
     | '/_marketing/features/saved-keywords'
     | '/_marketing/features/site-audit'
-    | '/_marketing/careers/'
     | '/_marketing/features/'
     | '/_marketing/library/'
     | '/_marketing/library/ai-agent-seo/human-in-the-loop-content'
@@ -1485,13 +1424,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketingIndexRouteImport
       parentRoute: typeof MarketingRoute
     }
-    '/_marketing/about': {
-      id: '/_marketing/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof MarketingAboutRouteImport
-      parentRoute: typeof MarketingRoute
-    }
     '/_marketing/ahrefs-alternative': {
       id: '/_marketing/ahrefs-alternative'
       path: '/ahrefs-alternative'
@@ -1511,6 +1443,13 @@ declare module '@tanstack/react-router' {
       path: '/ahrefs-pricing'
       fullPath: '/ahrefs-pricing'
       preLoaderRoute: typeof MarketingAhrefsPricingRouteImport
+      parentRoute: typeof MarketingRoute
+    }
+    '/_marketing/aiseome-vs-dataforseo': {
+      id: '/_marketing/aiseome-vs-dataforseo'
+      path: '/aiseome-vs-dataforseo'
+      fullPath: '/aiseome-vs-dataforseo'
+      preLoaderRoute: typeof MarketingAiseomeVsDataforseoRouteImport
       parentRoute: typeof MarketingRoute
     }
     '/_marketing/backlink-checker': {
@@ -1569,20 +1508,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketingOpenSourceSeoRouteImport
       parentRoute: typeof MarketingRoute
     }
-    '/_marketing/aiseome-vs-dataforseo': {
-      id: '/_marketing/aiseome-vs-dataforseo'
-      path: '/aiseome-vs-dataforseo'
-      fullPath: '/aiseome-vs-dataforseo'
-      preLoaderRoute: typeof MarketingOpenseoVsDataforseoRouteImport
-      parentRoute: typeof MarketingRoute
-    }
-    '/_marketing/partner-terms': {
-      id: '/_marketing/partner-terms'
-      path: '/partner-terms'
-      fullPath: '/partner-terms'
-      preLoaderRoute: typeof MarketingPartnerTermsRouteImport
-      parentRoute: typeof MarketingRoute
-    }
     '/_marketing/pricing': {
       id: '/_marketing/pricing'
       path: '/pricing'
@@ -1595,13 +1520,6 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof MarketingPrivacyRouteImport
-      parentRoute: typeof MarketingRoute
-    }
-    '/_marketing/roadmap': {
-      id: '/_marketing/roadmap'
-      path: '/roadmap'
-      fullPath: '/roadmap'
-      preLoaderRoute: typeof MarketingRoadmapRouteImport
       parentRoute: typeof MarketingRoute
     }
     '/_marketing/semrush-alternative': {
@@ -1671,7 +1589,7 @@ declare module '@tanstack/react-router' {
       id: '/_marketing/why-aiseome'
       path: '/why-aiseome'
       fullPath: '/why-aiseome'
-      preLoaderRoute: typeof MarketingWhyOpenseoRouteImport
+      preLoaderRoute: typeof MarketingWhyAiseomeRouteImport
       parentRoute: typeof MarketingRoute
     }
     '/api/backlink-check': {
@@ -1841,20 +1759,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/start/$angle'
       preLoaderRoute: typeof CampaignStartAngleRouteImport
       parentRoute: typeof CampaignRoute
-    }
-    '/_marketing/careers/': {
-      id: '/_marketing/careers/'
-      path: '/careers'
-      fullPath: '/careers/'
-      preLoaderRoute: typeof MarketingCareersIndexRouteImport
-      parentRoute: typeof MarketingRoute
-    }
-    '/_marketing/careers/head-of-seo-and-education': {
-      id: '/_marketing/careers/head-of-seo-and-education'
-      path: '/careers/head-of-seo-and-education'
-      fullPath: '/careers/head-of-seo-and-education'
-      preLoaderRoute: typeof MarketingCareersHeadOfSeoAndEducationRouteImport
-      parentRoute: typeof MarketingRoute
     }
     '/_marketing/features/': {
       id: '/_marketing/features/'
@@ -2205,10 +2109,10 @@ const CampaignRouteWithChildren = CampaignRoute._addFileChildren(
 )
 
 interface MarketingRouteChildren {
-  MarketingAboutRoute: typeof MarketingAboutRoute
   MarketingAhrefsAlternativeRoute: typeof MarketingAhrefsAlternativeRoute
   MarketingAhrefsFreeTrialRoute: typeof MarketingAhrefsFreeTrialRoute
   MarketingAhrefsPricingRoute: typeof MarketingAhrefsPricingRoute
+  MarketingAiseomeVsDataforseoRoute: typeof MarketingAiseomeVsDataforseoRoute
   MarketingBacklinkCheckerRoute: typeof MarketingBacklinkCheckerRoute
   MarketingCompetitorAnalysisRoute: typeof MarketingCompetitorAnalysisRoute
   MarketingCompetitorKeywordFinderRoute: typeof MarketingCompetitorKeywordFinderRoute
@@ -2217,11 +2121,8 @@ interface MarketingRouteChildren {
   MarketingKeywordGeneratorRoute: typeof MarketingKeywordGeneratorRoute
   MarketingKeywordResearchMcpRoute: typeof MarketingKeywordResearchMcpRoute
   MarketingOpenSourceSeoRoute: typeof MarketingOpenSourceSeoRoute
-  MarketingOpenseoVsDataforseoRoute: typeof MarketingOpenseoVsDataforseoRoute
-  MarketingPartnerTermsRoute: typeof MarketingPartnerTermsRoute
   MarketingPricingRoute: typeof MarketingPricingRoute
   MarketingPrivacyRoute: typeof MarketingPrivacyRoute
-  MarketingRoadmapRoute: typeof MarketingRoadmapRoute
   MarketingSemrushAlternativeRoute: typeof MarketingSemrushAlternativeRoute
   MarketingSemrushPricingRoute: typeof MarketingSemrushPricingRoute
   MarketingSeoReportRoute: typeof MarketingSeoReportRoute
@@ -2231,9 +2132,8 @@ interface MarketingRouteChildren {
   MarketingTermsAndConditionsRoute: typeof MarketingTermsAndConditionsRoute
   MarketingToolsRoute: typeof MarketingToolsRoute
   MarketingWebsiteTrafficCheckerRoute: typeof MarketingWebsiteTrafficCheckerRoute
-  MarketingWhyOpenseoRoute: typeof MarketingWhyOpenseoRoute
+  MarketingWhyAiseomeRoute: typeof MarketingWhyAiseomeRoute
   MarketingIndexRoute: typeof MarketingIndexRoute
-  MarketingCareersHeadOfSeoAndEducationRoute: typeof MarketingCareersHeadOfSeoAndEducationRoute
   MarketingFeaturesAiBrandVisibilityRoute: typeof MarketingFeaturesAiBrandVisibilityRoute
   MarketingFeaturesAiSearchPromptsRoute: typeof MarketingFeaturesAiSearchPromptsRoute
   MarketingFeaturesBacklinkCheckerRoute: typeof MarketingFeaturesBacklinkCheckerRoute
@@ -2244,7 +2144,6 @@ interface MarketingRouteChildren {
   MarketingFeaturesRankTrackingRoute: typeof MarketingFeaturesRankTrackingRoute
   MarketingFeaturesSavedKeywordsRoute: typeof MarketingFeaturesSavedKeywordsRoute
   MarketingFeaturesSiteAuditRoute: typeof MarketingFeaturesSiteAuditRoute
-  MarketingCareersIndexRoute: typeof MarketingCareersIndexRoute
   MarketingFeaturesIndexRoute: typeof MarketingFeaturesIndexRoute
   MarketingLibraryIndexRoute: typeof MarketingLibraryIndexRoute
   MarketingLibraryAiAgentSeoHumanInTheLoopContentRoute: typeof MarketingLibraryAiAgentSeoHumanInTheLoopContentRoute
@@ -2285,10 +2184,10 @@ interface MarketingRouteChildren {
 }
 
 const MarketingRouteChildren: MarketingRouteChildren = {
-  MarketingAboutRoute: MarketingAboutRoute,
   MarketingAhrefsAlternativeRoute: MarketingAhrefsAlternativeRoute,
   MarketingAhrefsFreeTrialRoute: MarketingAhrefsFreeTrialRoute,
   MarketingAhrefsPricingRoute: MarketingAhrefsPricingRoute,
+  MarketingAiseomeVsDataforseoRoute: MarketingAiseomeVsDataforseoRoute,
   MarketingBacklinkCheckerRoute: MarketingBacklinkCheckerRoute,
   MarketingCompetitorAnalysisRoute: MarketingCompetitorAnalysisRoute,
   MarketingCompetitorKeywordFinderRoute: MarketingCompetitorKeywordFinderRoute,
@@ -2297,11 +2196,8 @@ const MarketingRouteChildren: MarketingRouteChildren = {
   MarketingKeywordGeneratorRoute: MarketingKeywordGeneratorRoute,
   MarketingKeywordResearchMcpRoute: MarketingKeywordResearchMcpRoute,
   MarketingOpenSourceSeoRoute: MarketingOpenSourceSeoRoute,
-  MarketingOpenseoVsDataforseoRoute: MarketingOpenseoVsDataforseoRoute,
-  MarketingPartnerTermsRoute: MarketingPartnerTermsRoute,
   MarketingPricingRoute: MarketingPricingRoute,
   MarketingPrivacyRoute: MarketingPrivacyRoute,
-  MarketingRoadmapRoute: MarketingRoadmapRoute,
   MarketingSemrushAlternativeRoute: MarketingSemrushAlternativeRoute,
   MarketingSemrushPricingRoute: MarketingSemrushPricingRoute,
   MarketingSeoReportRoute: MarketingSeoReportRoute,
@@ -2311,10 +2207,8 @@ const MarketingRouteChildren: MarketingRouteChildren = {
   MarketingTermsAndConditionsRoute: MarketingTermsAndConditionsRoute,
   MarketingToolsRoute: MarketingToolsRoute,
   MarketingWebsiteTrafficCheckerRoute: MarketingWebsiteTrafficCheckerRoute,
-  MarketingWhyOpenseoRoute: MarketingWhyOpenseoRoute,
+  MarketingWhyAiseomeRoute: MarketingWhyAiseomeRoute,
   MarketingIndexRoute: MarketingIndexRoute,
-  MarketingCareersHeadOfSeoAndEducationRoute:
-    MarketingCareersHeadOfSeoAndEducationRoute,
   MarketingFeaturesAiBrandVisibilityRoute:
     MarketingFeaturesAiBrandVisibilityRoute,
   MarketingFeaturesAiSearchPromptsRoute: MarketingFeaturesAiSearchPromptsRoute,
@@ -2326,7 +2220,6 @@ const MarketingRouteChildren: MarketingRouteChildren = {
   MarketingFeaturesRankTrackingRoute: MarketingFeaturesRankTrackingRoute,
   MarketingFeaturesSavedKeywordsRoute: MarketingFeaturesSavedKeywordsRoute,
   MarketingFeaturesSiteAuditRoute: MarketingFeaturesSiteAuditRoute,
-  MarketingCareersIndexRoute: MarketingCareersIndexRoute,
   MarketingFeaturesIndexRoute: MarketingFeaturesIndexRoute,
   MarketingLibraryIndexRoute: MarketingLibraryIndexRoute,
   MarketingLibraryAiAgentSeoHumanInTheLoopContentRoute:

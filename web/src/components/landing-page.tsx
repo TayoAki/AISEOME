@@ -14,66 +14,13 @@ import {
 } from "react";
 import { AddToAgentLinks } from "@/components/add-to-agent-links";
 import { NewsletterSignup } from "@/components/newsletter-signup";
-import { ProductHuntLaurel } from "@/components/product-hunt-laurel";
 import { SiteFooter } from "@/components/site-footer";
-import {
-  hasTrustpilotReviews,
-  TrustpilotRating,
-  TrustpilotReviews,
-} from "@/components/trustpilot";
 import { featurePages } from "@/lib/feature-pages";
 import { getAgentSetupPrompt } from "../../../src/client/features/ai-mcp/agentSetupPrompt";
 import "./landing-page.css";
 
 export const SIGNUP_URL = "https://app.aiseome.com/sign-up";
-export const PRODUCT_HUNT_URL =
-  "https://www.producthunt.com/products/aiseome?launch=aiseome";
 const GITHUB_URL = "https://github.com/TayoAki/AISEOME";
-
-export type Testimonial = {
-  quote: string;
-  name: string;
-  /** Company or role, shown after the name. */
-  role?: string;
-  initial: string;
-  handle: string;
-  href: string;
-  network: "x" | "linkedin" | "web";
-  avatarSrc?: string;
-};
-
-export const TESTIMONIALS: Testimonial[] = [
-  {
-    quote:
-      "All of the value, none of the bloat. AISEOME is a no-brainer compared to the expensive alternatives!",
-    name: "Fed",
-    initial: "F",
-    handle: "@foliofed",
-    href: "https://x.com/foliofed",
-    network: "x",
-    avatarSrc: "/avatars/fed-avatar.jpg",
-  },
-  {
-    quote:
-      "I've been using AISEOME for the past 3 months, Ben keeps launching features to make it the best. I use it every day to find where my competitors are ranking.",
-    name: "Samik",
-    initial: "S",
-    handle: "Subclip",
-    href: "https://www.subclip.app/",
-    network: "web",
-    avatarSrc: "/avatars/samik-avatar.jpg",
-  },
-  {
-    quote:
-      "It's so straightforward and incredibly easy to get started. AISEOME gives you the complete setup, stripped of all the fluff that you get elsewhere.",
-    name: "Tom Raine",
-    initial: "T",
-    handle: "LinkedIn",
-    href: "https://www.linkedin.com/in/tom-raine-hk/",
-    network: "linkedin",
-    avatarSrc: "/avatars/tom-avatar.jpeg",
-  },
-];
 
 // ─── Icons (inline SVG only, per project convention) ─────────────────
 
@@ -127,45 +74,6 @@ function IconGithub({ size = 16, className }: IconProps) {
   );
 }
 
-function IconX({ size = 14, className }: IconProps) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.66l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  );
-}
-
-function IconLinkedIn({ size = 14, className }: IconProps) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 110-4.14 2.07 2.07 0 010 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
-    </svg>
-  );
-}
-
-function IconLink({ size = 14, className }: IconProps) {
-  return (
-    <svg {...strokeProps(size, className)}>
-      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-    </svg>
-  );
-}
-
 // ─── Shared bits ─────────────────────────────────────────────────────
 
 export function Container({
@@ -207,15 +115,6 @@ function Hero() {
     <>
       <section className="itc-hero">
         <Container>
-          <a
-            href={PRODUCT_HUNT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="itc-hero-ph-laurel"
-            aria-label="Number 1 Product of the Day on Product Hunt"
-          >
-            <ProductHuntLaurel />
-          </a>
           <h1
             className="itc-display-xl itc-hero-title"
             style={{ maxWidth: 600, margin: "0 auto" }}
@@ -237,115 +136,22 @@ function Hero() {
               <p className="itc-hero-cta-note">No credit card required</p>
             </div>
           </div>
-          <TrustpilotRating className="itc-hero-rating" />
         </Container>
       </section>
-      <div className="itc-hero-followup">
-        <Container>
-          <figure className="itc-hero-demo">
-            <div className="itc-mockup">
-              <div className="itc-mockup-media">
-                <DemoVideo />
-              </div>
-            </div>
-          </figure>
-        </Container>
-      </div>
-    </>
-  );
-}
-
-// ─── Testimonial (true-black inverse strip) ──────────────────────────
-
-export function Testimonials({
-  title = "Trusted by 8,000+ entrepreneurs",
-  items = TESTIMONIALS,
-}: {
-  title?: string;
-  items?: Testimonial[];
-}) {
-  return (
-    <section className="itc-inverse">
-      <Container>
-        <div className="itc-testimonials">
-          <h2
-            className="itc-display-md itc-testimonials-title"
-            style={{ margin: "0 auto 32px" }}
-          >
-            {title}
-          </h2>
-          <div className="itc-quote-grid">
-            {items.map((t) => (
-              <figure className="itc-quote-card" key={t.name}>
-                <div className="itc-quote-mark" aria-hidden="true">
-                  &ldquo;
+      {SHOW_DEMO_VIDEO && (
+        <div className="itc-hero-followup">
+          <Container>
+            <figure className="itc-hero-demo">
+              <div className="itc-mockup">
+                <div className="itc-mockup-media">
+                  <DemoVideo />
                 </div>
-                <blockquote className="itc-quote-text">{t.quote}</blockquote>
-                <figcaption className="itc-quote-attr">
-                  <span className="itc-quote-avatar" aria-hidden="true">
-                    {t.avatarSrc ? (
-                      <img
-                        src={t.avatarSrc}
-                        alt=""
-                        className="itc-quote-avatar-img"
-                      />
-                    ) : (
-                      t.initial
-                    )}
-                  </span>
-                  <span className="itc-quote-meta">
-                    <span className="itc-quote-name">
-                      {t.name}
-                      {t.role ? (
-                        <span className="itc-quote-role"> · {t.role}</span>
-                      ) : null}
-                    </span>
-                    <a
-                      href={t.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="itc-quote-handle"
-                    >
-                      {t.network === "x" ? (
-                        <IconX size={11} />
-                      ) : t.network === "linkedin" ? (
-                        <IconLinkedIn size={12} />
-                      ) : (
-                        <IconLink size={12} />
-                      )}
-                      {t.handle}
-                    </a>
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+              </div>
+            </figure>
+          </Container>
         </div>
-      </Container>
-    </section>
-  );
-}
-
-// ─── Trustpilot reviews (same band as the testimonials) ──────────────
-
-function TrustpilotSection() {
-  return (
-    <section className="itc-inverse">
-      <Container>
-        <div className="itc-testimonials">
-          <h2
-            className="itc-display-md itc-testimonials-title"
-            style={{ margin: "0 auto" }}
-          >
-            Trusted by 8,000+ entrepreneurs
-          </h2>
-          <p className="itc-testimonials-rating">
-            <TrustpilotRating />
-          </p>
-          <TrustpilotReviews layout="carousel" />
-        </div>
-      </Container>
-    </section>
+      )}
+    </>
   );
 }
 
@@ -385,6 +191,10 @@ const FEATURE_CARDS = [
     blurb: "Organize ideas for content and tracking.",
   },
 ];
+
+// Off until there is a demo of this product: put it in web/public/demo.mp4
+// with a first-frame poster in web/public/demo-poster.webp (1440 x 900).
+const SHOW_DEMO_VIDEO = false;
 
 function DemoVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -1004,7 +814,7 @@ const BEYOND_DATA = [
     icons: [{ name: "Agent report", Icon: IconReport }],
     link: {
       label: "See an example report",
-      href: "https://app.aiseome.com/s/QEZZWxoLl4TpzhKxeiNRGuM_Hj15eUzY",
+      href: "https://aiseome.com/docs/reports",
     },
   },
 ];
@@ -1152,7 +962,7 @@ function Footer() {
           className="itc-caption itc-subtle"
           style={{ margin: 0, padding: "40px 0 32px" }}
         >
-          © 2026 Every App, Inc.
+          © 2026 AISEOME
         </p>
       </Container>
     </footer>
@@ -1166,7 +976,6 @@ export function LandingPage() {
     <div className="itc">
       <Hero />
       <McpSection />
-      {hasTrustpilotReviews ? <TrustpilotSection /> : <Testimonials />}
       <BeyondDataSection />
       <OpenSourceSection />
       <ProductSection />

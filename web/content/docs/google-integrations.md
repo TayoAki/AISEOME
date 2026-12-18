@@ -36,8 +36,6 @@ Owners and admins can connect, change and disconnect projects. See [Teams](/docs
 - **"Search Console connection is missing a permission"** (or the same for Google Analytics) means a box was unchecked on Google's permission screen. Connect again and check every box.
 - **"Connection expired"** next to an account means Google signed you out. Click **Reconnect**.
 
-For a walkthrough of adding and verifying a site in Search Console, see [How to Set Up Google Search Console](/blogs/google-search-console-setup).
-
 ## Search Console data in the app
 
 Open **GSC Insights** in the project sidebar, under My Site.
@@ -71,8 +69,6 @@ With [AISEOME MCP](/docs/mcp) connected, your agent can read both, with no credi
 - **Both together:** pages ranking 4th to 20th in Search Console, with what their visitors did in Analytics.
 
 Your agent can list the sites and properties your Google accounts can see and choose one for a project. Linking a Google account still happens in the app.
-
-To get a Search Console summary by email every week, see [Get a Weekly SEO Report Without Building Anything](/blogs/weekly-seo-report).
 
 ## Self-hosting
 

@@ -2,8 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { featureGroups } from "@/lib/feature-pages";
 
-// Ordered by how often mobile visitors open them. Skills, Strategy Library and
-// Blog stay reachable from Docs, the footer and the desktop nav.
+// Ordered by how often mobile visitors open them. Skills and Strategy Library
+// stay reachable from Docs, the footer and the desktop nav.
 const mobileNavLinks = [
   { label: "Pricing", href: "/pricing" },
   { label: "Features", href: "/features" },
@@ -75,7 +75,7 @@ function ArrowRightIcon({ size = 22 }: { size?: number }) {
   );
 }
 
-export function SiteHeader({ githubStarCount }: { githubStarCount: string }) {
+export function SiteHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Keep the page behind the open mobile menu from scrolling. The menu is
@@ -138,13 +138,10 @@ export function SiteHeader({ githubStarCount }: { githubStarCount: string }) {
               href="https://github.com/TayoAki/AISEOME"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`GitHub, ${githubStarCount} stars`}
+              aria-label="GitHub"
               className="group hidden h-9 items-center gap-1.5 px-2 text-sm font-medium text-neutral-600 transition-colors hover:text-neutral-900 md:inline-flex"
             >
               <GitHubIcon size={16} />
-              <span className="text-neutral-500 transition-colors group-hover:text-neutral-900">
-                {githubStarCount}
-              </span>
             </a>
             <a
               href="https://app.aiseome.com/sign-in"
@@ -195,11 +192,10 @@ export function SiteHeader({ githubStarCount }: { githubStarCount: string }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
-              aria-label={`GitHub, ${githubStarCount} stars`}
               className="mt-4 inline-flex h-12 items-center gap-2 rounded-full border border-[#ded9d2] px-5 text-base font-medium text-neutral-900 transition-colors hover:border-neutral-900"
             >
               <GitHubIcon size={18} />
-              <span className="text-neutral-500">{githubStarCount}</span>
+              <span className="text-neutral-500">GitHub</span>
             </a>
           </div>
         ) : null}
@@ -226,11 +222,6 @@ function ResourcesDropdown() {
       description: "Practical SEO strategies grouped by topic.",
     },
     {
-      label: "Blog",
-      href: "/blogs",
-      description: "SEO articles and guides.",
-    },
-    {
       label: "Docs",
       href: "/docs",
       description: "Setup, MCP, skills, and self-hosting guides.",
@@ -240,7 +231,7 @@ function ResourcesDropdown() {
   return (
     <div className="group relative">
       <a
-        href="/blogs"
+        href="/docs"
         className="text-sm font-medium text-neutral-600 transition-colors hover:text-neutral-900 md:hidden"
       >
         Resources

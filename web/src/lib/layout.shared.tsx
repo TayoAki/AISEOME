@@ -11,13 +11,8 @@ export function baseOptions(): BaseLayoutProps {
     links: [
       {
         text: "Resources",
-        url: "/blogs",
+        url: "/docs/mcp",
         items: [
-          {
-            text: "Blog",
-            description: "SEO articles and guides.",
-            url: "/blogs",
-          },
           {
             text: "MCP",
             description: "Connect AISEOME to AI clients.",

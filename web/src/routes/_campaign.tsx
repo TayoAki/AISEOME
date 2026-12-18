@@ -35,7 +35,7 @@ function CampaignLayout() {
 
       <footer className="itc-campaign-footer itc-caption itc-subtle">
         <div className="itc-container">
-          <p style={{ margin: 0 }}>© 2026 Every App, Inc.</p>
+          <p style={{ margin: 0 }}>© 2026 AISEOME</p>
           <nav aria-label="Legal">
             {/* The only links that leave the page besides sign-up. The pixel
                 can load here, and Meta's Business Tools Terms want every page

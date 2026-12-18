@@ -17,9 +17,9 @@ Working with AISEOME:
 
 - [Agent setup prompt](https://aiseome.com/agent-setup.txt): Plain-text setup instructions for an agent to follow.
 - [Agent setup](https://aiseome.com/docs/agent-setup): The same prompt, manual steps for Claude Code, Codex, Hermes, Grok Bot, and other agents, and how to update skills.
-- [Claude connector](https://claude.ai/directory/connectors/aiseome): Adds AISEOME's tools to Claude on the web, desktop and mobile. The user adds it and signs in. It doesn't include the skills.
+- [Claude connector](https://aiseome.com/docs/claude-code-plugin#custom-connector): Adds AISEOME's tools to Claude on the web, desktop and mobile. The user adds it and signs in. It doesn't include the skills.
 - [Claude setup](https://aiseome.com/docs/claude-code-plugin): The connector, the plugin that installs MCP and all twelve skills in Claude Code or Claude Cowork (skills run as `/aiseome:<skill>`), and a custom connector for self-hosted instances.
-- [ChatGPT plugin](https://chatgpt.com/plugins/plugin_asdk_app_6abddd2c7e4c819191f1398c4bd8e9b3): Installs AISEOME's tools and skills in ChatGPT on the web and in the desktop app. The user installs it and signs in. You cannot install it from a chat.
+- [ChatGPT plugin](https://aiseome.com/docs/chatgpt#custom-connection): Installs AISEOME's tools and skills in ChatGPT on the web and in the desktop app. The user installs it and signs in. You cannot install it from a chat.
 - [ChatGPT setup](https://aiseome.com/docs/chatgpt): Plugin install steps, and a custom connection for accounts without the plugin or for self-hosted instances.
 - [Codex setup](https://aiseome.com/docs/codex-plugin): The plugin installs MCP and all twelve skills in Codex, in the ChatGPT desktop app or the CLI. Type `$` to pick a skill.
 - [MCP setup](https://aiseome.com/docs/mcp): Connect `https://app.aiseome.com/mcp` in Cursor or another MCP client, or use an API key for headless agents.
@@ -73,7 +73,6 @@ Working with AISEOME:
 ## Optional
 
 - [AI-agent SEO library](https://aiseome.com/library/ai-agent-seo): Four guides on running SEO through an agent, each with a copy-paste prompt.
-- [Weekly SEO report](https://aiseome.com/blogs/weekly-seo-report): Set up a scheduled weekly Search Console report that uses no credits.
-- [Example report](https://app.aiseome.com/s/QEZZWxoLl4TpzhKxeiNRGuM_Hj15eUzY/raw): An SEO Audit report an agent saved in AISEOME.
+- [Example report](https://aiseome.com/docs/reports): An SEO Audit report an agent saved in AISEOME.
 - [Self-hosting](https://aiseome.com/docs/self-hosting): Run AISEOME with Docker or on Cloudflare.
 - [SEO strategy library](https://aiseome.com/library): Strategies for keyword research, competitive analysis, site audits, rank tracking, and link building.

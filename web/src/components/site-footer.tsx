@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { PrivacyChoicesLink } from "@/components/privacy-choices";
-import { SocialLinks } from "@/components/social-links";
 import { featureGroups } from "@/lib/feature-pages";
 import { freeToolList } from "@/lib/free-tools/tool-pages";
 
@@ -17,9 +16,6 @@ export function SiteFooter({ className }: { className?: string }) {
       <Link to="/" className="text-sm font-semibold text-neutral-900">
         AISEOME
       </Link>
-      <p className="mt-1">
-        Part of <a href="https://everyapp.com">EveryApp</a>
-      </p>
 
       <div className="mt-6 grid grid-cols-2 gap-8 md:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]">
         <div>
@@ -66,7 +62,6 @@ export function SiteFooter({ className }: { className?: string }) {
             <a href="/docs/skills">Skills</a>
             <Link to="/library">Strategy Library</Link>
             <Link to="/open-source-seo">Open Source</Link>
-            <Link to="/blogs">Blog</Link>
             <a href="/docs">Docs</a>
           </div>
         </div>
@@ -89,11 +84,8 @@ export function SiteFooter({ className }: { className?: string }) {
         <div>
           <p className="font-semibold text-neutral-900">Company</p>
           <div className="mt-2 flex flex-col gap-1.5">
-            <Link to="/about">About</Link>
-            <Link to="/careers">Careers</Link>
             <Link to="/why-aiseome">Why AISEOME</Link>
             <Link to="/support">Support</Link>
-            <Link to="/roadmap">Roadmap</Link>
             <Link to="/pricing">Pricing</Link>
             <a
               href="https://github.com/TayoAki/AISEOME"
@@ -102,31 +94,11 @@ export function SiteFooter({ className }: { className?: string }) {
             >
               GitHub
             </a>
-            <a
-              href="https://discord.gg/c9uGs3cFXr"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Discord
-            </a>
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms-and-conditions">Terms</Link>
             <PrivacyChoicesLink />
           </div>
         </div>
-      </div>
-
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
-        <a
-          href="https://www.ycombinator.com/companies/aiseome"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center gap-2.5 rounded-md border border-neutral-300 bg-white/60 px-3 py-2 text-sm font-medium text-neutral-700 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6600]"
-        >
-          <img src="/y-combinator.svg" alt="" width={24} height={24} />
-          <span>Backed by Y Combinator</span>
-        </a>
-        <SocialLinks />
       </div>
     </div>
   );
