@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-// Publishes the OpenSEO plugin to ClawHub for OpenClaw users.
+// Publishes the AISEOME plugin to ClawHub for OpenClaw users.
 //
-// ClawHub takes a folder with exactly one plugin manifest, and plugins/openseo
+// ClawHub takes a folder with exactly one plugin manifest, and plugins/aiseome
 // has three (Claude, Codex, Cursor). This stages a copy with only the Claude
 // manifest, lays the OpenClaw-specific files in plugins/openclaw over it, and
 // marks the MCP server as OAuth so OpenClaw shows a Sign in button.
 //
 // Usage: pnpm openclaw:publish [--dry-run]
 // Run `npx clawhub@0.27.0 login` first. ClawHub never accepts a version twice,
-// so this publishes the version in plugins/openseo/.claude-plugin/plugin.json.
+// so this publishes the version in plugins/aiseome/.claude-plugin/plugin.json.
 import { execFileSync } from "node:child_process";
 import {
   cpSync,
@@ -22,11 +22,11 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
-const pluginDir = join(repoRoot, "plugins/openseo");
+const pluginDir = join(repoRoot, "plugins/aiseome");
 const openclawDir = join(repoRoot, "plugins/openclaw");
 const otherManifests = [".codex-plugin", ".cursor-plugin"];
 
-const stageDir = mkdtempSync(join(tmpdir(), "openseo-clawhub-"));
+const stageDir = mkdtempSync(join(tmpdir(), "aiseome-clawhub-"));
 try {
   cpSync(pluginDir, stageDir, {
     recursive: true,
@@ -37,13 +37,13 @@ try {
   cpSync(openclawDir, stageDir, { recursive: true });
 
   updateJson(join(stageDir, ".mcp.json"), (mcp) => {
-    mcp.mcpServers.openseo.auth = "oauth";
+    mcp.mcpServers.aiseome.auth = "oauth";
   });
   // OpenClaw titles the plugin with this name and lowercases it for the id.
   const { version } = updateJson(
     join(stageDir, ".claude-plugin/plugin.json"),
     (manifest) => {
-      manifest.name = "OpenSEO";
+      manifest.name = "AISEOME";
     },
   );
 
@@ -60,9 +60,9 @@ try {
       "--owner",
       "everyapp",
       "--name",
-      "@everyapp/openseo",
+      "@everyapp/aiseome",
       "--display-name",
-      "OpenSEO",
+      "AISEOME",
       "--version",
       version,
       ...process.argv.slice(2),

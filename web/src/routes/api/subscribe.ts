@@ -97,7 +97,7 @@ export const Route = createFileRoute("/api/subscribe")({
               },
               body: JSON.stringify({
                 email: parsed.data.email,
-                source: "openseo-waitlist",
+                source: "aiseome-waitlist",
                 ...(mailingLists ? { mailingLists } : {}),
               }),
             },

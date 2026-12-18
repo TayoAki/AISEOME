@@ -5,16 +5,16 @@ import {
   POPPY_WELL_KNOWN_PATH,
 } from "../../../../src/shared/poppy";
 
-const MARKETING_DOMAIN = "openseo.so";
+const MARKETING_DOMAIN = "aiseome.com";
 const MARKETING_ORIGIN = `https://${MARKETING_DOMAIN}`;
 const POPPY_DOCUMENT = buildPoppyDocument({
   domain: MARKETING_DOMAIN,
   logoUri: `${MARKETING_ORIGIN}/android-chrome-512x512.png`,
-  mcpUrl: "https://app.openseo.so/mcp",
+  mcpUrl: "https://app.aiseome.com/mcp",
 });
 
 function handleRequest(request: Request) {
-  if (new URL(request.url).hostname.toLowerCase() === "www.openseo.so") {
+  if (new URL(request.url).hostname.toLowerCase() === "www.aiseome.com") {
     return Response.redirect(
       `${MARKETING_ORIGIN}${POPPY_WELL_KNOWN_PATH}`,
       308,

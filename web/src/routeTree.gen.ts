@@ -30,7 +30,7 @@ import { Route as MarketingGoogleSearchConsoleMcpRouteImport } from './routes/_m
 import { Route as MarketingKeywordGeneratorRouteImport } from './routes/_marketing/keyword-generator'
 import { Route as MarketingKeywordResearchMcpRouteImport } from './routes/_marketing/keyword-research-mcp'
 import { Route as MarketingOpenSourceSeoRouteImport } from './routes/_marketing/open-source-seo'
-import { Route as MarketingOpenseoVsDataforseoRouteImport } from './routes/_marketing/openseo-vs-dataforseo'
+import { Route as MarketingOpenseoVsDataforseoRouteImport } from './routes/_marketing/aiseome-vs-dataforseo'
 import { Route as MarketingPartnerTermsRouteImport } from './routes/_marketing/partner-terms'
 import { Route as MarketingPricingRouteImport } from './routes/_marketing/pricing'
 import { Route as MarketingPrivacyRouteImport } from './routes/_marketing/privacy'
@@ -44,7 +44,7 @@ import { Route as MarketingSupportRouteImport } from './routes/_marketing/suppor
 import { Route as MarketingTermsAndConditionsRouteImport } from './routes/_marketing/terms-and-conditions'
 import { Route as MarketingToolsRouteImport } from './routes/_marketing/tools'
 import { Route as MarketingWebsiteTrafficCheckerRouteImport } from './routes/_marketing/website-traffic-checker'
-import { Route as MarketingWhyOpenseoRouteImport } from './routes/_marketing/why-openseo'
+import { Route as MarketingWhyOpenseoRouteImport } from './routes/_marketing/why-aiseome'
 import { Route as ApiBacklinkCheckRouteImport } from './routes/api/backlink-check'
 import { Route as ApiCompetitorAnalysisRouteImport } from './routes/api/competitor-analysis'
 import { Route as ApiCompetitorKeywordFinderRouteImport } from './routes/api/competitor-keyword-finder'
@@ -235,8 +235,8 @@ const MarketingOpenSourceSeoRoute = MarketingOpenSourceSeoRouteImport.update({
 } as any)
 const MarketingOpenseoVsDataforseoRoute =
   MarketingOpenseoVsDataforseoRouteImport.update({
-    id: '/openseo-vs-dataforseo',
-    path: '/openseo-vs-dataforseo',
+    id: '/aiseome-vs-dataforseo',
+    path: '/aiseome-vs-dataforseo',
     getParentRoute: () => MarketingRoute,
   } as any)
 const MarketingPartnerTermsRoute = MarketingPartnerTermsRouteImport.update({
@@ -309,8 +309,8 @@ const MarketingWebsiteTrafficCheckerRoute =
     getParentRoute: () => MarketingRoute,
   } as any)
 const MarketingWhyOpenseoRoute = MarketingWhyOpenseoRouteImport.update({
-  id: '/why-openseo',
-  path: '/why-openseo',
+  id: '/why-aiseome',
+  path: '/why-aiseome',
   getParentRoute: () => MarketingRoute,
 } as any)
 const ApiBacklinkCheckRoute = ApiBacklinkCheckRouteImport.update({
@@ -750,7 +750,7 @@ export interface FileRoutesByFullPath {
   '/keyword-generator': typeof MarketingKeywordGeneratorRoute
   '/keyword-research-mcp': typeof MarketingKeywordResearchMcpRoute
   '/open-source-seo': typeof MarketingOpenSourceSeoRoute
-  '/openseo-vs-dataforseo': typeof MarketingOpenseoVsDataforseoRoute
+  '/aiseome-vs-dataforseo': typeof MarketingOpenseoVsDataforseoRoute
   '/partner-terms': typeof MarketingPartnerTermsRoute
   '/pricing': typeof MarketingPricingRoute
   '/privacy': typeof MarketingPrivacyRoute
@@ -764,7 +764,7 @@ export interface FileRoutesByFullPath {
   '/terms-and-conditions': typeof MarketingTermsAndConditionsRoute
   '/tools': typeof MarketingToolsRoute
   '/website-traffic-checker': typeof MarketingWebsiteTrafficCheckerRoute
-  '/why-openseo': typeof MarketingWhyOpenseoRoute
+  '/why-aiseome': typeof MarketingWhyOpenseoRoute
   '/api/backlink-check': typeof ApiBacklinkCheckRoute
   '/api/competitor-analysis': typeof ApiCompetitorAnalysisRoute
   '/api/competitor-keyword-finder': typeof ApiCompetitorKeywordFinderRoute
@@ -858,7 +858,7 @@ export interface FileRoutesByTo {
   '/keyword-generator': typeof MarketingKeywordGeneratorRoute
   '/keyword-research-mcp': typeof MarketingKeywordResearchMcpRoute
   '/open-source-seo': typeof MarketingOpenSourceSeoRoute
-  '/openseo-vs-dataforseo': typeof MarketingOpenseoVsDataforseoRoute
+  '/aiseome-vs-dataforseo': typeof MarketingOpenseoVsDataforseoRoute
   '/partner-terms': typeof MarketingPartnerTermsRoute
   '/pricing': typeof MarketingPricingRoute
   '/privacy': typeof MarketingPrivacyRoute
@@ -872,7 +872,7 @@ export interface FileRoutesByTo {
   '/terms-and-conditions': typeof MarketingTermsAndConditionsRoute
   '/tools': typeof MarketingToolsRoute
   '/website-traffic-checker': typeof MarketingWebsiteTrafficCheckerRoute
-  '/why-openseo': typeof MarketingWhyOpenseoRoute
+  '/why-aiseome': typeof MarketingWhyOpenseoRoute
   '/api/backlink-check': typeof ApiBacklinkCheckRoute
   '/api/competitor-analysis': typeof ApiCompetitorAnalysisRoute
   '/api/competitor-keyword-finder': typeof ApiCompetitorKeywordFinderRoute
@@ -969,7 +969,7 @@ export interface FileRoutesById {
   '/_marketing/keyword-generator': typeof MarketingKeywordGeneratorRoute
   '/_marketing/keyword-research-mcp': typeof MarketingKeywordResearchMcpRoute
   '/_marketing/open-source-seo': typeof MarketingOpenSourceSeoRoute
-  '/_marketing/openseo-vs-dataforseo': typeof MarketingOpenseoVsDataforseoRoute
+  '/_marketing/aiseome-vs-dataforseo': typeof MarketingOpenseoVsDataforseoRoute
   '/_marketing/partner-terms': typeof MarketingPartnerTermsRoute
   '/_marketing/pricing': typeof MarketingPricingRoute
   '/_marketing/privacy': typeof MarketingPrivacyRoute
@@ -983,7 +983,7 @@ export interface FileRoutesById {
   '/_marketing/terms-and-conditions': typeof MarketingTermsAndConditionsRoute
   '/_marketing/tools': typeof MarketingToolsRoute
   '/_marketing/website-traffic-checker': typeof MarketingWebsiteTrafficCheckerRoute
-  '/_marketing/why-openseo': typeof MarketingWhyOpenseoRoute
+  '/_marketing/why-aiseome': typeof MarketingWhyOpenseoRoute
   '/api/backlink-check': typeof ApiBacklinkCheckRoute
   '/api/competitor-analysis': typeof ApiCompetitorAnalysisRoute
   '/api/competitor-keyword-finder': typeof ApiCompetitorKeywordFinderRoute
@@ -1081,7 +1081,7 @@ export interface FileRouteTypes {
     | '/keyword-generator'
     | '/keyword-research-mcp'
     | '/open-source-seo'
-    | '/openseo-vs-dataforseo'
+    | '/aiseome-vs-dataforseo'
     | '/partner-terms'
     | '/pricing'
     | '/privacy'
@@ -1095,7 +1095,7 @@ export interface FileRouteTypes {
     | '/terms-and-conditions'
     | '/tools'
     | '/website-traffic-checker'
-    | '/why-openseo'
+    | '/why-aiseome'
     | '/api/backlink-check'
     | '/api/competitor-analysis'
     | '/api/competitor-keyword-finder'
@@ -1189,7 +1189,7 @@ export interface FileRouteTypes {
     | '/keyword-generator'
     | '/keyword-research-mcp'
     | '/open-source-seo'
-    | '/openseo-vs-dataforseo'
+    | '/aiseome-vs-dataforseo'
     | '/partner-terms'
     | '/pricing'
     | '/privacy'
@@ -1203,7 +1203,7 @@ export interface FileRouteTypes {
     | '/terms-and-conditions'
     | '/tools'
     | '/website-traffic-checker'
-    | '/why-openseo'
+    | '/why-aiseome'
     | '/api/backlink-check'
     | '/api/competitor-analysis'
     | '/api/competitor-keyword-finder'
@@ -1299,7 +1299,7 @@ export interface FileRouteTypes {
     | '/_marketing/keyword-generator'
     | '/_marketing/keyword-research-mcp'
     | '/_marketing/open-source-seo'
-    | '/_marketing/openseo-vs-dataforseo'
+    | '/_marketing/aiseome-vs-dataforseo'
     | '/_marketing/partner-terms'
     | '/_marketing/pricing'
     | '/_marketing/privacy'
@@ -1313,7 +1313,7 @@ export interface FileRouteTypes {
     | '/_marketing/terms-and-conditions'
     | '/_marketing/tools'
     | '/_marketing/website-traffic-checker'
-    | '/_marketing/why-openseo'
+    | '/_marketing/why-aiseome'
     | '/api/backlink-check'
     | '/api/competitor-analysis'
     | '/api/competitor-keyword-finder'
@@ -1569,10 +1569,10 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketingOpenSourceSeoRouteImport
       parentRoute: typeof MarketingRoute
     }
-    '/_marketing/openseo-vs-dataforseo': {
-      id: '/_marketing/openseo-vs-dataforseo'
-      path: '/openseo-vs-dataforseo'
-      fullPath: '/openseo-vs-dataforseo'
+    '/_marketing/aiseome-vs-dataforseo': {
+      id: '/_marketing/aiseome-vs-dataforseo'
+      path: '/aiseome-vs-dataforseo'
+      fullPath: '/aiseome-vs-dataforseo'
       preLoaderRoute: typeof MarketingOpenseoVsDataforseoRouteImport
       parentRoute: typeof MarketingRoute
     }
@@ -1667,10 +1667,10 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketingWebsiteTrafficCheckerRouteImport
       parentRoute: typeof MarketingRoute
     }
-    '/_marketing/why-openseo': {
-      id: '/_marketing/why-openseo'
-      path: '/why-openseo'
-      fullPath: '/why-openseo'
+    '/_marketing/why-aiseome': {
+      id: '/_marketing/why-aiseome'
+      path: '/why-aiseome'
+      fullPath: '/why-aiseome'
       preLoaderRoute: typeof MarketingWhyOpenseoRouteImport
       parentRoute: typeof MarketingRoute
     }

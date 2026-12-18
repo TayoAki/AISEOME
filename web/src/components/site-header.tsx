@@ -110,7 +110,7 @@ export function SiteHeader({ githubStarCount }: { githubStarCount: string }) {
             to="/"
             className="text-xl font-medium tracking-[-0.06em] hover:opacity-80 transition-opacity"
           >
-            OpenSEO
+            AISEOME
           </Link>
 
           <div className="hidden items-center gap-7 md:flex">
@@ -135,7 +135,7 @@ export function SiteHeader({ githubStarCount }: { githubStarCount: string }) {
               {mobileMenuOpen ? <CloseIcon /> : <MenuIcon />}
             </button>
             <a
-              href="https://github.com/every-app/open-seo"
+              href="https://github.com/TayoAki/AISEOME"
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`GitHub, ${githubStarCount} stars`}
@@ -147,7 +147,7 @@ export function SiteHeader({ githubStarCount }: { githubStarCount: string }) {
               </span>
             </a>
             <a
-              href="https://app.openseo.so/sign-in"
+              href="https://app.aiseome.com/sign-in"
               className="hidden h-9 items-center gap-2 border-l border-[#ded9d2] pl-5 text-sm font-medium text-neutral-900 transition-colors hover:text-neutral-600 md:inline-flex"
             >
               Sign in <span aria-hidden="true">↗</span>
@@ -175,14 +175,14 @@ export function SiteHeader({ githubStarCount }: { githubStarCount: string }) {
 
             <div className="mt-8 grid gap-3">
               <a
-                href="https://app.openseo.so/sign-in"
+                href="https://app.aiseome.com/sign-in"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex h-13 items-center justify-center rounded-xl bg-neutral-950 px-3 text-base font-medium text-white transition-colors hover:bg-neutral-800"
               >
-                Try OpenSEO
+                Try AISEOME
               </a>
               <a
-                href="https://app.openseo.so/sign-in"
+                href="https://app.aiseome.com/sign-in"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex h-13 items-center justify-center rounded-xl border border-[#ded9d2] bg-white px-3 text-base font-medium text-neutral-800 transition-colors hover:border-neutral-900"
               >
@@ -191,7 +191,7 @@ export function SiteHeader({ githubStarCount }: { githubStarCount: string }) {
             </div>
 
             <a
-              href="https://github.com/every-app/open-seo"
+              href="https://github.com/TayoAki/AISEOME"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
@@ -213,12 +213,12 @@ function ResourcesDropdown() {
     {
       label: "MCP",
       href: "/docs/mcp",
-      description: "Connect OpenSEO to AI clients.",
+      description: "Connect AISEOME to AI clients.",
     },
     {
       label: "Skills",
       href: "/docs/skills",
-      description: "Focused OpenSEO workflows.",
+      description: "Focused AISEOME workflows.",
     },
     {
       label: "Strategy Library",
@@ -287,7 +287,7 @@ const featureColumns = [
     links: [
       {
         href: "/features/mcp",
-        title: "OpenSEO MCP",
+        title: "AISEOME MCP",
         description: "Connect Claude, Codex, and agents.",
       },
       {

@@ -2,7 +2,7 @@
 // Film a page loading: a frame every --every ms for --for ms, so what moves
 // when data lands can be seen (check.mjs reports that it moved; this shows how).
 //
-//   node .agents/skills/design-pass/scripts/film.mjs --url http://localhost:3151/p/<id> --out ~/.cache/openseo-design/film \
+//   node .agents/skills/design-pass/scripts/film.mjs --url http://localhost:3151/p/<id> --out ~/.cache/aiseome-design/film \
 //     [--width 1280] [--every 200] [--for 3000] [--storage state.json] [--theme dark]
 //
 // Then: node .agents/skills/design-pass/scripts/sheet.mjs --dir <out> --cols 4 --width 480 --out <out>/sheet.png

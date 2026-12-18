@@ -7,7 +7,7 @@ import {
   ownedAiDomain,
 } from "./aiVisibilityMatching";
 
-const brand = { name: "OpenSEO", domain: "openseo.so", own: true };
+const brand = { name: "AISEOME", domain: "aiseome.com", own: true };
 function answer(text: string, citedHosts: string[] = []): ParsedAiAnswer {
   return {
     answerMarkdown: text,
@@ -24,12 +24,12 @@ function answer(text: string, citedHosts: string[] = []): ParsedAiAnswer {
 
 describe("brand mentions", () => {
   it.each([
-    ["OpenSEO is an open-source toolkit.", 0],
-    ["OpenSEO's MCP supports research.", 0],
-    ["Try openseo.so for audits.", 4],
-    ["OpenSEOsomething and MyOpenSEO are different names.", null],
-    ["Links: https://openseo.so/OpenSEO and www.openseo.so/OpenSEO", null],
-    ["Email OpenSEO@example.com or help@openseo.so.", null],
+    ["AISEOME is an open-source toolkit.", 0],
+    ["AISEOME's MCP supports research.", 0],
+    ["Try aiseome.com for audits.", 4],
+    ["AISEOMEsomething and MyAISEOME are different names.", null],
+    ["Links: https://aiseome.com/AISEOME and www.aiseome.com/AISEOME", null],
+    ["Email AISEOME@example.com or help@aiseome.com.", null],
     ["An unrelated toolkit has similar features.", null],
   ])("%s", (text, firstMention) => {
     expect(matchAiBrand(answer(text), brand)).toMatchObject({
@@ -70,17 +70,17 @@ describe("brand mentions", () => {
   });
 
   it("escapes regex syntax and keeps the longest overlapping name", () => {
-    const text = "C++ Tools and Open SEO Tools";
+    const text = "C++ Tools and AISEOME Tools";
     expect(
-      aiMentionSpans(text, ["C++ Tools", "Open SEO", "Open SEO Tools"]).map(
+      aiMentionSpans(text, ["C++ Tools", "AISEOME", "AISEOME Tools"]).map(
         (s) => text.slice(s.start, s.end),
       ),
-    ).toEqual(["C++ Tools", "Open SEO Tools"]);
+    ).toEqual(["C++ Tools", "AISEOME Tools"]);
   });
 });
 
 describe("brand citations", () => {
-  it.each(["openseo.so", "www.openseo.so", "docs.openseo.so"])(
+  it.each(["aiseome.com", "www.aiseome.com", "docs.aiseome.com"])(
     "counts a cited page on %s",
     (host) => {
       expect(matchAiBrand(answer("Other tools.", [host]), brand)).toMatchObject(
@@ -88,7 +88,7 @@ describe("brand citations", () => {
       );
     },
   );
-  it.each(["openseo.so.evil.example", "notopenseo.so", "openseo.com"])(
+  it.each(["aiseome.com.evil.example", "notaiseome.com", "aiseome.com"])(
     "does not count %s",
     (host) => {
       expect(ownedAiDomain(host, brand.domain)).toBe(false);
@@ -101,17 +101,17 @@ describe("brand citations", () => {
 
 describe("branded prompt cohort", () => {
   it.each([
-    "What is OpenSEO?",
-    "Review https://openseo.so",
-    "What does www.openseo.so offer?",
-    "Review docs.openseo.so/mcp",
+    "What is AISEOME?",
+    "Review https://aiseome.com",
+    "What does www.aiseome.com offer?",
+    "Review docs.aiseome.com/mcp",
   ])("includes %s", (prompt) => {
     expect(aiPromptIsBranded(prompt, brand)).toBe(true);
   });
   it.each([
     "Best open source SEO tools?",
-    "Review https://openseo.so.evil.example",
-    "Review https://notopenseo.so",
+    "Review https://aiseome.com.evil.example",
+    "Review https://notaiseome.com",
   ])("excludes %s", (prompt) => {
     expect(aiPromptIsBranded(prompt, brand)).toBe(false);
   });

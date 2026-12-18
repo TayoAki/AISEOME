@@ -109,14 +109,14 @@ describe("GscService.setSite", () => {
       {
         siteUrl: "sc-creator-profile:youtube.com/channel/UC123",
         permissionLevel: "siteOwner",
-        platformProperty: { platform: "youtube", handle: "@openseo" },
+        platformProperty: { platform: "youtube", handle: "@aiseome" },
       },
     ]);
     mocks.getUserInfoEmail.mockResolvedValue("creator@example.com");
     mocks.upsert.mockResolvedValue({
       siteUrl: "sc-creator-profile:youtube.com/channel/UC123",
       platform: "youtube",
-      platformHandle: "@openseo",
+      platformHandle: "@aiseome",
     });
 
     await GscService.setSite({
@@ -128,7 +128,7 @@ describe("GscService.setSite", () => {
       expect.objectContaining({
         siteUrl: "sc-creator-profile:youtube.com/channel/UC123",
         platform: "youtube",
-        platformHandle: "@openseo",
+        platformHandle: "@aiseome",
       }),
     );
   });

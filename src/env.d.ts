@@ -20,7 +20,7 @@ declare namespace Cloudflare {
     >;
 
     // Durable Object holding per-audit crawl scratch state (frontier, link
-    // edges, page mirror). Bound ONLY in the open-seo-audit aux worker;
+    // edges, page mirror). Bound ONLY in the aiseome-audit aux worker;
     // untyped here — getAuditScratchpad narrows the stub.
     AUDIT_SCRATCHPAD: DurableObjectNamespace;
 
@@ -39,7 +39,7 @@ declare namespace Cloudflare {
       | "everyapp";
     BYPASS_EMAIL_VERIFICATION?: string;
 
-    // AUTH_MODE=everyapp: OpenSEO behind an Every App gateway. The deploy
+    // AUTH_MODE=everyapp: AISEOME behind an Every App gateway. The deploy
     // (`everyapp deploy`) sets the identity keys, the app id the tokens
     // must name, and the binding through which the gateway calls DataForSEO
     // and OpenRouter with keys only it holds. `everyapp dev` sets the dev
@@ -189,7 +189,7 @@ interface ImportMetaEnv {
   readonly OPENAI_SIWC_CLIENT_ID?: string;
   readonly VITE_E2E_DOMAIN_FIXTURES?: string;
   readonly VITE_E2E_KEYWORD_FIXTURES?: string;
-  readonly VITE_OPENSEO_LEGACY_DOCKER?: string;
+  readonly VITE_AISEOME_LEGACY_DOCKER?: string;
 }
 
 interface ImportMeta {

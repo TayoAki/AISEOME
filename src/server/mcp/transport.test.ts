@@ -35,21 +35,21 @@ vi.mock("@/middleware/ensure-user/delegated", () => ({
 }));
 
 vi.mock("@/lib/auth", () => ({
-  getHostedBaseUrl: () => "https://open-seo.test",
+  getHostedBaseUrl: () => "https://aiseome.test",
 }));
 
 vi.mock("@/server/mcp/server", () => ({
   createOpenSeoMcpServer: (props?: unknown) => {
     selfHostedAuthMocks.createOpenSeoMcpServer(props);
     return new McpServer({
-      name: "OpenSEO MCP",
-      title: "OpenSEO",
+      name: "AISEOME MCP",
+      title: "AISEOME",
       version: "0.0.11",
       description: "SEO research tools for AI agents",
-      websiteUrl: "https://openseo.so",
+      websiteUrl: "https://aiseome.com",
       icons: [
         {
-          src: "https://openseo.so/android-chrome-512x512.png",
+          src: "https://aiseome.com/android-chrome-512x512.png",
           mimeType: "image/png",
           sizes: ["512x512"],
         },
@@ -75,7 +75,7 @@ const ctx: ExecutionContext = {
 };
 
 function createMcpRequest(headers?: Record<string, string>) {
-  return new Request("https://open-seo.test/mcp", {
+  return new Request("https://aiseome.test/mcp", {
     method: "POST",
     headers: {
       Accept: "application/json, text/event-stream",
@@ -93,7 +93,7 @@ function createMcpRequest(headers?: Record<string, string>) {
 // The modern (2026-07-28) era is selected by the per-request `_meta` envelope
 // claim; without it every POST classifies as legacy traffic.
 function createModernMcpRequest(headers?: Record<string, string>) {
-  return new Request("https://open-seo.test/mcp", {
+  return new Request("https://aiseome.test/mcp", {
     method: "POST",
     headers: {
       Accept: "application/json, text/event-stream",
@@ -119,7 +119,7 @@ function hostedProps(scopes: string[] = ["mcp"]) {
     userId: "user-1",
     userEmail: "user@example.com",
     organizationId: "org-1",
-    baseUrl: "https://open-seo.test",
+    baseUrl: "https://aiseome.test",
     clientId: "client-1",
     scopes,
   });
@@ -177,7 +177,7 @@ describe("handleSelfHostedOpenSeoMcpRequest", () => {
       expect(selfHostedAuthMocks.createOpenSeoMcpServer).toHaveBeenCalledWith({
         [MCP_AUTH_CONTEXT_PROP]: {
           ...identity,
-          baseUrl: "https://open-seo.test",
+          baseUrl: "https://aiseome.test",
         },
       });
       // Self-hosted must not pin Origins to the request's own Host — the
@@ -193,7 +193,7 @@ describe("handleSelfHostedOpenSeoMcpRequest", () => {
 
   it("answers OPTIONS preflight without resolving an auth context", async () => {
     const response = await handleSelfHostedOpenSeoMcpRequest(
-      new Request("https://open-seo.test/mcp", { method: "OPTIONS" }),
+      new Request("https://aiseome.test/mcp", { method: "OPTIONS" }),
       "cloudflare_access",
       {},
       ctx,
@@ -229,7 +229,7 @@ describe("handleAuthenticatedOpenSeoMcpRequest", () => {
     expect(selfHostedAuthMocks.createMcpHandler).toHaveBeenCalledWith(
       expect.objectContaining({
         allowedOriginHostnames: [
-          "open-seo.test",
+          "aiseome.test",
           "pghallcbnfabbgfijhbcldaapmgidnaa",
         ],
         legacy: "reject",
@@ -295,7 +295,7 @@ describe("handleAuthenticatedOpenSeoMcpRequest", () => {
       userId: "user-1",
       userEmail: "user@example.com",
       organizationId: "org-1",
-      baseUrl: "https://open-seo.test",
+      baseUrl: "https://aiseome.test",
     });
 
     const response = await handleAuthenticatedOpenSeoMcpRequest(
@@ -331,7 +331,7 @@ describe("handleAuthenticatedOpenSeoMcpRequest", () => {
 
   it.each([
     { guestClaimToken: "retired" },
-    { userEmail: "former@GUEST.openseo.invalid" },
+    { userEmail: "former@GUEST.aiseome.invalid" },
   ])(
     "rejects a retired grant despite a live membership (%o)",
     async (legacy) => {

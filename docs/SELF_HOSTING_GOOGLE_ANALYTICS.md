@@ -1,6 +1,6 @@
 # Self-hosted Google Analytics
 
-Connecting Google Analytics lets OpenSEO bind a GA4 property to a project. The
+Connecting Google Analytics lets AISEOME bind a GA4 property to a project. The
 connection is optional and read-only.
 
 ## What you'll need
@@ -8,7 +8,7 @@ connection is optional and read-only.
 - A Google account with access to the GA4 property.
 - A Google Cloud project with OAuth credentials.
 - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `BETTER_AUTH_SECRET` set on
-  the OpenSEO deployment.
+  the AISEOME deployment.
 
 If Search Console is already connected, reuse the same Google Cloud project and
 OAuth client. GA4 still asks for a separate consent grant.
@@ -42,7 +42,7 @@ and add an authorized redirect URI matching the deployment origin plus
 
 | Deployment   | Redirect URI                                             |
 | ------------ | -------------------------------------------------------- |
-| Deployed     | `https://your-openseo-domain.com/api/ga4/oauth/callback` |
+| Deployed     | `https://your-aiseome-domain.com/api/ga4/oauth/callback` |
 | Local Docker | `http://localhost:3001/api/ga4/oauth/callback`           |
 
 Keep the existing `/api/gsc/oauth/callback` URI if Search Console uses the same
@@ -50,7 +50,7 @@ client.
 
 ## 4) Set environment variables
 
-Set these values and restart OpenSEO:
+Set these values and restart AISEOME:
 
 | Variable               | Value                                                     |
 | ---------------------- | --------------------------------------------------------- |
@@ -69,7 +69,7 @@ openssl rand -base64 32
 Open a project dashboard or **Project settings → Integrations**, click
 **Connect**, approve read-only Analytics access, and choose a GA4 property.
 
-OpenSEO stores the OAuth tokens encrypted in Better Auth's account table. The
+AISEOME stores the OAuth tokens encrypted in Better Auth's account table. The
 project mapping stores only the selected property metadata and connector
 account. Disconnecting GA4 does not disconnect Search Console.
 

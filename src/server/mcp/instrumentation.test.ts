@@ -47,7 +47,7 @@ const authContext: ToolAuthContext = {
   role: "owner",
   clientId: "client-1",
   scopes: ["mcp"],
-  baseUrl: "https://app.openseo.so",
+  baseUrl: "https://app.aiseome.com",
 };
 
 const toolContext: ToolContext = { auth: authContext };
@@ -103,7 +103,7 @@ describe("instrumentMcpToolHandler", () => {
     });
 
     await expect(wrapped({}, toolContext)).rejects.toThrow(
-      "This OpenSEO account doesn't have enough credits for this request. Retrying won't help until this account has more credits. Plans and what they include: https://openseo.so/pricing?utm_content=credits_refused",
+      "This AISEOME account doesn't have enough credits for this request. Retrying won't help until this account has more credits. Plans and what they include: https://aiseome.com/pricing?utm_content=credits_refused",
     );
   });
 
@@ -111,12 +111,12 @@ describe("instrumentMcpToolHandler", () => {
     const wrapped = instrumentMcpToolHandler("demo", outputSchema, async () => {
       throw new AppError(
         "PAYMENT_REQUIRED",
-        "Prompt Explorer needs a paid OpenSEO plan",
+        "Prompt Explorer needs a paid AISEOME plan",
       );
     });
 
     await expect(wrapped({}, toolContext)).rejects.toThrow(
-      "Prompt Explorer needs a paid OpenSEO plan. Retrying won't help. Plans and what they include: https://openseo.so/pricing?utm_content=paid_gate",
+      "Prompt Explorer needs a paid AISEOME plan. Retrying won't help. Plans and what they include: https://aiseome.com/pricing?utm_content=paid_gate",
     );
   });
 

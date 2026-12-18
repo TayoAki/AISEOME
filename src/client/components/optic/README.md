@@ -1,4 +1,4 @@
-# Optic: OpenSEO's interface
+# Optic: AISEOME's interface
 
 Optic is the glass finish the whole app now wears, plus the components and
 rules that make pages feel like one product. Keyword Research
@@ -50,7 +50,7 @@ mode at 2x first, because flaws show most there.
    cell, pin or panel, and no banner repeating the meter.
 10. **The way back leads the title row.** A page inside an area (one audit,
     one business, one report) uses `PageHead` with `parent`: "Site Audit ›
-    openseo.so". The parent link sits where the area's title sat on the page
+    aiseome.com". The parent link sits where the area's title sat on the page
     you came from. Never a back button among the actions or a small link
     above the title. Actions on the right act on the object only.
 11. **A skeleton is the thing it stands for.** Loading shows the real

@@ -4,7 +4,7 @@ import { z } from "zod";
 import { createKvFake } from "./oauth-kv-test-support";
 import { createOpenSeoOAuthProvider } from "./oauth-provider";
 
-const BASE = "https://app.openseo.so";
+const BASE = "https://app.aiseome.com";
 const MCP_RESOURCE = `${BASE}/mcp`;
 const POPPY_CLIENT_ID = "https://agent.example/agent.json";
 const POPPY_JWKS_URI = "https://agent.example/jwks.json";
@@ -19,7 +19,7 @@ vi.mock("cloudflare:workers", () => ({
   env: {},
 }));
 vi.mock("@/lib/auth", () => ({
-  getHostedBaseUrl: () => "https://app.openseo.so",
+  getHostedBaseUrl: () => "https://app.aiseome.com",
 }));
 vi.mock("@/middleware/ensure-user/hosted", () => ({
   resolveHostedContext: async () => ({
@@ -207,7 +207,7 @@ describe("Poppy 1.0 discovery and CIMD private_key_jwt flow (real workers-oauth-
     expect(poppyRes.status).toBe(200);
     expect(await poppyRes.json()).toMatchObject({
       protocol_version: "1.0",
-      organization: { name: "OpenSEO", domain: "app.openseo.so" },
+      organization: { name: "AISEOME", domain: "app.aiseome.com" },
       apis: [{ type: "mcp", url: MCP_RESOURCE }],
     });
     expect(await domainPrmRes.json()).toMatchObject({
@@ -232,7 +232,7 @@ describe("Poppy 1.0 discovery and CIMD private_key_jwt flow (real workers-oauth-
       "private_key_jwt",
     );
     expect(asMeta.protected_resources).toEqual(
-      expect.arrayContaining(["https://openseo.so", BASE, MCP_RESOURCE]),
+      expect.arrayContaining(["https://aiseome.com", BASE, MCP_RESOURCE]),
     );
 
     // Poppy §4.5: sign-in omits `resource`; later token requests name the MCP server URL.
@@ -419,7 +419,7 @@ describe("Poppy 1.0 discovery and CIMD private_key_jwt flow (real workers-oauth-
     expect(consentRes.status).toBe(400);
 
     const aliasRes = await dispatch(
-      new Request("https://www.app.openseo.so/.well-known/poppy.json"),
+      new Request("https://www.app.aiseome.com/.well-known/poppy.json"),
     );
     expect(aliasRes.status).toBe(308);
     expect(aliasRes.headers.get("Location")).toBe(

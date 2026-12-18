@@ -1,6 +1,6 @@
 name: Deploy website
 
-# Deploys web/ (the openseo.so marketing site, worker `open-seo-landing`).
+# Deploys web/ (the aiseome.com marketing site, worker `aiseome-landing`).
 # Maintainer setup: docs/maintainers/production-deployment.md
 on:
   push:
@@ -34,7 +34,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: production
-      url: https://openseo.so
+      url: https://aiseome.com
     defaults:
       run:
         working-directory: web

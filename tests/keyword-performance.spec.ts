@@ -18,7 +18,7 @@ test("a previous build reloads once before reading an incompatible server respon
     newer = true;
     await route.fulfill({
       status: 409,
-      headers: { "x-openseo-build": "next-release" },
+      headers: { "x-aiseome-build": "next-release" },
       body: "This page is out of date.",
     });
   });
@@ -129,11 +129,11 @@ test("large searches preview, select across the viewport and restore only after 
   await page.goto(project + "/keywords?q=performance&loc=2826&kLimit=500");
   await expect(table).toHaveAttribute("aria-rowcount", "501");
   await page.waitForFunction(async () => {
-    const cache = await caches.open("openseo-keyword-results");
+    const cache = await caches.open("aiseome-keyword-results");
     return (await cache.keys()).length === 2;
   });
   await page.evaluate(async () => {
-    const cache = await caches.open("openseo-keyword-results");
+    const cache = await caches.open("aiseome-keyword-results");
     const [original, otherMarket] = await cache.keys();
     const other = await cache.match(otherMarket);
     if (!other) throw new Error("Missing second market");
@@ -346,7 +346,7 @@ for (const viewport of [
     // authorization response to prove that neither persisted view leaks.
     await page.waitForFunction(
       async () =>
-        (await (await caches.open("openseo-keyword-rankings")).keys()).length >
+        (await (await caches.open("aiseome-keyword-rankings")).keys()).length >
         0,
     );
     await page.goto(project + "/keywords");

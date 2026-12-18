@@ -137,7 +137,7 @@ export function PathText({ url }: { url: string }) {
 
 /**
  * A URL on the looked-up site, shortened to what differs: the path, with the
- * host only when it isn't the target's own ("app.openseo.so/sign-up").
+ * host only when it isn't the target's own ("app.aiseome.com/sign-up").
  */
 export function PageText({
   url,

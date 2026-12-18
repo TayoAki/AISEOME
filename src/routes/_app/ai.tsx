@@ -21,9 +21,9 @@ import {
 } from "@/client/features/settings/optic/layout";
 import { pageHead } from "@/client/lib/pageHead";
 
-const DOCS_URL = "https://openseo.so/docs/agent-setup";
+const DOCS_URL = "https://aiseome.com/docs/agent-setup";
 
-const COACH_DOCS_URL = "https://openseo.so/docs/skills/seo-coach";
+const COACH_DOCS_URL = "https://aiseome.com/docs/skills/seo-coach";
 const SKILLS = [
   ["seo-coach", "Explains where you stand and picks your next step."],
   [
@@ -73,7 +73,7 @@ function AiPage() {
   return (
     <WorkspacePage
       title="Agent setup"
-      description="The most powerful way to use OpenSEO is through the AI agent you already use. Set it up once, then ask it anything."
+      description="The most powerful way to use AISEOME is through the AI agent you already use. Set it up once, then ask it anything."
       nav={
         <NavSeg label="Agent setup sections">
           <Link
@@ -133,7 +133,7 @@ function AgentSetup() {
     <>
       <Section
         title="Connect your agent"
-        description="Paste the setup prompt into your agent to connect OpenSEO and install its SEO skills. It will guide you through any manual steps."
+        description="Paste the setup prompt into your agent to connect AISEOME and install its SEO skills. It will guide you through any manual steps."
         footer={<CoachTip />}
       >
         <div className="o-ws-agent-setup">
@@ -162,7 +162,7 @@ function AgentSetup() {
 
       <Section
         title="Update your skills"
-        description="Already connected? Paste the update prompt into your agent to get the latest OpenSEO skills while preserving your connection settings and personal edits."
+        description="Already connected? Paste the update prompt into your agent to get the latest AISEOME skills while preserving your connection settings and personal edits."
       >
         <div className="o-ws-agent-actions o-ws-agent-update">
           <CopyButton
@@ -206,7 +206,7 @@ function AgentSetup() {
               a login page instead of connecting, check that Managed OAuth is
               on.{" "}
               <a
-                href="https://github.com/every-app/open-seo/blob/main/docs/SELF_HOSTING_CLOUDFLARE_OPERATIONS.md#through-cloudflare-access"
+                href="https://github.com/TayoAki/AISEOME/blob/main/docs/SELF_HOSTING_CLOUDFLARE_OPERATIONS.md#through-cloudflare-access"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -229,7 +229,7 @@ function SkillsList() {
         <>
           {everyApp ? (
             <>
-              Install them with <code>npx skills add every-app/open-seo</code>.
+              Install them with <code>npx skills add TayoAki/AISEOME</code>.
             </>
           ) : (
             "The setup prompt installs these."
@@ -243,7 +243,7 @@ function SkillsList() {
         {SKILLS.map(([name, blurb]) => (
           <li key={name}>
             <a
-              href={`https://openseo.so/docs/skills/${name}`}
+              href={`https://aiseome.com/docs/skills/${name}`}
               target="_blank"
               rel="noreferrer"
             >
@@ -258,11 +258,11 @@ function SkillsList() {
   );
 }
 
-const EVERY_APP_SKILLS_COMMAND = "npx skills add every-app/open-seo";
+const EVERY_APP_SKILLS_COMMAND = "npx skills add TayoAki/AISEOME";
 
 /**
  * Behind Every App the agent connects to the gateway's MCP address, which
- * covers every app on it; OpenSEO serves no MCP of its own here. The skills
+ * covers every app on it; AISEOME serves no MCP of its own here. The skills
  * install on their own.
  */
 function EveryAppAgentSetup() {
@@ -271,7 +271,7 @@ function EveryAppAgentSetup() {
     <>
       <Section
         title="Connect your agent to Every App"
-        description="Every App has one address for your agent, and it covers OpenSEO and your other apps. Connect it once."
+        description="Every App has one address for your agent, and it covers AISEOME and your other apps. Connect it once."
       >
         {gatewayUrl ? (
           <Row label="MCP server URL">
@@ -291,7 +291,7 @@ function EveryAppAgentSetup() {
 
       <Section
         title="Install the SEO skills"
-        description="Run this in a terminal to add OpenSEO's skills to your agent. They use OpenSEO through your Every App connection."
+        description="Run this in a terminal to add AISEOME's skills to your agent. They use AISEOME through your Every App connection."
         footer={<CoachTip />}
       >
         <Row label="Command">

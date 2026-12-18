@@ -14,7 +14,7 @@ const BLOG_CONTENT_DIR = join(__dirname, "../content/blogs");
 const DOCS_CONTENT_DIR = join(__dirname, "../content/docs");
 const LIBRARY_ROUTES_DIR = join(__dirname, "../src/routes/_marketing/library");
 
-const DEFAULT_SITE_URL = "https://openseo.so";
+const DEFAULT_SITE_URL = "https://aiseome.com";
 const SITE_URL = (process.env.SITE_URL ?? DEFAULT_SITE_URL).replace(/\/+$/, "");
 
 const STATIC_PATHS = [
@@ -32,7 +32,7 @@ const STATIC_PATHS = [
   "/about",
   "/careers",
   "/careers/head-of-seo-and-education",
-  "/why-openseo",
+  "/why-aiseome",
   "/google-search-console-mcp",
   "/keyword-research-mcp",
   "/semrush-alternative",
@@ -40,7 +40,7 @@ const STATIC_PATHS = [
   "/ahrefs-alternative",
   "/ahrefs-pricing",
   "/ahrefs-free-trial",
-  "/openseo-vs-dataforseo",
+  "/aiseome-vs-dataforseo",
   "/roadmap",
   "/support",
   ...Object.values(FEATURE_PAGE_SLUGS).map((slug) => `/features/${slug}`),

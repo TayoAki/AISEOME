@@ -3,7 +3,7 @@ import { fetchDataforseoTask } from "@/lib/free-tools/server";
 
 // The search data a report is written from, asked of DataForSEO directly.
 // These are the five lookups the customer-keywords skill names, answered in
-// the same columns OpenSEO's own tools answer in, because the skill reads
+// the same columns AISEOME's own tools answer in, because the skill reads
 // them by name: `intent` on a keyword, and `position` on a results page.
 
 const DOMAIN_KEYWORDS = 100;

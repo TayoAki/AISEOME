@@ -62,7 +62,7 @@ export async function executeInBatches<T>(
  * The standalone Docker edition's legacy import writes prepared D1 SQL rather
  * than Drizzle statements (its raw SQL builder cannot be batched with bound
  * values in 0.45.2). It lives here because every batch goes through this
- * module, which openseo/no-direct-batch enforces.
+ * module, which aiseome/no-direct-batch enforces.
  */
 export async function runD1ImportBatch(statements: D1PreparedStatement[]) {
   if (getDatabaseProvider() !== "d1") {

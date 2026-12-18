@@ -52,7 +52,7 @@ function checkContext(
     keywords: keywordIds.map((id) => ({ id, keyword: `keyword ${id}` })),
     devices,
     serpDepth: 10,
-    domain: "openseo.so",
+    domain: "aiseome.com",
     locationCode: 2840,
     languageCode: "en",
     runId: "run_1",
@@ -257,7 +257,7 @@ describe("retryRankChecks", () => {
           keywordId: "kw_0",
           keyword: "keyword kw_0",
           position: 4,
-          url: "https://openseo.so/blog",
+          url: "https://aiseome.com/blog",
           serpFeatures: ["organic"],
         },
       })
@@ -333,7 +333,7 @@ describe("retryRankChecks", () => {
           keywordId: "kw_0",
           keyword: "keyword kw_0",
           position: 3,
-          url: "https://openseo.so",
+          url: "https://aiseome.com",
           serpFeatures: ["organic"],
         },
       })
@@ -345,7 +345,7 @@ describe("retryRankChecks", () => {
           keywordId: "kw_1",
           keyword: "keyword kw_1",
           position: 5,
-          url: "https://openseo.so/docs",
+          url: "https://aiseome.com/docs",
           serpFeatures: ["organic"],
         },
       });

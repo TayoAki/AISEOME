@@ -127,7 +127,7 @@ async function telemetryIsDisabled() {
   if (isEveryAppAuthMode(await getOptionalEnvValue("AUTH_MODE"))) return true;
   if (
     isTelemetryOptOutValue(
-      await getOptionalEnvValue("OPENSEO_TELEMETRY_DISABLED"),
+      await getOptionalEnvValue("AISEOME_TELEMETRY_DISABLED"),
     )
   ) {
     return true;

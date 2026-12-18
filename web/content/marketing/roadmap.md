@@ -1,6 +1,6 @@
 ---
 title: Roadmap
-description: Features we plan to add to OpenSEO over the next three months.
+description: Features we plan to add to AISEOME over the next three months.
 ---
 
 Have a feature request that belongs here? [Tell us on Discord](https://discord.gg/c9uGs3cFXr).
@@ -17,7 +17,7 @@ Have a feature request that belongs here? [Tell us on Discord](https://discord.g
 - Community skill library
   - "Advanced" features available in other tools make the tools less approachable to people new to SEO.
   - We'll make a community library for these more advanced workflows.
-- Consistent design across OpenSEO, built on a shared component library
+- Consistent design across AISEOME, built on a shared component library
 
 ## Soon
 

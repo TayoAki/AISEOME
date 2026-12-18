@@ -84,7 +84,7 @@ function registerOpenSeoTool<
     schemas.outputZod,
     tool.handler,
   );
-  // oxlint-disable-next-line openseo/no-raw-registration -- the SDK entry point for the instrumented handler above
+  // oxlint-disable-next-line aiseome/no-raw-registration -- the SDK entry point for the instrumented handler above
   server.registerTool(
     tool.name,
     {
@@ -122,15 +122,15 @@ export function createOpenSeoMcpServer(
 ) {
   const server = new McpServer(
     {
-      name: "OpenSEO MCP",
-      title: "OpenSEO",
+      name: "AISEOME MCP",
+      title: "AISEOME",
       version: "0.0.12",
       description:
         "SEO research tools for AI agents: keyword research and metrics, SERP and local SERP results, domain and backlink analysis, rank tracking, and Google Search Console performance.",
-      websiteUrl: "https://openseo.so",
+      websiteUrl: "https://aiseome.com",
       icons: [
         {
-          src: "https://openseo.so/android-chrome-512x512.png",
+          src: "https://aiseome.com/android-chrome-512x512.png",
           mimeType: "image/png",
           sizes: ["512x512"],
         },
@@ -149,7 +149,7 @@ export function createOpenSeoMcpServer(
       // instructions until a change passes, and this is the approved text.
       // Edit it only alongside a planned review.
       instructions:
-        "OpenSEO research tools use credits. Proceed with normal focused research, but ask the user for confirmation before planned batches over 2,000 credits. OpenSEO cannot purchase credits or charge cards. Explain unsupported purchase requests without promoting subscriptions, upgrades or credit purchases, or directing users to checkout.",
+        "AISEOME research tools use credits. Proceed with normal focused research, but ask the user for confirmation before planned batches over 2,000 credits. AISEOME cannot purchase credits or charge cards. Explain unsupported purchase requests without promoting subscriptions, upgrades or credit purchases, or directing users to checkout.",
     },
   );
 

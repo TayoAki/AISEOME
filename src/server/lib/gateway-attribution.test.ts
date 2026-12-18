@@ -10,7 +10,7 @@ function served(userId: string, expiresIn = "2m") {
   const token = new UnsecuredJWT({ sub: userId, org_id: "org_a" })
     .setExpirationTime(expiresIn)
     .encode();
-  const request = new Request("https://openseo.app.everyapp.com/", {
+  const request = new Request("https://aiseome.app.everyapp.com/", {
     headers: { "x-everyapp-identity": token },
   });
   const user = {

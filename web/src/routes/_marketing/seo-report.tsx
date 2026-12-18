@@ -16,7 +16,7 @@ export const Route = createFileRoute("/_marketing/seo-report")({
       description:
         "Enter your website and get a written SEO report by email: who your customer is, the keywords they search, who ranks for them, and the pages to build.",
       path: TOOL.path,
-      titleSuffix: "OpenSEO",
+      titleSuffix: "AISEOME",
     }),
   component: SeoReportPage,
 });
@@ -35,7 +35,7 @@ const FAQS = [
   {
     question: "Where does the data come from?",
     answer:
-      "Search volumes, keyword difficulty, and Google results come from DataForSEO, the same source OpenSEO uses. Choose your target country to see what people search for there. The form shows which language we use for keywords. Every number is an estimate.",
+      "Search volumes, keyword difficulty, and Google results come from DataForSEO, the same source AISEOME uses. Choose your target country to see what people search for there. The form shows which language we use for keywords. Every number is an estimate.",
   },
   {
     question: "Who writes it?",
@@ -50,7 +50,7 @@ const FAQS = [
   {
     question: "Can I keep my site out of this?",
     answer:
-      "Yes. The report reader obeys robots.txt under the name openseo-reports, and you can email support@openseo.so to stop reports about your site.",
+      "Yes. The report reader obeys robots.txt under the name aiseome-reports, and you can email support@aiseome.com to stop reports about your site.",
   },
 ];
 
@@ -84,7 +84,7 @@ function SeoReportPage() {
       faqs={FAQS}
       cta={{
         heading: "Act on the report",
-        body: "Track your rankings for the report's keywords and research more in OpenSEO. Start with free trial credits.",
+        body: "Track your rankings for the report's keywords and research more in AISEOME. Start with free trial credits.",
         featureLabel: "Learn about Keyword Research",
       }}
     >

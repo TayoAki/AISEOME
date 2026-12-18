@@ -41,7 +41,7 @@ export function stripeCaller(
     if (options.bearer)
       headers.set("authorization", `Bearer ${options.bearer}`);
     return handler()(
-      new Request(`https://app.openseo.so/api/stripe-projects/${path}`, {
+      new Request(`https://app.aiseome.com/api/stripe-projects/${path}`, {
         method,
         headers,
         body: method === "GET" ? undefined : body,

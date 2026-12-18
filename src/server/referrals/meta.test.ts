@@ -35,13 +35,13 @@ vi.mock("@/server/lib/posthog", () => ({ captureServerError: vi.fn() }));
 const fetchMock = vi.fn<typeof fetch>();
 
 function browserRequest(headers: Record<string, string> = {}) {
-  return new Request("https://app.openseo.so/api/auth/sign-up/email", {
+  return new Request("https://app.aiseome.com/api/auth/sign-up/email", {
     headers: { cookie: "_fbp=fb.1.1.1", ...headers },
   });
 }
 
 function secondDeviceRequest(headers: Record<string, string> = {}) {
-  return new Request("https://app.openseo.so/onboarding", { headers });
+  return new Request("https://app.aiseome.com/onboarding", { headers });
 }
 
 function sentBodies() {
@@ -76,7 +76,7 @@ describe("captureMetaSignup", () => {
       "user-1",
       browserRequest({
         "cf-ipcountry": "DE",
-        cookie: "_fbp=fb.1.1.1; openseo_privacy=a0.d0.m2",
+        cookie: "_fbp=fb.1.1.1; aiseome_privacy=a0.d0.m2",
       }),
     );
     expect(fetchMock).toHaveBeenCalledOnce();
@@ -87,7 +87,7 @@ describe("captureMetaSignup", () => {
       "user-1",
       browserRequest({
         "cf-ipcountry": "DE",
-        cookie: "_fbp=fb.1.1.1; openseo_privacy=a0.d0.m1",
+        cookie: "_fbp=fb.1.1.1; aiseome_privacy=a0.d0.m1",
       }),
     );
     expect(fetchMock).not.toHaveBeenCalled();
@@ -120,16 +120,16 @@ describe("signup pin across devices and MCP", () => {
     const bodies = sentBodies();
     expect(bodies).toHaveLength(5);
     expect(bodies[1]).toMatch(
-      /"event_name":"WebsiteAdded".*"event_source_url":"https:\/\/app\.openseo\.so\/onboarding".*"fbc":"fb\.1\.100\.click123"/,
+      /"event_name":"WebsiteAdded".*"event_source_url":"https:\/\/app\.aiseome\.com\/onboarding".*"fbc":"fb\.1\.100\.click123"/,
     );
     expect(bodies[2]).toMatch(
-      /"event_name":"SearchConsoleConnected".*"event_source_url":"https:\/\/app\.openseo\.so\/onboarding".*"fbp":"fb\.1\.mobile"/,
+      /"event_name":"SearchConsoleConnected".*"event_source_url":"https:\/\/app\.aiseome\.com\/onboarding".*"fbp":"fb\.1\.mobile"/,
     );
     expect(bodies[3]).toMatch(
-      /"event_name":"InitiateCheckout".*"event_source_url":"https:\/\/app\.openseo\.so\/subscribe".*"value":30\b/,
+      /"event_name":"InitiateCheckout".*"event_source_url":"https:\/\/app\.aiseome\.com\/subscribe".*"value":30\b/,
     );
     expect(bodies[4]).toMatch(
-      /"event_name":"Purchase".*"event_source_url":"https:\/\/app\.openseo\.so\/subscribe".*"value":30\b/,
+      /"event_name":"Purchase".*"event_source_url":"https:\/\/app\.aiseome\.com\/subscribe".*"value":30\b/,
     );
   });
 
@@ -168,7 +168,7 @@ describe("signup pin across devices and MCP", () => {
       "user-1",
       browserRequest({
         "cf-ipcountry": "DE",
-        cookie: "_fbp=fb.1.eu; openseo_privacy=a0.d0.m2",
+        cookie: "_fbp=fb.1.eu; aiseome_privacy=a0.d0.m2",
       }),
     );
     await markMetaSignupOrganization("user-1");
@@ -186,7 +186,7 @@ describe("signup pin across devices and MCP", () => {
 
   it.each([
     ["GPC", { "cf-ipcountry": "US", "sec-gpc": "1" }],
-    ["saved m0", { "cf-ipcountry": "US", cookie: "openseo_privacy=a1.d1.m0" }],
+    ["saved m0", { "cf-ipcountry": "US", cookie: "aiseome_privacy=a1.d1.m0" }],
   ])(
     "suppresses downstream events and clears pins when a later browser opts out via %s",
     async (_label, headers) => {
@@ -233,7 +233,7 @@ describe("captureMetaSetupStep", () => {
     await captureMetaSetupStep(MetaSetupEvent.AgentConnected, "org-1", request);
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(sentBodies()[0]).toMatch(
-      /"event_name":"WebsiteAdded".*"event_source_url":"https:\/\/app\.openseo\.so\/onboarding"/,
+      /"event_name":"WebsiteAdded".*"event_source_url":"https:\/\/app\.aiseome\.com\/onboarding"/,
     );
   });
 

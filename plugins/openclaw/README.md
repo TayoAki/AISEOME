@@ -1,8 +1,8 @@
-# OpenSEO for OpenClaw
+# AISEOME for OpenClaw
 
 SEO made simple.
 
-OpenSEO gives your agent real SEO data and guided workflows, so its advice is grounded in your website instead of generic recommendations.
+AISEOME gives your agent real SEO data and guided workflows, so its advice is grounded in your website instead of generic recommendations.
 
 ## What you can do
 
@@ -14,19 +14,19 @@ OpenSEO gives your agent real SEO data and guided workflows, so its advice is gr
 - Work with Google Search Console and Analytics data
 - Research AI prompts and track brand mentions, citations, and competitors
 
-The plugin includes twelve skills that guide your agent through complete SEO workflows, plus the hosted OpenSEO MCP server for live data and project management.
+The plugin includes twelve skills that guide your agent through complete SEO workflows, plus the hosted AISEOME MCP server for live data and project management.
 
 ## Connect
 
 ```bash
-openclaw plugins install @everyapp/openseo
+openclaw plugins install @everyapp/aiseome
 ```
 
-Then open OpenClaw Control UI: Settings, Plugins, OpenSEO, **Sign in**. You sign in to your OpenSEO account in the browser and approve the connection. There is no API key to configure, and the package holds no token or secret.
+Then open OpenClaw Control UI: Settings, Plugins, AISEOME, **Sign in**. You sign in to your AISEOME account in the browser and approve the connection. There is no API key to configure, and the package holds no token or secret.
 
-To check the connection without using credits, ask: "Use OpenSEO to check my connection and list my projects."
+To check the connection without using credits, ask: "Use AISEOME to check my connection and list my projects."
 
-You need an OpenSEO account. The plugin package is free and open source. Hosted OpenSEO plans and usage credits are described at [openseo.so/pricing](https://openseo.so/pricing), and OpenSEO can also be [self-hosted](https://github.com/every-app/open-seo#self-hosting).
+You need an AISEOME account. The plugin package is free and open source. Hosted AISEOME plans and usage credits are described at [aiseome.com/pricing](https://aiseome.com/pricing), and AISEOME can also be [self-hosted](https://github.com/TayoAki/AISEOME#self-hosting).
 
 ## Try it
 
@@ -39,9 +39,9 @@ You need an OpenSEO account. The plugin package is free and open source. Hosted 
 
 ## Links
 
-- [OpenSEO](https://openseo.so)
-- [MCP documentation](https://openseo.so/docs/mcp)
-- [Privacy policy](https://openseo.so/privacy)
-- [Terms](https://openseo.so/terms-and-conditions)
-- [Support](https://openseo.so/support)
-- [Source](https://github.com/every-app/open-seo/tree/main/plugins/openseo)
+- [AISEOME](https://aiseome.com)
+- [MCP documentation](https://aiseome.com/docs/mcp)
+- [Privacy policy](https://aiseome.com/privacy)
+- [Terms](https://aiseome.com/terms-and-conditions)
+- [Support](https://aiseome.com/support)
+- [Source](https://github.com/TayoAki/AISEOME/tree/main/plugins/aiseome)

@@ -190,14 +190,14 @@ export function pagePath(url: string) {
   return pathname === "/" ? host : pathname;
 }
 
-/** A page as a post names it: "openseo.so/pricing", or "openseo.so’s home
+/** A page as a post names it: "aiseome.com/pricing", or "aiseome.com’s home
  *  page", which the bare host would confuse with the whole site. */
 function pageName(url: string) {
   const { host, pathname } = new URL(url);
   return pathname === "/" ? `${host}’s home page` : `${host}${pathname}`;
 }
 
-const shareSuffix = `Get your SEO Wrapped: https://app.openseo.so${WRAPPED_LINK}`;
+const shareSuffix = `Get your SEO Wrapped: https://app.aiseome.com${WRAPPED_LINK}`;
 
 /** ", up 82%" when a number grew; posts only celebrate. */
 function upBy(current: number, previous: number) {

@@ -1,0 +1,24 @@
+# Files from upstream that are about upstream's company, people or history,
+# not about the software. scripts/rebrand/apply.mjs deletes them (git rm
+# pathspecs, one per line), including copies a later upstream merge brings back.
+
+# Upstream's own release history and contributor record (git history keeps both).
+docs/release-notes/v*.md
+retroactive-contributions.md
+
+# Upstream's blog: posts with their authors' names and first-person stories.
+web/content/blogs/
+web/public/blog/
+
+# Upstream's founder page, team photos, hiring, roadmap and affiliate program.
+web/src/routes/_marketing/about.tsx
+web/content/marketing/about.mdx
+web/public/images/ben-founder.jpg
+web/src/routes/_marketing/careers/
+web/src/routes/_marketing/roadmap.tsx
+web/src/routes/_marketing/partner-terms.tsx
+web/content/legal/partner-terms.md
+
+# Social proof that belongs to upstream: customer photos and the YC badge.
+web/public/avatars/
+web/public/y-combinator.svg

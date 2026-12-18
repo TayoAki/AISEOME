@@ -16,7 +16,7 @@ const subscribe = (headers: Record<string, string> = {}) => {
     }
   ).server.handlers;
   return POST({
-    request: new Request("https://openseo.so/api/subscribe", {
+    request: new Request("https://aiseome.com/api/subscribe", {
       method: "POST",
       headers: {
         "content-type": "application/json",
@@ -40,7 +40,7 @@ beforeEach(() => {
 });
 
 it("adds the address for a visitor on the site", async () => {
-  expect((await subscribe({ origin: "https://openseo.so" })).status).toBe(200);
+  expect((await subscribe({ origin: "https://aiseome.com" })).status).toBe(200);
   expect(limit).toHaveBeenCalledWith({ key: "subscribe:203.0.113.1" });
   expect(fetchMock).toHaveBeenCalledOnce();
 });

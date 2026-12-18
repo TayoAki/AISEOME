@@ -212,5 +212,5 @@ export function withSavedResultLink(
   const url = buildDashboardUrl(context.baseUrl, path, {
     utm_content: "saved_result",
   });
-  return `${text}\n\nSaved to your OpenSEO project: ${url}`;
+  return `${text}\n\nSaved to your AISEOME project: ${url}`;
 }

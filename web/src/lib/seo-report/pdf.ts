@@ -34,7 +34,7 @@ import type { Move } from "./plan";
 // - No images at all. Nothing here draws one, and the PDF library is allowed
 //   to fetch nothing.
 // - A link stays a link only when it goes to the report's own site, a site
-//   named on a results page the report checked, or openseo.so. Any other
+//   named on a results page the report checked, or aiseome.com. Any other
 //   link becomes its own words.
 // - PDF readers turn a written-out address into a link by themselves. So an
 //   address that isn't one of those links loses its "https://" and "www.",
@@ -627,7 +627,7 @@ function document(
     language: "en-US",
     info: {
       title: report.title,
-      author: "OpenSEO",
+      author: "AISEOME",
       subject: `SEO report for ${report.site}`,
     },
     defaultStyle: {
@@ -672,7 +672,7 @@ function document(
       fontSize: 8,
       color: MUTED,
       columns: [
-        { text: `SEO report for ${report.site}, by OpenSEO` },
+        { text: `SEO report for ${report.site}, by AISEOME` },
         { text: `Page ${page} of ${pages}`, alignment: "right" },
       ],
     }),
@@ -680,8 +680,8 @@ function document(
       {
         columns: [
           {
-            text: "OpenSEO",
-            link: "https://openseo.so/",
+            text: "AISEOME",
+            link: "https://aiseome.com/",
             fontSize: 15,
             bold: true,
             characterSpacing: -0.6,
@@ -749,7 +749,7 @@ function document(
                     border: [true, true, false, true],
                     stack: [
                       {
-                        text: "Track these keywords in OpenSEO",
+                        text: "Track these keywords in AISEOME",
                         fontSize: 12,
                         bold: true,
                       },

@@ -1,18 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "com.everyapp/openseo",
-  "title": "OpenSEO",
+  "name": "com.aiseome/aiseome",
+  "title": "AISEOME",
   "description": "Keyword research, site audits, rank tracking and AI visibility for your AI agent.",
   "version": "0.1.27",
-  "websiteUrl": "https://openseo.so",
+  "websiteUrl": "https://aiseome.com",
   "repository": {
-    "url": "https://github.com/every-app/open-seo",
+    "url": "https://github.com/TayoAki/AISEOME",
     "source": "github"
   },
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://app.openseo.so/mcp"
+      "url": "https://app.aiseome.com/mcp"
     }
   ]
 }

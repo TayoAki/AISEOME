@@ -48,7 +48,7 @@ export function DeleteReportDialog({
 
 /**
  * The public-link toggle. The link is built from the browser's own origin, so
- * the same report shares correctly from app.openseo.so and from a self-hosted
+ * the same report shares correctly from app.aiseome.com and from a self-hosted
  * hostname without the server knowing either.
  */
 export function ShareReportDialog({

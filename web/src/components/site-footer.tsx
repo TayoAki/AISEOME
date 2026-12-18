@@ -15,7 +15,7 @@ export function SiteFooter({ className }: { className?: string }) {
   return (
     <div className={className}>
       <Link to="/" className="text-sm font-semibold text-neutral-900">
-        OpenSEO
+        AISEOME
       </Link>
       <p className="mt-1">
         Part of <a href="https://everyapp.com">EveryApp</a>
@@ -38,7 +38,7 @@ export function SiteFooter({ className }: { className?: string }) {
           <div>
             <p className="font-semibold text-neutral-900">AI agents</p>
             <div className="mt-2 flex flex-col gap-1.5">
-              <Link to="/features/mcp">OpenSEO MCP</Link>
+              <Link to="/features/mcp">AISEOME MCP</Link>
               <Link to="/google-search-console-mcp">
                 Google Search Console MCP
               </Link>
@@ -49,7 +49,7 @@ export function SiteFooter({ className }: { className?: string }) {
           <div>
             <p className="font-semibold text-neutral-900">Compare</p>
             <div className="mt-2 flex flex-col gap-1.5">
-              <Link to="/openseo-vs-dataforseo">OpenSEO vs DataForSEO</Link>
+              <Link to="/aiseome-vs-dataforseo">AISEOME vs DataForSEO</Link>
               <Link to="/semrush-alternative">Semrush alternative</Link>
               <Link to="/semrush-pricing">Semrush pricing</Link>
               <Link to="/ahrefs-alternative">Ahrefs alternative</Link>
@@ -91,12 +91,12 @@ export function SiteFooter({ className }: { className?: string }) {
           <div className="mt-2 flex flex-col gap-1.5">
             <Link to="/about">About</Link>
             <Link to="/careers">Careers</Link>
-            <Link to="/why-openseo">Why OpenSEO</Link>
+            <Link to="/why-aiseome">Why AISEOME</Link>
             <Link to="/support">Support</Link>
             <Link to="/roadmap">Roadmap</Link>
             <Link to="/pricing">Pricing</Link>
             <a
-              href="https://github.com/every-app/open-seo"
+              href="https://github.com/TayoAki/AISEOME"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -118,7 +118,7 @@ export function SiteFooter({ className }: { className?: string }) {
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
         <a
-          href="https://www.ycombinator.com/companies/openseo"
+          href="https://www.ycombinator.com/companies/aiseome"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex min-h-11 items-center gap-2.5 rounded-md border border-neutral-300 bg-white/60 px-3 py-2 text-sm font-medium text-neutral-700 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6600]"

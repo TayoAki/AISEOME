@@ -37,7 +37,7 @@ vi.mock("@/server/lib/runtime-env", () => ({
 }));
 vi.mock("@/server/lib/posthog", () => ({ captureServerError: vi.fn() }));
 vi.mock("@/lib/auth", () => ({
-  getHostedBaseUrl: () => "https://app.openseo.so",
+  getHostedBaseUrl: () => "https://app.aiseome.com",
   getAuth: () => ({
     $context: Promise.resolve({
       internalAdapter: {
@@ -178,7 +178,7 @@ describe("handleStripeProjectsRequest", () => {
     mocks.env = { STRIPE_PROJECTS_API_KEY: "sk_test" };
     const jwt = (path: string, method = "GET", body = "") =>
       new SignJWT({
-        htu: `https://app.openseo.so/api/stripe-projects/${path}`,
+        htu: `https://app.aiseome.com/api/stripe-projects/${path}`,
         htm: method,
         digest: createHash("sha256").update(body).digest("base64url"),
         version: 1,
@@ -236,7 +236,7 @@ describe("handleStripeProjectsRequest", () => {
     expect(mocks.createUser).not.toHaveBeenCalled();
   });
 
-  it("refuses to link an OpenSEO account that never confirmed its email", async () => {
+  it("refuses to link an AISEOME account that never confirmed its email", async () => {
     mocks.findUserByEmail.mockResolvedValue({
       user: { id: "user-1", emailVerified: false },
     });
@@ -316,7 +316,7 @@ describe("handleStripeProjectsRequest", () => {
     const second = await provision();
     expect(second.id).not.toBe(first.id);
     expect(first.complete.access_configuration.mcp_url).toBe(
-      "https://app.openseo.so/mcp",
+      "https://app.aiseome.com/mcp",
     );
     expect(mocks.createApiKey).toHaveBeenLastCalledWith({
       body: {
@@ -406,7 +406,7 @@ describe("handleStripeProjectsRequest", () => {
 
     const ok: { url: string } = await (await link("/billing")).json();
     expect(ok.url).toMatch(
-      /^https:\/\/app\.openseo\.so\/stripe-projects\/login\?token=/,
+      /^https:\/\/app\.aiseome\.com\/stripe-projects\/login\?token=/,
     );
     for (const path of ["//evil.com", "/\\evil.com", "https://evil.com"]) {
       expect(await (await link(path)).json()).toMatchObject({

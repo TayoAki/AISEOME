@@ -13,12 +13,12 @@ function getHandlers(route: { options: { server?: { handlers?: unknown } } }) {
   return handlers;
 }
 
-describe("openseo.so Poppy discovery endpoints", () => {
-  it("serves poppy.json for openseo.so and redirects www.openseo.so", async () => {
+describe("aiseome.com Poppy discovery endpoints", () => {
+  it("serves poppy.json for aiseome.com and redirects www.aiseome.com", async () => {
     const handlers = getHandlers(PoppyRoute);
 
     const response = await handlers.GET({
-      request: new Request("https://openseo.so/.well-known/poppy.json", {
+      request: new Request("https://aiseome.com/.well-known/poppy.json", {
         headers: { Accept: "application/json" },
       }),
     });
@@ -28,15 +28,15 @@ describe("openseo.so Poppy discovery endpoints", () => {
     expect(await response.json()).toMatchObject({
       protocol_version: "1.0",
       organization: {
-        name: "OpenSEO",
-        domain: "openseo.so",
-        logo_uri: "https://openseo.so/android-chrome-512x512.png",
+        name: "AISEOME",
+        domain: "aiseome.com",
+        logo_uri: "https://aiseome.com/android-chrome-512x512.png",
       },
-      apis: [{ type: "mcp", url: "https://app.openseo.so/mcp" }],
+      apis: [{ type: "mcp", url: "https://app.aiseome.com/mcp" }],
     });
 
     const headResponse = await handlers.HEAD({
-      request: new Request("https://openseo.so/.well-known/poppy.json", {
+      request: new Request("https://aiseome.com/.well-known/poppy.json", {
         method: "HEAD",
       }),
     });
@@ -44,37 +44,37 @@ describe("openseo.so Poppy discovery endpoints", () => {
     expect(await headResponse.text()).toBe("");
 
     const wwwResponse = await handlers.GET({
-      request: new Request("https://www.openseo.so/.well-known/poppy.json"),
+      request: new Request("https://www.aiseome.com/.well-known/poppy.json"),
     });
     expect(wwwResponse.status).toBe(308);
     expect(wwwResponse.headers.get("location")).toBe(
-      "https://openseo.so/.well-known/poppy.json",
+      "https://aiseome.com/.well-known/poppy.json",
     );
   });
 
-  it("serves RFC 9728 protected resource metadata pointing at app.openseo.so", async () => {
+  it("serves RFC 9728 protected resource metadata pointing at app.aiseome.com", async () => {
     const handlers = getHandlers(ProtectedResourceRoute);
 
     const response = await handlers.GET({
       request: new Request(
-        "https://openseo.so/.well-known/oauth-protected-resource",
+        "https://aiseome.com/.well-known/oauth-protected-resource",
       ),
     });
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({
-      resource: "https://openseo.so",
-      authorization_servers: ["https://app.openseo.so"],
+      resource: "https://aiseome.com",
+      authorization_servers: ["https://app.aiseome.com"],
       scopes_supported: ["offline_access", "mcp"],
     });
 
     const wwwResponse = await handlers.GET({
       request: new Request(
-        "https://www.openseo.so/.well-known/oauth-protected-resource",
+        "https://www.aiseome.com/.well-known/oauth-protected-resource",
       ),
     });
     expect(wwwResponse.status).toBe(308);
     expect(wwwResponse.headers.get("location")).toBe(
-      "https://openseo.so/.well-known/oauth-protected-resource",
+      "https://aiseome.com/.well-known/oauth-protected-resource",
     );
   });
 });

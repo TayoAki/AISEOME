@@ -29,7 +29,7 @@ describe("captureSignUpCompleted", () => {
     await captureSignUpCompleted(user, {
       path: "/sign-up/email",
       body: {
-        callbackURL: `https://openseo.so/verify-email?redirect=${encodeURIComponent(mcpAuthorize)}`,
+        callbackURL: `https://aiseome.com/verify-email?redirect=${encodeURIComponent(mcpAuthorize)}`,
       },
     });
 
@@ -42,8 +42,8 @@ describe("captureSignUpCompleted", () => {
 
   it("reads a Google sign-up's destination from the OAuth state", async () => {
     mocks.getOAuthState.mockResolvedValue({
-      callbackURL: "https://openseo.so/",
-      newUserURL: "https://openseo.so/onboarding?domain=openseo.so",
+      callbackURL: "https://aiseome.com/",
+      newUserURL: "https://aiseome.com/onboarding?domain=aiseome.com",
     });
 
     await captureSignUpCompleted(user, { path: "/callback/google" });
@@ -89,7 +89,7 @@ describe("saveSignUpSource", () => {
     await saveSignUpSource("user_1", {
       path: "/sign-up/email",
       body: {
-        callbackURL: `https://openseo.so/verify-email?redirect=${encodeURIComponent(onboarding)}`,
+        callbackURL: `https://aiseome.com/verify-email?redirect=${encodeURIComponent(onboarding)}`,
       },
     });
 
@@ -124,7 +124,7 @@ describe("saveSignUpSource", () => {
     await saveSignUpSource("user_1", {
       path: "/callback/google",
       headers: new Headers({
-        cookie: `__Host-openseo_guest_claim=${"a".repeat(43)}`,
+        cookie: `__Host-aiseome_guest_claim=${"a".repeat(43)}`,
       }),
     });
 

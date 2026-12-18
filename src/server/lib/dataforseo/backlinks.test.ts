@@ -44,14 +44,14 @@ describe("normalizeBacklinksTarget", () => {
       },
     },
     {
-      input: "https://github.com/every-app/open-seo/",
+      input: "https://github.com/TayoAki/AISEOME/",
       options: undefined,
       expected: {
         apiTarget: "github.com",
-        displayTarget: "github.com/every-app/open-seo",
+        displayTarget: "github.com/TayoAki/AISEOME",
         scope: "subfolder",
         includeSubdomains: false,
-        path: "/every-app/open-seo",
+        path: "/TayoAki/AISEOME",
       },
     },
     {
@@ -153,10 +153,10 @@ describe("fetchBacklinksSummary", () => {
     async (hideSpam) => {
       const mode = "as_is";
       vi.mocked(fetch).mockResolvedValue(okResponse([]));
-      const filters = [["domain_from", "=", "openseo.so"]];
+      const filters = [["domain_from", "=", "aiseome.com"]];
 
       await fetchBacklinksRows({
-        target: "openseo.so",
+        target: "aiseome.com",
         mode,
         offset: 50,
         limit: 50,

@@ -19,7 +19,7 @@ Not sure which keywords to track, or how many? The [rank tracking strategies](/l
    - **Schedule:** see below.
    - **Search Depth:** how many results to look through, from the top 10 to the top 100. The default is the top 40. A ranking below that depth isn't found.
 4. Click **Add Domain**.
-5. OpenSEO suggests keywords the domain already ranks for, with the top 20 by traffic selected. Click **Save Keywords**, or **Skip** to add your own.
+5. AISEOME suggests keywords the domain already ranks for, with the top 20 by traffic selected. Click **Save Keywords**, or **Skip** to add your own.
 
 To add keywords later, open the tracker, click **Add Keywords**, and enter one per line. Keywords are saved in lowercase unless you tick **Match case**. A tracker holds up to 1,000 keywords (2,500 on the Pro plan, 5,000 on the Max plan). New keywords are checked straight away, which uses credits. If a scheduled check is due within the hour, they wait for it instead.
 
@@ -68,7 +68,7 @@ Each tracker shows a table with each keyword's position, the ranking URL, search
 
 Sometimes Google returns no result for a keyword on a check. The keyword shows as **Not checked**, keeps its last known position, and the tracker says "Some keywords couldn't be checked."
 
-A keyword that wasn't checked hasn't lost its ranking. Before you report gains and losses, check that the latest check covered the keywords you're comparing. For a second opinion on your own site, compare with [Search Console](/docs/google-integrations), which shows the average position Google measured. [Rank tracking changes](/blogs/rank-tracking-changes) explains how OpenSEO handles unreliable results.
+A keyword that wasn't checked hasn't lost its ranking. Before you report gains and losses, check that the latest check covered the keywords you're comparing. For a second opinion on your own site, compare with [Search Console](/docs/google-integrations), which shows the average position Google measured. [Rank tracking changes](/blogs/rank-tracking-changes) explains how AISEOME handles unreliable results.
 
 ## Remove keywords or archive a tracker
 
@@ -77,7 +77,7 @@ A keyword that wasn't checked hasn't lost its ranking. Before you report gains a
 
 ## Use your assistant
 
-With [OpenSEO MCP](/docs/mcp) connected, your agent can create trackers, add and remove keywords, pin keywords, estimate a check's cost for free, run checks and read positions and history. Trackers it creates are manual, mobile and top 40 unless you ask for something else. Adding keywords through the agent doesn't start a check; it asks you to approve the cost before running one. Changing a schedule or archiving a tracker happens in the app.
+With [AISEOME MCP](/docs/mcp) connected, your agent can create trackers, add and remove keywords, pin keywords, estimate a check's cost for free, run checks and read positions and history. Trackers it creates are manual, mobile and top 40 unless you ask for something else. Adding keywords through the agent doesn't start a check; it asks you to approve the cost before running one. Changing a schedule or archiving a tracker happens in the app.
 
 For a ranking report template, see [Keyword ranking report](/library/rank-tracking/keyword-ranking-report).
 

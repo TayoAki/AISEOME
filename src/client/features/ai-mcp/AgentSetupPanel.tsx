@@ -8,10 +8,10 @@ import {
 } from "@/client/components/ui/collapsible";
 import { captureClientEvent } from "@/client/lib/posthog";
 
-export const AGENT_SETUP_DOCS_URL = "https://openseo.so/docs/agent-setup";
+export const AGENT_SETUP_DOCS_URL = "https://aiseome.com/docs/agent-setup";
 
 export const AGENT_SETUP_DESCRIPTION =
-  "Copy the setup prompt and paste it into your agent. It configures OpenSEO for you.";
+  "Copy the setup prompt and paste it into your agent. It configures AISEOME for you.";
 
 export function AgentSetupPanel({ prompt }: { prompt: string }) {
   return (

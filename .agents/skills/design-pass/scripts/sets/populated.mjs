@@ -51,7 +51,7 @@ export default [
     run: (page) => search(page, ".o-q textarea, .o-q input", "seo tools"),
   }),
   p("domain-results", "/p/{project}/domain", {
-    run: (page) => search(page, ".o-q input, .o-q textarea", "openseo.so"),
+    run: (page) => search(page, ".o-q input, .o-q textarea", "aiseome.com"),
   }),
   p("rank-tracker", "/p/{project}/rank-tracking", {
     run: (page) => openFirstRow(page),

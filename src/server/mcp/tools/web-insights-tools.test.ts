@@ -322,8 +322,8 @@ describe("company, people, styleguide, and web answer tools", () => {
     mocks.contextFetch.mockResolvedValue(
       contextResponse({
         partial: false,
-        json_content: { tools: [{ name: "OpenSEO", price: "$10/mo" }] },
-        sources: ["https://openseo.so/pricing"],
+        json_content: { tools: [{ name: "AISEOME", price: "$10/mo" }] },
+        sources: ["https://aiseome.com/pricing"],
         key_metadata: { credits_consumed: 10 },
       }),
     );
@@ -331,9 +331,9 @@ describe("company, people, styleguide, and web answer tools", () => {
     const result = await researchWebTool.handler(
       {
         projectId: "project_1",
-        task: "Compare OpenSEO pricing",
+        task: "Compare AISEOME pricing",
         jsonFormat: { tools: [{ name: "", price: "" }] },
-        sources: ["openseo.so"],
+        sources: ["aiseome.com"],
       },
       toolContext,
     );
@@ -345,15 +345,15 @@ describe("company, people, styleguide, and web answer tools", () => {
       }),
     );
     expect(sentBody()).toMatchObject({
-      task: "Compare OpenSEO pricing",
+      task: "Compare AISEOME pricing",
       mode: "fast",
       json_format: { tools: [{ name: "", price: "" }] },
-      controls: { sources: ["openseo.so"] },
+      controls: { sources: ["aiseome.com"] },
       tags: ["org_123"],
     });
     expect(result.structuredContent).toMatchObject({
-      answer: { tools: [{ name: "OpenSEO", price: "$10/mo" }] },
-      sources: ["https://openseo.so/pricing"],
+      answer: { tools: [{ name: "AISEOME", price: "$10/mo" }] },
+      sources: ["https://aiseome.com/pricing"],
     });
   });
 });

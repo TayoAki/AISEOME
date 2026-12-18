@@ -21,12 +21,12 @@ jobs:
         include:
           # The original single-container image. Existing installations
           # auto-update from :latest, so it must stay this image.
-          - image: ghcr.io/every-app/open-seo
+          - image: ghcr.io/tayoaki/aiseome
             file: deploy/docker/Dockerfile
           # The standalone edition (deploy/standalone/compose.yaml): a
           # multi-container stack whose data format differs, so it is never
           # published under the name above.
-          - image: ghcr.io/every-app/open-seo-standalone
+          - image: ghcr.io/tayoaki/aiseome-standalone
             file: deploy/standalone/Dockerfile
     steps:
       - name: Checkout

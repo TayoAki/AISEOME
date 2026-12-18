@@ -1,17 +1,17 @@
 #!/bin/sh
-# Checks that the standalone image's celld still behaves the way OpenSEO
+# Checks that the standalone image's celld still behaves the way AISEOME
 # relies on (see worker.js). It runs `celld dev`, not the deployed setup with
 # S3 storage, so it covers runtime behaviour, not storage. About a minute:
 #   sh scripts/celld/conformance/conformance.sh [image]
 # The default image is the published :latest; pass a locally built tag to
 # check a celld bump before it ships.
 set -eu
-image=${1:-ghcr.io/every-app/open-seo-standalone:latest}
+image=${1:-ghcr.io/tayoaki/aiseome-standalone:latest}
 here=$(cd "$(dirname "$0")" && pwd)
 work=$(mktemp -d)
 cp "$here/wrangler.jsonc" "$here/worker.js" "$work/"
 chmod -R a+rwX "$work"
-name="openseo-conformance-$$"
+name="aiseome-conformance-$$"
 trap 'docker rm -f "$name" >/dev/null 2>&1 || true; rm -rf "$work"' EXIT
 # A 10 s handler budget makes the 25-second workflows cross it.
 docker run -d --name "$name" -p 127.0.0.1::9876 -v "$work:/app" \

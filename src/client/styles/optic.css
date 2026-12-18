@@ -29,7 +29,7 @@
     U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 /* The full stop again, on its own. Instrument Sans kerns "e." and "o." so
-   tightly that domains read as one word ("openseoso"); a character served by
+   tightly that domains read as one word ("aiseomeso"); a character served by
    a separate face starts a new shaping run, so no kerning pair can reach it,
    and every other pair (To, AV, Wa) keeps its kerning. Declared last so it
    wins for U+002E. */
@@ -3587,7 +3587,7 @@ a.o-serp-row:focus-visible .o-ext {
 }
 
 /* ═══════════════ A page inside an area: the breadcrumb head ═══════════════ */
-/* "Site Audit › openseo.so  ● Done  Nov 29" … actions. The way back leads the
+/* "Site Audit › aiseome.com  ● Done  Nov 29" … actions. The way back leads the
    row, at the content's left edge, where the area's title sat on the page you
    came from. */
 .o-trail-head {

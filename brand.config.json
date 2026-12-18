@@ -1,0 +1,8 @@
+{
+  "name": "AISEOME",
+  "slug": "aiseome",
+  "domain": "aiseome.com",
+  "githubRepo": "TayoAki/AISEOME",
+  "containerImage": "ghcr.io/tayoaki/aiseome",
+  "mcpRegistryName": "com.aiseome/aiseome"
+}

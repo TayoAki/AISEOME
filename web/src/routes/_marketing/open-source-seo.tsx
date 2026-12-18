@@ -6,7 +6,7 @@ import OpenSourceSeoContent, {
 } from "../../../content/marketing/open-source-seo.md";
 import { buildPageSeo } from "@/lib/seo";
 
-const GITHUB_URL = "https://github.com/every-app/open-seo";
+const GITHUB_URL = "https://github.com/TayoAki/AISEOME";
 
 // The star count is fetched once per build by the marketing layout.
 const marketingRoute = getRouteApi("/_marketing");
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/_marketing/open-source-seo")({
       title: openSourceSeoFrontmatter.title,
       description: openSourceSeoFrontmatter.description,
       path: "/open-source-seo",
-      titleSuffix: "OpenSEO",
+      titleSuffix: "AISEOME",
       ogType: "article",
     }),
   component: OpenSourceSeoPage,
@@ -69,7 +69,7 @@ function OpenSourceSeoPage() {
             View the code on GitHub
           </a>
           <a
-            href="https://app.openseo.so/sign-up"
+            href="https://app.aiseome.com/sign-up"
             className="inline-flex h-10 items-center justify-center rounded-lg border border-[var(--color-border-subtle)] bg-white px-4 text-sm font-medium text-neutral-950 transition-colors hover:border-neutral-950"
           >
             Try the hosted app
@@ -90,7 +90,7 @@ function OpenSourceSeoCta() {
   return (
     <section className="mt-14 rounded-xl border border-[var(--color-border-subtle)] bg-white p-6">
       <p className="text-xl font-semibold tracking-tight text-neutral-950">
-        Try OpenSEO, or follow along on GitHub
+        Try AISEOME, or follow along on GitHub
       </p>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--color-brand-muted)]">
         Try the hosted app if you want to get started right away. Or, check it
@@ -98,10 +98,10 @@ function OpenSourceSeoCta() {
       </p>
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
         <a
-          href="https://app.openseo.so/sign-up"
+          href="https://app.aiseome.com/sign-up"
           className="inline-flex h-10 items-center justify-center rounded-lg bg-neutral-950 px-4 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
         >
-          Try OpenSEO
+          Try AISEOME
           <span className="ml-2" aria-hidden="true">
             &rarr;
           </span>

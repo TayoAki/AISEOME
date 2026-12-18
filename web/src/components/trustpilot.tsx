@@ -27,7 +27,7 @@ const snapshot: {
   }[];
 } = data;
 
-const PROFILE_URL = "https://www.trustpilot.com/review/openseo.so";
+const PROFILE_URL = "https://www.trustpilot.com/review/aiseome.com";
 
 export const hasTrustpilotReviews = snapshot.reviews.length > 0;
 

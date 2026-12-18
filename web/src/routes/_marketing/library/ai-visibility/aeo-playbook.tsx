@@ -51,7 +51,7 @@ export const Route = createFileRoute(
       title: "The AEO Playbook: How to Get Recommended by AI",
       description: frontmatter.description,
       path: PATH,
-      titleSuffix: "OpenSEO Library",
+      titleSuffix: "AISEOME Library",
       ogType: "article",
     }),
   component: () => (

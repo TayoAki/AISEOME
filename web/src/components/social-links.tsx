@@ -1,14 +1,14 @@
 const socialLinks = [
-  { label: "YouTube", href: "https://www.youtube.com/@openseo_so" },
-  { label: "X", href: "https://x.com/openseo" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/openseo-so" },
-  { label: "Instagram", href: "https://www.instagram.com/openseo.so/" },
+  { label: "YouTube", href: "https://www.youtube.com/@aiseome_so" },
+  { label: "X", href: "https://x.com/aiseome" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/aiseome-so" },
+  { label: "Instagram", href: "https://www.instagram.com/aiseome.com/" },
 ];
 
 export function SocialLinks() {
   return (
     <nav
-      aria-label="OpenSEO social media"
+      aria-label="AISEOME social media"
       className="flex flex-wrap gap-x-5 gap-y-1"
     >
       {socialLinks.map((link) => (

@@ -54,8 +54,8 @@ server, with `--storage` from `signup.mjs --finish`). Extend a set rather than s
 
 ```bash
 node .agents/skills/design-pass/scripts/shoot.mjs --set .agents/skills/design-pass/scripts/sets/<scope>.mjs --project <id> \
-  --out ~/.cache/openseo-design/<round>   # 1280 and 390, dark and light by default
-node .agents/skills/design-pass/scripts/sheet.mjs --dir ~/.cache/openseo-design/<round> --match "-1280-dark" --cols 3 --out sheet.png
+  --out ~/.cache/aiseome-design/<round>   # 1280 and 390, dark and light by default
+node .agents/skills/design-pass/scripts/sheet.mjs --dir ~/.cache/aiseome-design/<round> --match "-1280-dark" --cols 3 --out sheet.png
 node .agents/skills/design-pass/scripts/sheet.mjs --before r0/x.png --after r3/x.png --out pair.png
 ```
 
@@ -118,7 +118,7 @@ reached 37 files; a page-level patch would have made 37 more patterns. Typecheck
 Gotchas met before:
 
 - `light-dark()` takes colours only. For a shadow or layout difference per theme, select on
-  `[data-theme="openseo"]` (light) / `[data-theme="openseo-dark"]`, or put `light-dark()` on the
+  `[data-theme="aiseome"]` (light) / `[data-theme="aiseome-dark"]`, or put `light-dark()` on the
   colour inside the shadow.
 - A flex child that should shrink needs `min-width: 0` on every level, down to the text that
   truncates.
@@ -157,7 +157,7 @@ in the log when a finding is wrong (seed artefact, a rule that doesn't apply).
 
 ## 7. Log every round
 
-Append to the pass's log (`~/.cache/openseo-design/LOG.md` or next to the shots): per round, what
+Append to the pass's log (`~/.cache/aiseome-design/LOG.md` or next to the shots): per round, what
 changed, the principle behind it, and the commit. Commit once per round with a message that names
 the changes. Add a line to "Decisions on record" in the design language when a round settles a
 pattern others must follow.

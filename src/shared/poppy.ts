@@ -7,13 +7,13 @@ export const OAUTH_AUTHORIZATION_SERVER_PATH =
   "/.well-known/oauth-authorization-server";
 
 const POPPY_PROTOCOL_VERSION = "1.0";
-const HOSTED_APP_ORIGIN = "https://app.openseo.so";
-const HOSTED_MARKETING_ORIGIN = "https://openseo.so";
+const HOSTED_APP_ORIGIN = "https://app.aiseome.com";
+const HOSTED_MARKETING_ORIGIN = "https://aiseome.com";
 const POPPY_CACHE_CONTROL = "public, max-age=3600";
 
 const POPPY_SCOPE_DESCRIPTIONS = {
   [MCP_SCOPE]:
-    "Read your OpenSEO projects, keywords, and audits, run SEO research tools, and save results",
+    "Read your AISEOME projects, keywords, and audits, run SEO research tools, and save results",
   offline_access:
     "Stay signed in so the agent can keep working without asking you to sign in again",
 } as const;
@@ -37,7 +37,7 @@ export function buildPoppyDocument(input: {
   return {
     protocol_version: POPPY_PROTOCOL_VERSION,
     organization: {
-      name: "OpenSEO",
+      name: "AISEOME",
       domain: input.domain,
       logo_uri: input.logoUri,
     },
@@ -50,7 +50,7 @@ export function buildPoppyDocument(input: {
         type: "mcp",
         url: input.mcpUrl,
         description:
-          "OpenSEO MCP server for keyword research, SERP and competitor analysis, backlinks, site audits, Google Search Console, GA4, and AI visibility",
+          "AISEOME MCP server for keyword research, SERP and competitor analysis, backlinks, site audits, Google Search Console, GA4, and AI visibility",
       },
     ],
   };

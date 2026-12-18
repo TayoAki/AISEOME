@@ -1,4 +1,4 @@
-const GITHUB_REPO = "every-app/open-seo";
+const GITHUB_REPO = "TayoAki/AISEOME";
 // Used if GitHub is unreachable at build time so the header never renders empty.
 const FALLBACK_STAR_COUNT = "27k";
 
@@ -14,7 +14,7 @@ async function fetchGithubStarCount(): Promise<string> {
       headers: {
         Accept: "application/vnd.github+json",
         // GitHub rejects requests without a User-Agent.
-        "User-Agent": "openseo-landing",
+        "User-Agent": "aiseome-landing",
       },
     });
     if (!res.ok) return FALLBACK_STAR_COUNT;

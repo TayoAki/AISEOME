@@ -13,7 +13,7 @@ description: "Where to find fixes for connection, sign-in, site audit, rank trac
 ## Site audits
 
 - [When an audit looks wrong](/docs/site-audits#when-an-audit-looks-wrong): blocked, rate-limited or partial crawls, and audits that find no issues.
-- [OpenSEO-Audit crawler](/docs/crawler): how the crawler identifies itself, and how to allow it through robots.txt or a firewall.
+- [AISEOME-Audit crawler](/docs/crawler): how the crawler identifies itself, and how to allow it through robots.txt or a firewall.
 
 ## Rank tracking
 
@@ -30,9 +30,9 @@ description: "Where to find fixes for connection, sign-in, site audit, rank trac
 
 ## Self-hosting
 
-- [Docker](https://github.com/every-app/open-seo/blob/main/docs/SELF_HOSTING_DOCKER.md#troubleshooting)
-- [Cloudflare](https://github.com/every-app/open-seo/blob/main/docs/SELF_HOSTING_CLOUDFLARE.md#troubleshooting)
+- [Docker](https://github.com/TayoAki/AISEOME/blob/main/docs/SELF_HOSTING_DOCKER.md#troubleshooting)
+- [Cloudflare](https://github.com/TayoAki/AISEOME/blob/main/docs/SELF_HOSTING_CLOUDFLARE.md#troubleshooting)
 
 ## Still stuck?
 
-Email [support@openseo.so](mailto:support@openseo.so) with what you tried, the step that failed, and the error message. Don't include passwords, API keys, or sign-in codes.
+Email [support@aiseome.com](mailto:support@aiseome.com) with what you tried, the step that failed, and the error message. Don't include passwords, API keys, or sign-in codes.

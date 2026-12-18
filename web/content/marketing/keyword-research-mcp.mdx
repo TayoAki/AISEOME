@@ -7,12 +7,12 @@ description: "Give Claude, Codex or ChatGPT live keyword data over MCP: ideas, s
 
 An MCP server gives an AI agent tools it can call. A keyword research MCP server gives it keyword tools: ideas for a topic, search volume, difficulty, and the pages that rank today.
 
-Without one, an assistant asked for search volumes will guess. With OpenSEO connected, Claude or Codex looks the numbers up, shows you where they came from, and can save the keywords worth keeping to your account.
+Without one, an assistant asked for search volumes will guess. With AISEOME connected, Claude or Codex looks the numbers up, shows you where they came from, and can save the keywords worth keeping to your account.
 
-OpenSEO's server is hosted. You add one address to your agent and sign in:
+AISEOME's server is hosted. You add one address to your agent and sign in:
 
 ```txt
-https://app.openseo.so/mcp
+https://app.aiseome.com/mcp
 ```
 
 ## The keyword research tools
@@ -31,14 +31,14 @@ Your agent picks from these as it works. 1,000 credits is $1.
 
 Volumes can be national or for one city or region. Keyword data covers 211 countries, and 94 of them have full metrics. The other 117 have search volume and CPC, without difficulty or intent.
 
-The same connection has OpenSEO's other tools, so the agent can go from keywords to rank tracking, backlinks, or a site audit without another setup. Reading your own Search Console data through the [Google Search Console MCP](/google-search-console-mcp) tools uses no credits.
+The same connection has AISEOME's other tools, so the agent can go from keywords to rank tracking, backlinks, or a site audit without another setup. Reading your own Search Console data through the [Google Search Console MCP](/google-search-console-mcp) tools uses no credits.
 
 ## One prompt, and the answer it returns
 
 A prompt:
 
 ```text
-Use OpenSEO to research keywords for "standing desk" in the US.
+Use AISEOME to research keywords for "standing desk" in the US.
 Show me the five most useful ideas for a store that sells standing desks,
 and tell me which ideas to ignore.
 ```
@@ -59,31 +59,31 @@ That lookup cost about 5 cents. From there you can ask the agent to check who ra
 
 ## Set up in three steps
 
-1. Sign up for OpenSEO. The trial includes $0.50 of credits and needs no credit card.
+1. Sign up for AISEOME. The trial includes $0.50 of credits and needs no credit card.
 2. Create a project for your site.
-3. Add OpenSEO to your agent (steps below) and approve the sign-in when prompted.
+3. Add AISEOME to your agent (steps below) and approve the sign-in when prompted.
 
-In Claude or ChatGPT, add OpenSEO from their directories:
+In Claude or ChatGPT, add AISEOME from their directories:
 
 <AddToAgentButtons />
 
 ### Claude
 
-Add the [OpenSEO connector](https://claude.ai/directory/connectors/openseo) from Claude's directory and sign in. It works in Claude on the web, desktop and mobile. To get the keyword research skill as well, install the [OpenSEO plugin for Claude](/docs/claude-code-plugin) instead.
+Add the [AISEOME connector](https://claude.ai/directory/connectors/aiseome) from Claude's directory and sign in. It works in Claude on the web, desktop and mobile. To get the keyword research skill as well, install the [AISEOME plugin for Claude](/docs/claude-code-plugin) instead.
 
 ### Claude Code
 
 ```bash
-claude mcp add --transport http --scope user openseo https://app.openseo.so/mcp
+claude mcp add --transport http --scope user aiseome https://app.aiseome.com/mcp
 ```
 
 ### Codex
 
 ```bash
-codex mcp add openseo --url https://app.openseo.so/mcp
+codex mcp add aiseome --url https://app.aiseome.com/mcp
 ```
 
-The [OpenSEO plugin for Codex](/docs/codex-plugin) adds the same server and the skills in one install.
+The [AISEOME plugin for Codex](/docs/codex-plugin) adds the same server and the skills in one install.
 
 ### ChatGPT
 
@@ -97,14 +97,14 @@ Follow the [ChatGPT setup steps and plan requirements](/docs/chatgpt).
 ```json
 {
   "mcpServers": {
-    "openseo": {
-      "url": "https://app.openseo.so/mcp"
+    "aiseome": {
+      "url": "https://app.aiseome.com/mcp"
     }
   }
 }
 ```
 
-For any other MCP client, add `https://app.openseo.so/mcp` and sign in. Full setup and troubleshooting live in the [MCP docs](/docs/mcp).
+For any other MCP client, add `https://app.aiseome.com/mcp` and sign in. Full setup and troubleshooting live in the [MCP docs](/docs/mcp).
 
 ## What a lookup costs
 
@@ -127,11 +127,11 @@ If you'd rather click than prompt, the [keyword research tool](/features/keyword
 
 ### Which AI agents work with it?
 
-Any MCP client, including Claude, Claude Code, Codex, ChatGPT and Cursor. Add the OpenSEO MCP address and sign in.
+Any MCP client, including Claude, Claude Code, Codex, ChatGPT and Cursor. Add the AISEOME MCP address and sign in.
 
 ### Where does the keyword data come from?
 
-DataForSEO, the same source the OpenSEO app uses. Search volumes are monthly averages, and difficulty is a score from 0 to 100.
+DataForSEO, the same source the AISEOME app uses. Search volumes are monthly averages, and difficulty is a score from 0 to 100.
 
 ### Can the agent save keywords to my account?
 
@@ -139,4 +139,4 @@ Yes. It saves them to the project you name, with tags if you want them, and you 
 
 ### Is it open source?
 
-Yes. OpenSEO is open source under the MIT license, so you can [self-host](/docs/self-hosting) it, MCP server included. Self-hosting needs your own DataForSEO account for the keyword data.
+Yes. AISEOME is open source under the MIT license, so you can [self-host](/docs/self-hosting) it, MCP server included. Self-hosting needs your own DataForSEO account for the keyword data.

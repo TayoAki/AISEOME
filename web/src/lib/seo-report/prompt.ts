@@ -30,7 +30,7 @@ const researchCalls = RESEARCH_TOOLS.reduce(
 );
 
 export function reportPrompt(site: string, country: string, language: string) {
-  return `You are writing one SEO report about a website, for someone who asked for it with OpenSEO's free report tool.
+  return `You are writing one SEO report about a website, for someone who asked for it with AISEOME's free report tool.
 
 Site: ${site}
 Market: ${country}, ${language}. Research only this market. Brainstorm and look up the phrases customers type in ${language}, using local spelling. Write the report in English. Keep keywords in their original language and script everywhere, including the plan and table. Do not translate or transliterate them.
