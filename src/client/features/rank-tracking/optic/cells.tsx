@@ -233,4 +233,4 @@ export function ExternalTextLink({
 }
 
 export const WHAT_CHANGED_URL =
-  "https://aiseome.com/blogs/state-of-rank-tracking-november-2026";
+  "https://yourbrand.example/blogs/state-of-rank-tracking-november-2026";

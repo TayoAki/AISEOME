@@ -72,7 +72,7 @@ export function GoogleProjectEmptyState({
         <p className="o-ws-gcard-desc">
           {hasGrant
             ? description
-            : `Read-only. Brings this project’s ${name} data into AISEOME.`}
+            : `Read-only. Brings this project’s ${name} data into YourBrand.`}
         </p>
         <div className="o-ws-gcard-actions">
           {children}

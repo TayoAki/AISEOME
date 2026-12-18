@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-declare module "virtual:aiseome-mcp-widget" {
+declare module "virtual:yourbrand-mcp-widget" {
   const html: string;
   export default html;
 }

@@ -121,14 +121,14 @@ function rowClicks(row: { clicks: number }) {
   return row.clicks;
 }
 
-// Letters and digits only, lowercased: "AISEOME" and "aiseome" both
-// become "aiseome".
+// Letters and digits only, lowercased: "YourBrand" and "yourbrand" both
+// become "yourbrand".
 function squash(text: string) {
   return text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 }
 
 /** Whether a query names the project, by its name or its domain's first
- *  label, ignoring spaces and punctuation: "open seo github" for AISEOME. */
+ *  label, ignoring spaces and punctuation: "open seo github" for YourBrand. */
 function isBranded(query: string, project: WrappedProject) {
   const names = [project.name, project.domain?.split(".")[0] ?? ""]
     .map(squash)

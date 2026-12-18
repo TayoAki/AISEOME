@@ -1,6 +1,6 @@
 # Design language
 
-How we judge AISEOME's interface, in words precise enough that two people (or
+How we judge YourBrand's interface, in words precise enough that two people (or
 two agents) looking at the same screenshot reach the same finding. Optic
 (`src/client/components/optic/README.md`) says what the parts are; this file
 says how to critique a page built from them and what "done" means.
@@ -55,15 +55,15 @@ desktop web app.
 
 ### Typography and geometry
 
-| Term                           | Here                                                                | Check                                                                                             |
-| ------------------------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Tabular figures                | Digits of equal width in columns and counters                       | Numbers in a column line up; a changing value does not jitter (`tabular-nums`)                    |
-| Baseline alignment             | Text side by side shares a baseline                                 | A number and its unit, a label and its value, sit on one line                                     |
-| Kerning                        | Spacing between letter pairs                                        | Domains read as domains: "aiseome.com", never "aiseomeso" (see the full-stop face in `optic.css`) |
-| Optical alignment              | Aligned to the eye, not the box                                     | Icons with text are centred on the cap height; a play or arrow icon is nudged to look centred     |
-| Optical centering              | A centred block looks centred                                       | Vertically centred content sits slightly above the true middle                                    |
-| Optical size / glyph overshoot | Round letters dip past the baseline; small text needs more tracking | Small caps-like labels are not tracked tight; 24px titles use -0.02em, 13px body 0                |
-| Dynamic type size              | Text grows with the user's settings                                 | Zoom to 200%: nothing clips, nothing overlaps                                                     |
+| Term                           | Here                                                                | Check                                                                                                     |
+| ------------------------------ | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Tabular figures                | Digits of equal width in columns and counters                       | Numbers in a column line up; a changing value does not jitter (`tabular-nums`)                            |
+| Baseline alignment             | Text side by side shares a baseline                                 | A number and its unit, a label and its value, sit on one line                                             |
+| Kerning                        | Spacing between letter pairs                                        | Domains read as domains: "yourbrand.example", never "yourbrandso" (see the full-stop face in `optic.css`) |
+| Optical alignment              | Aligned to the eye, not the box                                     | Icons with text are centred on the cap height; a play or arrow icon is nudged to look centred             |
+| Optical centering              | A centred block looks centred                                       | Vertically centred content sits slightly above the true middle                                            |
+| Optical size / glyph overshoot | Round letters dip past the baseline; small text needs more tracking | Small caps-like labels are not tracked tight; 24px titles use -0.02em, 13px body 0                        |
+| Dynamic type size              | Text grows with the user's settings                                 | Zoom to 200%: nothing clips, nothing overlaps                                                             |
 
 ### Navigation and information
 
@@ -119,7 +119,7 @@ desktop web app.
 | Eventual consistency                           | Data that settles later                             | Say "updating" rather than showing stale numbers as final                     |
 | Finite state machines                          | Every state is named and drawn                      | List each component's states before designing it (see the matrix below)       |
 | Graceful degradation / progressive enhancement | Works without the extras                            | A missing API key or blocked site shows a reason and a next step, not a blank |
-| Local-first / offline-first                    | Works without the network                           | Not a goal for AISEOME; do show a clear message when offline                  |
+| Local-first / offline-first                    | Works without the network                           | Not a goal for YourBrand; do show a clear message when offline                |
 
 ### Accessibility and AI
 

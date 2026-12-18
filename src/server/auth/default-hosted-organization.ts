@@ -20,7 +20,7 @@ type HostedOrganizationCreator = (
 ) => Promise<{ id: string }>;
 
 function getDefaultHostedOrganizationName(user: HostedUser) {
-  const name = user.name?.trim() || user.email.split("@")[0] || "AISEOME";
+  const name = user.name?.trim() || user.email.split("@")[0] || "YourBrand";
   return `${name}'s organization`;
 }
 

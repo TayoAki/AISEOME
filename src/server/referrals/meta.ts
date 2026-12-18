@@ -12,7 +12,7 @@ import {
 // (website added, Search Console or an agent connected), a click through to
 // checkout, and a subscription to a tier plan (Base, Pro or Max). Sent only
 // when the visitor's advertising (Meta) choice allows it, read from the privacy
-// cookie, location and GPC header of their request, and the pixel on aiseome.com
+// cookie, location and GPC header of their request, and the pixel on yourbrand.example
 // left its cookies. Deliberately no name or email, and nothing about the
 // website or Google account.
 //

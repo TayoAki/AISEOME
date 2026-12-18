@@ -62,7 +62,7 @@ const pendingTask = {
 } as const;
 const liveAnswer = {
   status: "fulfilled",
-  value: { status: "completed", result: { markdown: "AISEOME", sources: [] } },
+  value: { status: "completed", result: { markdown: "Acme", sources: [] } },
 } as const;
 const providerFailure = {
   status: "failed",
@@ -115,10 +115,10 @@ describe("AI answer collection", () => {
       status: "completed",
       result: {
         markdown:
-          "Try **Ahrefs** or AISEOME [1](https://aiseome.com/plans?utm_source=chatgpt)",
+          "Try **Ahrefs** or Acme [1](https://acme.test/plans?utm_source=chatgpt)",
         sources: [
           {
-            url: "https://aiseome.com/plans?utm_source=chatgpt",
+            url: "https://acme.test/plans?utm_source=chatgpt",
             title: "Pricing",
           },
         ],
@@ -133,12 +133,12 @@ describe("AI answer collection", () => {
     });
     const evidence = await repo.getEvidence(["answer-0"]);
     expect(evidence.sources).toMatchObject([
-      { url: "https://aiseome.com/plans", domain: "aiseome.com", position: 1 },
+      { url: "https://acme.test/plans", domain: "acme.test", position: 1 },
     ]);
     expect(evidence.matches).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
-          domain: "aiseome.com",
+          domain: "acme.test",
           own: true,
           mentioned: true,
           cited: true,
@@ -257,10 +257,8 @@ describe("AI answer collection", () => {
               type: "message",
               sections: [
                 {
-                  text: "Try AISEOME.",
-                  annotations: [
-                    { url: "https://aiseome.com/", title: "AISEOME" },
-                  ],
+                  text: "Try Acme.",
+                  annotations: [{ url: "https://acme.test/", title: "Acme" }],
                 },
               ],
             },
@@ -286,10 +284,10 @@ describe("AI answer collection", () => {
     );
     expect(await repo.getObservation("answer-0")).toMatchObject({
       status: "completed",
-      answerMarkdown: "Try AISEOME.",
+      answerMarkdown: "Try Acme.",
     });
     expect((await repo.getEvidence(["answer-0"])).sources).toMatchObject([
-      { url: "https://aiseome.com/", domain: "aiseome.com" },
+      { url: "https://acme.test/", domain: "acme.test" },
     ]);
     expect(await repo.getObservation("answer-1")).toMatchObject({
       status: "failed",

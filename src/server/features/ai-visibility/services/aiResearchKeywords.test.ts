@@ -41,8 +41,8 @@ vi.mock("@/server/features/projects/repositories/ProjectRepository", () => ({
   ProjectRepository: {
     getProjectForOrganization: async () => ({
       id: "project",
-      name: "AISEOME",
-      domain: "aiseome.com",
+      name: "YourBrand",
+      domain: "yourbrand.example",
       locationCode: 2840,
       languageCode: "en",
     }),
@@ -81,8 +81,8 @@ describe("runAiResearchSetup", () => {
     listCompetitors.mockResolvedValue([]);
     prepareWebsiteTracking.mockResolvedValue(null);
     research.mockResolvedValue({
-      name: "AISEOME",
-      domain: "aiseome.com",
+      name: "YourBrand",
+      domain: "yourbrand.example",
       overview: "SEO tools.",
       competitors: [
         {
@@ -113,7 +113,7 @@ describe("runAiResearchSetup", () => {
     await runAiResearchSetup({ projectId: "project" }, customer);
 
     expect(research).toHaveBeenCalledWith(
-      "aiseome.com",
+      "yourbrand.example",
       expect.objectContaining({ id: "project" }),
       { ...customer, projectId: "project" },
       { promptSavedTopics: true },

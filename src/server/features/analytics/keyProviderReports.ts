@@ -45,7 +45,7 @@ export async function requireKeyConnection(
   if (!TIME_ZONE_PATTERN.test(connection.timeZone)) {
     throw new AnalyticsReportError(
       AnalyticsErrorCode.MalformedResponse,
-      `${name} reported a time zone AISEOME can't use.`,
+      `${name} reported a time zone YourBrand can't use.`,
     );
   }
   return connection;

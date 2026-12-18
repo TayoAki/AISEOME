@@ -16,10 +16,10 @@ import {
   APPLIED_FILE,
   applyBrand,
   applyRules,
+  brandRules,
   check,
   readBrand,
   rewriteText,
-  upstreamRules,
 } from "./lib.mjs";
 
 const ref = process.argv[2] ?? "upstream/main";
@@ -41,7 +41,8 @@ const base = git("merge-base", "HEAD", ref).trim();
 
 // Files that differ from what the script alone makes of upstream's version:
 // those carry hand edits.
-const rules = upstreamRules(readBrand(APPLIED_FILE));
+const ruleset = brandRules(readBrand(APPLIED_FILE));
+const rules = ruleset.full;
 const basePathFor = new Map(
   lines(git("ls-tree", "-r", "--name-only", base)).map((p) => [
     applyRules(p, rules),
@@ -63,7 +64,9 @@ const handEdited = lines(git("diff", "--name-only", base, "HEAD")).filter(
     const ours = showText("HEAD", file);
     const theirs = showText(base, basePath);
     return (
-      ours !== null && theirs !== null && rewriteText(theirs, rules) !== ours
+      ours !== null &&
+      theirs !== null &&
+      rewriteText(file, theirs, ruleset) !== ours
     );
   },
 );

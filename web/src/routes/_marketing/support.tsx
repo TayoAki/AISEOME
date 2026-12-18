@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { buildPageSeo } from "@/lib/seo";
 
-const SUPPORT_EMAIL = "support@aiseome.com";
-const PRIVACY_EMAIL = "privacy@aiseome.com";
+const SUPPORT_EMAIL = "support@yourbrand.example";
+const PRIVACY_EMAIL = "privacy@yourbrand.example";
 const GITHUB_ISSUES_URL = "https://github.com/TayoAki/AISEOME/issues";
 
 export const Route = createFileRoute("/_marketing/support")({
@@ -11,9 +11,9 @@ export const Route = createFileRoute("/_marketing/support")({
     buildPageSeo({
       title: "Support",
       description:
-        "Get help with AISEOME, share feedback, or report an issue by email or GitHub.",
+        "Get help with YourBrand, share feedback, or report an issue by email or GitHub.",
       path: "/support",
-      titleSuffix: "AISEOME",
+      titleSuffix: "YourBrand",
     }),
   component: SupportPage,
 });
@@ -38,7 +38,7 @@ function SupportPage() {
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-8 text-[var(--color-brand-muted)]">
           We want to talk to you! We&apos;re super open to feedback and want to
-          learn how you work so we can make AISEOME better.
+          learn how you work so we can make YourBrand better.
         </p>
       </header>
 

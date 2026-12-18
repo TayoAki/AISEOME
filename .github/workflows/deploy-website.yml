@@ -1,6 +1,6 @@
 name: Deploy website
 
-# Deploys web/ (the aiseome.com marketing site, worker `aiseome-landing`).
+# Deploys web/ (the yourbrand.example marketing site, worker `yourbrand-landing`).
 # Maintainer setup: docs/maintainers/production-deployment.md
 on:
   push:
@@ -34,7 +34,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: production
-      url: https://aiseome.com
+      url: https://yourbrand.example
     defaults:
       run:
         working-directory: web

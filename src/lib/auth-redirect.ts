@@ -86,7 +86,7 @@ export function getExistingAccountRedirect(
 }
 
 export function getCurrentAuthRedirectFromHref(href: string) {
-  const url = new URL(href, "https://aiseome.local");
+  const url = new URL(href, "https://yourbrand.local");
   return normalizeAuthRedirect(`${url.pathname}${url.search}${url.hash}`);
 }
 

@@ -1,18 +1,18 @@
 {
   "$schema": "https://stripe.com/stripe-app.schema.json",
-  "id": "so.aiseome.provider",
-  "name": "AISEOME",
+  "id": "so.yourbrand.provider",
+  "name": "YourBrand",
   "version": "0.2.0",
   "icon": "./icon.png",
   "extensions": null,
   "permissions": [
     {
       "permission": "secret_write",
-      "purpose": "Store the OAuth client secret Stripe presents at AISEOME's token endpoint."
+      "purpose": "Store the OAuth client secret Stripe presents at YourBrand's token endpoint."
     },
     {
       "permission": "provisioning_account_request_write",
-      "purpose": "Create and sign in to AISEOME accounts for Stripe Projects."
+      "purpose": "Create and sign in to YourBrand accounts for Stripe Projects."
     }
   ],
   "allowed_redirect_uris": [
@@ -22,12 +22,12 @@
   "stripe_api_access_type": "oauth",
   "sandbox_install_compatible": true,
   "provisioning": {
-    "base_url": "https://app.aiseome.com/api/stripe-projects",
+    "base_url": "https://app.yourbrand.example/api/stripe-projects",
     "oauth_scopes": [
       "mcp"
     ],
-    "oauth_token_endpoint": "https://app.aiseome.com/api/stripe-projects/oauth/token",
-    "oauth_client_id": "aiseome-stripe-projects",
+    "oauth_token_endpoint": "https://app.yourbrand.example/api/stripe-projects/oauth/token",
+    "oauth_client_id": "yourbrand-stripe-projects",
     "oauth_client_secret_secret_store_key": "oauth_client_secret",
     "capabilities": [
       "resources:deprovision"
@@ -35,6 +35,6 @@
     "deep_link_purposes": [
       "dashboard"
     ],
-    "llm_context": "https://aiseome.com/stripe-projects/llm-context.md"
+    "llm_context": "https://yourbrand.example/stripe-projects/llm-context.md"
   }
 }

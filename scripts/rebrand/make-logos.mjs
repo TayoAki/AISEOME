@@ -73,7 +73,7 @@ function wordmark(color) {
     </div>
     <script>
       const el = document.getElementById("name");
-      const room = ${width} - ${height} - 28;
+      const room = ${width} - ${height} - 28 - 16;
       let size = 150;
       while (el.scrollWidth > room && size > 20) el.style.fontSize = (size -= 2) + "px";
     </script>`,

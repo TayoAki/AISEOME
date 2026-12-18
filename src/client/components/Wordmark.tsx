@@ -1,6 +1,6 @@
 import { cn } from "cn";
-import wordmarkBlackUrl from "@/client/assets/aiseome-wordmark-black.png";
-import wordmarkWhiteUrl from "@/client/assets/aiseome-wordmark-white.png";
+import wordmarkBlackUrl from "@/client/assets/yourbrand-wordmark-black.png";
+import wordmarkWhiteUrl from "@/client/assets/yourbrand-wordmark-white.png";
 
 export const WORDMARK_SRC = {
   black: wordmarkBlackUrl,
@@ -31,13 +31,13 @@ export const wordmarkPreloadLinks = [
 ];
 
 /**
- * The AISEOME wordmark in both shades, switched in CSS by `data-theme`.
+ * The YourBrand wordmark in both shades, switched in CSS by `data-theme`.
  * Rendering both keeps the other shade loaded so switching themes never flashes
  * the wrong one, and matches both preload links above.
  */
 export function Wordmark({
   className,
-  alt = "AISEOME",
+  alt = "YourBrand",
 }: {
   className?: string;
   alt?: string;

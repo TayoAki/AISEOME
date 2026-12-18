@@ -76,7 +76,7 @@ describe("create_project MCP tool", () => {
       domain: "acme.com",
       locationCode: 2840,
       languageCode: "en",
-      url: "https://aiseome.test/p/project_new",
+      url: "https://yourbrand.test/p/project_new",
     });
     // The agent did the wizard's main job, so the app skips onboarding.
     expect(mocks.markOnboardingCompleted).toHaveBeenCalledWith(
@@ -150,7 +150,7 @@ describe("create_project MCP tool", () => {
 
       expect(
         textContent(result).includes(
-          "https://aiseome.test/p/project_new/search-performance",
+          "https://yourbrand.test/p/project_new/search-performance",
         ),
       ).toBe(offered);
     },

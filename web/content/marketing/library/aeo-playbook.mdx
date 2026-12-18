@@ -5,7 +5,7 @@ description: "Seven steps to get your brand named, cited and recommended in AI a
 
 When a buyer asks ChatGPT which product to choose, the answer names a few brands and links a few pages. AEO (answer engine optimization) is the work of being one of those brands. This playbook is the order we do it in, with one real example carried through: Bitwarden, the password manager, checked on 12 buyer questions across six AI engines.
 
-<SendToAgent url="https://aiseome.com/library/ai-visibility/aeo-playbook" />
+<SendToAgent url="https://yourbrand.example/library/ai-visibility/aeo-playbook" />
 
 ## The seven steps
 
@@ -43,10 +43,10 @@ Start from what you sell, not from the keywords you rank for. Keyword tools expa
 - Keep questions that name your brand ("Is Bitwarden safe?", "Bitwarden pricing") in their own group. They check whether AI describes you correctly, not whether it finds you, so they stay out of every visibility number.
 - Cap head-to-head questions ("1Password vs Dashlane"). An answer comparing two named products rarely adds a third, so too many of them drag your numbers down for no reason.
 
-In AISEOME: Prompt Research shows the questions people ask around a topic and the sites ChatGPT cites for them.
+In YourBrand: Prompt Research shows the questions people ask around a topic and the sites ChatGPT cites for them.
 
 ```text
-Using the AISEOME MCP on project [name], run Prompt Research for my
+Using the YourBrand MCP on project [name], run Prompt Research for my
 two or three main topics. Propose 12 to 15 questions buyers would ask
 AI before choosing a product like mine: at most one per angle, each
 with a real constraint, none naming my brand. Mark which are in my
@@ -61,7 +61,7 @@ In the Bitwarden run, NordPass appeared in 10 of 12 Claude answers and in 3 of 1
 
 Each answer is one sample. Ask again tomorrow and some answers change. So read a single run as a direction, look for patterns across several questions and engines, and don't headline one question's result.
 
-In AISEOME: Prompt Explorer asks ChatGPT one question and shows the answer, its sources and the web searches it ran first. Prompt Tracking asks your saved questions on all six engines on a schedule.
+In YourBrand: Prompt Explorer asks ChatGPT one question and shows the answer, its sources and the web searches it ran first. Prompt Tracking asks your saved questions on all six engines on a schedule.
 
 ## 3. Tell named, cited and recommended apart
 
@@ -77,7 +77,7 @@ Write down who gets named when you don't. That's your real competitor list in AI
 
 An answer that names no vendor at all isn't a failure. It's a question nobody has claimed yet. Questions with no vendor named are the cheapest place to start publishing.
 
-In AISEOME: the Competitors tab shows share of voice, mention and citation rates for you and each competitor, per engine, and suggests the sites answers cite most.
+In YourBrand: the Competitors tab shows share of voice, mention and citation rates for you and each competitor, per engine, and suggests the sites answers cite most.
 
 ## 4. Get onto the pages AI trusts
 
@@ -88,10 +88,10 @@ AI answers lean on a short list of third-party pages: review sites, "best X" rou
 - Pitch neutral parties only: publishers, list authors, directories, communities. A competitor's own "best X" roundup is not an outreach target.
 - In community threads, answer only where your product is a genuine answer, and say who you are.
 
-In AISEOME: the Citations tab lists every cited page and marks it as yours, a competitor's or a third party's. The link-prospecting skill turns the third-party pages into an outreach list.
+In YourBrand: the Citations tab lists every cited page and marks it as yours, a competitor's or a third party's. The link-prospecting skill turns the third-party pages into an outreach list.
 
 ```text
-Using the AISEOME MCP on project [name], read the latest AI
+Using the YourBrand MCP on project [name], read the latest AI
 visibility run's sources. List the 10 third-party pages cited most in
 answers that name a competitor but not me. For each: what kind of page
 it is, whether it lists me, the top three products it names, and how
@@ -106,7 +106,7 @@ Ask your brand questions ("How much does [brand] cost?", "Does [brand] have a fr
 - Ask that page's owner to correct it first. Fix or add the right figure on your own page as the fallback.
 - Put current prices and limits on your site as plain text, not only in images or behind a toggle.
 
-In AISEOME: mark these questions as branded in Prompt Tracking, so you can read their answers apart from the rest. The Competitors tab leaves them out.
+In YourBrand: mark these questions as branded in Prompt Tracking, so you can read their answers apart from the rest. The Competitors tab leaves them out.
 
 ## 6. Make your pages easy to quote
 
@@ -118,7 +118,7 @@ When an engine searches before it answers, it picks pages that answer the questi
 - If answers read your page and still recommend a rival, the page has facts but not the case for choosing you. Add that case at the top rather than more reference content.
 - Let AI search crawlers in. Check `robots.txt`: blocking `OAI-SearchBot` keeps you out of ChatGPT search, and blocking `PerplexityBot` does the same for Perplexity. Blocking `GPTBot` or `Google-Extended` affects model training, not live answers.
 
-In AISEOME: the site audit checks crawl access and on-page basics. The AI visibility audit skill reads your `robots.txt` and compares your page with the one AI cites instead.
+In YourBrand: the site audit checks crawl access and on-page basics. The AI visibility audit skill reads your `robots.txt` and compares your page with the one AI cites instead.
 
 ## 7. Ask the same questions every week
 
@@ -128,7 +128,7 @@ Visibility moves slowly and answers are noisy, so the only fair comparison is th
 - Don't compare runs collected differently: different engines, a different country, or a changed question.
 - Judge a change by its trend over several runs, not by one week's jump.
 
-In AISEOME: schedule tracking daily, weekly or monthly, and read the trend chart for how mentions and citations move run over run.
+In YourBrand: schedule tracking daily, weekly or monthly, and read the trend chart for how mentions and citations move run over run.
 
 ## Why AI picks a competitor, and the fix for each
 
@@ -146,10 +146,10 @@ Rank the fixes by how many questions and engines each one moves, and weight ques
 
 ## Run the whole playbook with your agent
 
-Connect the [AISEOME MCP](/docs/mcp) to Claude, ChatGPT, Codex or Cursor. The [AI visibility audit skill](/docs/skills/ai-visibility-audit) covers steps 2, 3, 4 and 6 and returns a short report with one to three moves. The [AI prompt research skill](/docs/skills/ai-prompt-research) does step 1.
+Connect the [YourBrand MCP](/docs/mcp) to Claude, ChatGPT, Codex or Cursor. The [AI visibility audit skill](/docs/skills/ai-visibility-audit) covers steps 2, 3, 4 and 6 and returns a short report with one to three moves. The [AI prompt research skill](/docs/skills/ai-prompt-research) does step 1.
 
 ```text
-Using the AISEOME MCP on project [name], run an AI visibility audit.
+Using the YourBrand MCP on project [name], run an AI visibility audit.
 Use my tracker's latest completed run. Tell me how often AI answers
 name me and cite my site, out of how many, and who they name instead.
 For the questions I lose, read the pages cited instead and tell me

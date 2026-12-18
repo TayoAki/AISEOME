@@ -37,6 +37,6 @@ body:
     id: context
     attributes:
       label: Extra context
-      description: Optional. Reproduction steps, error text, screenshots, links, AISEOME version, and whether you use app.aiseome.com, Docker or Cloudflare self-hosting.
+      description: Optional. Reproduction steps, error text, screenshots, links, YourBrand version, and whether you use app.yourbrand.example, Docker or Cloudflare self-hosting.
     validations:
       required: false

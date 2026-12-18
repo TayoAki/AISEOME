@@ -24,7 +24,7 @@ function run(script, ...args) {
     throw new Error(`${script} exited with ${result.status ?? result.signal}`);
 }
 // A fresh private folder on every start, removed even when a step fails.
-const workspace = await mkdtemp(join(tmpdir(), "aiseome-legacy-"));
+const workspace = await mkdtemp(join(tmpdir(), "yourbrand-legacy-"));
 try {
   const output = join(workspace, "export");
   run("scripts/celld/export-legacy.mjs", source, output);

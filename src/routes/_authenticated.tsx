@@ -36,7 +36,7 @@ function AuthenticatedShellLayout() {
           helperText="This page isn't available right now."
         >
           <Link to="/" className={cn(btnClass("secondary", "lg"), "w-full")}>
-            Back to AISEOME
+            Back to YourBrand
           </Link>
         </AuthPageCard>
       </AuthPageShell>

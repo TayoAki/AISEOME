@@ -28,7 +28,7 @@ const faqs = [
   {
     question: "Does it cost more to track more keywords?",
     answer:
-      "Yes, in proportion. In AISEOME the cost of a check is the number of keywords times the number of devices times the depth of results inspected, times the three to six reads each check takes. The app shows the most it can cost before you add keywords or start a run. On the hosted app, rank checks need the $10/month plan, which includes $10 of credits.",
+      "Yes, in proportion. In YourBrand the cost of a check is the number of keywords times the number of devices times the depth of results inspected, times the three to six reads each check takes. The app shows the most it can cost before you add keywords or start a run. On the hosted app, rank checks need the $10/month plan, which includes $10 of credits.",
   },
   {
     question: "How often should I re-pick the keywords?",
@@ -55,7 +55,7 @@ export const Route = createFileRoute(
       title: "Which Keywords to Track, and How Many",
       description: frontmatter.description,
       path: PATH,
-      titleSuffix: "AISEOME Library",
+      titleSuffix: "YourBrand Library",
       ogType: "article",
     }),
   component: () => (

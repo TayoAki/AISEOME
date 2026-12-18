@@ -1,9 +1,9 @@
 # Self-hosted Google Search Console
 
-Connecting Google Search Console (GSC) lets AISEOME pull your real clicks,
+Connecting Google Search Console (GSC) lets YourBrand pull your real clicks,
 impressions, positions, and URL inspection data, straight from Google.
 
-It's **optional**: AISEOME runs fine without it, just without Search Console data.
+It's **optional**: YourBrand runs fine without it, just without Search Console data.
 
 ## What you'll need
 
@@ -43,10 +43,10 @@ Under **APIs & Services → Credentials → Create credentials → OAuth client 
 2. Add an **Authorized redirect URI** that exactly matches your deployment's
    origin plus `/api/gsc/oauth/callback`:
 
-   | Deployment   | Redirect URI                                             |
-   | ------------ | -------------------------------------------------------- |
-   | Deployed     | `https://your-aiseome-domain.com/api/gsc/oauth/callback` |
-   | Local Docker | `http://localhost:3001/api/gsc/oauth/callback`           |
+   | Deployment   | Redirect URI                                               |
+   | ------------ | ---------------------------------------------------------- |
+   | Deployed     | `https://your-yourbrand-domain.com/api/gsc/oauth/callback` |
+   | Local Docker | `http://localhost:3001/api/gsc/oauth/callback`             |
 
    The scheme, host, and port must match exactly, with no trailing slash.
 
@@ -54,7 +54,7 @@ Under **APIs & Services → Credentials → Create credentials → OAuth client 
 
 ## 4) Set environment variables
 
-Set these three values, then restart AISEOME:
+Set these three values, then restart YourBrand:
 
 | Variable               | Value                                                                   |
 | ---------------------- | ----------------------------------------------------------------------- |
@@ -81,14 +81,14 @@ Where to set them:
 
 ## 5) Restart and connect
 
-Restart AISEOME so it picks up the new variables. For Docker, changing `.env`
+Restart YourBrand so it picks up the new variables. For Docker, changing `.env`
 means Compose has to recreate the containers to reapply it:
 
 ```bash
 docker compose up -d --force-recreate init web crawl-gateway
 ```
 
-On the older Docker image, run `docker compose up -d --force-recreate aiseome`
+On the older Docker image, run `docker compose up -d --force-recreate yourbrand`
 instead.
 
 Then open **Integrations**, click **Connect with Google**, authorize the Google
@@ -97,12 +97,12 @@ project.
 
 ## How it works
 
-- AISEOME uses your Google client to run the OAuth flow and stores the resulting
+- YourBrand uses your Google client to run the OAuth flow and stores the resulting
   grant in its database, with the access and refresh tokens **encrypted at rest**
   (keyed by `BETTER_AUTH_SECRET`).
 - Access tokens are minted and refreshed on demand, so once your app is published
   to production you only authorize once.
-- Search Console data comes from your own Google account, so AISEOME never meters credits for it.
+- Search Console data comes from your own Google account, so YourBrand never meters credits for it.
 
 ## Troubleshooting
 

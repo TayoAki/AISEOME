@@ -5,7 +5,7 @@
 //   node scripts/rebrand/apply.mjs --check  list upstream brand strings still left
 //
 // It is safe to run more than once. Run it again after merging upstream
-// (see docs/REBRAND.md) or after changing brand.config.json: the brand it
+// (see docs/maintainers/rebrand.md) or after changing brand.config.json: the brand it
 // applied last is kept in scripts/rebrand/applied.json, so a new name
 // replaces the old one too.
 //

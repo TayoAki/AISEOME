@@ -8,7 +8,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           BADSEO
         </a>
         <span className="nav-links">
-          <a href="https://aiseome.com">AISEOME</a>
+          <a href="https://yourbrand.example">YourBrand</a>
           <a href="https://github.com/TayoAki/AISEOME">GitHub</a>
         </span>
       </nav>
@@ -21,7 +21,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <span className="foot-links">
             <a href="/#issues">All issues</a>
             <a href="https://github.com/TayoAki/AISEOME">GitHub</a>
-            <a href="https://aiseome.com">AISEOME</a>
+            <a href="https://yourbrand.example">YourBrand</a>
             <a href="/privacy">Privacy</a>
             <button
               className="footer-button"

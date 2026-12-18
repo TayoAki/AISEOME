@@ -1,11 +1,11 @@
 # Free SEO report
 
-A visitor enters a website and an email address at `aiseome.com/seo-report`
+A visitor enters a website and an email address at `yourbrand.example/seo-report`
 and chooses a target country. The form shows the search language. The report
 is in English and quotes the original keywords.
-The website Worker (`web/`, `aiseome-landing`) writes a "Search opportunity"
+The website Worker (`web/`, `yourbrand-landing`) writes a "Search opportunity"
 report for that site and emails a link that opens it as a PDF, with a link
-to create an AISEOME account. A report has no page. Partner sites can send the
+to create a YourBrand account. A report has no page. Partner sites can send the
 same request from a form of their own.
 
 The code is `web/src/lib/seo-report/`. Shared protections (Turnstile, the
@@ -14,13 +14,13 @@ per-visitor rate limiter, the daily budget) are the free tools' own:
 
 ## The API
 
-Two requests, both to `https://aiseome.com/api/seo-report`. This is the whole
-contract; the page on aiseome.com uses nothing else. The names and sentences
+Two requests, both to `https://yourbrand.example/api/seo-report`. This is the whole
+contract; the page on yourbrand.example uses nothing else. The names and sentences
 are in `web/src/lib/seo-report/contract.ts`.
 
 ### Who may call it
 
-- The page on aiseome.com.
+- The page on yourbrand.example.
 - A partner site whose origin is listed in `SEO_REPORT_PARTNER_ORIGINS`
   (`web/wrangler.jsonc`, comma-separated). Empty by default.
 
@@ -59,11 +59,11 @@ The server chooses the default search language for the country and uses it for
 all five lookups. For example, `2392` selects Japanese searches in Japan.
 An unsupported code returns `invalid_request`.
 
-**Turnstile.** Render the widget with aiseome.com's site key (it is public:
+**Turnstile.** Render the widget with yourbrand.example's site key (it is public:
 `WEBSITE_TURNSTILE_SITE_KEY` in the repository's Actions variables) and
 `action: "free_tool"`. The widget's hostname list in the Cloudflare dashboard
 must include the calling site. The server checks the token's `hostname`
-against aiseome.com and the partner list, and checks that it matches the
+against yourbrand.example and the partner list, and checks that it matches the
 request's `Origin`.
 
 **The answer** is always JSON with two fields:
@@ -72,7 +72,7 @@ request's `Origin`.
 { "status": "writing", "message": "Check your inbox in about 5 minutes." }
 ```
 
-Read `status`. `message` is the sentence aiseome.com shows for it, in English;
+Read `status`. `message` is the sentence yourbrand.example shows for it, in English;
 a partner can show it as it is or write its own. The HTTP code is 200 when the
 request was taken, 4xx when it was refused and 503 when the tool can't run.
 
@@ -94,7 +94,7 @@ Refused, nothing started and no email:
 | `site_not_found`     | DNS doesn't know the name.                                                       | 400  |
 | `removed`            | The site asked for no reports.                                                   | 403  |
 | `not_human`          | The Turnstile token is missing, used, expired or from another site.              | 403  |
-| `origin_not_allowed` | The request's `Origin` isn't aiseome.com or a listed partner.                    | 403  |
+| `origin_not_allowed` | The request's `Origin` isn't yourbrand.example or a listed partner.              | 403  |
 | `rate_limited`       | More than five submissions in a minute from this visitor.                        | 429  |
 | `email_limit`        | This mailbox already asked today. One a day.                                     | 429  |
 | `network_limit`      | This network already asked three times today.                                    | 429  |
@@ -107,12 +107,12 @@ A request that fails in the network, or an answer that isn't this JSON, should
 be shown as `invalid_request` is.
 
 **Where the address was entered.** The email's last line names the place:
-`aiseome.com/seo-report`, or the partner's hostname. The server takes it from
+`yourbrand.example/seo-report`, or the partner's hostname. The server takes it from
 the hostname Turnstile verified, never from anything the client sends.
 
-### Filling the site in on aiseome.com
+### Filling the site in on yourbrand.example
 
-`https://aiseome.com/seo-report?site=example.com` opens the page with the site
+`https://yourbrand.example/seo-report?site=example.com` opens the page with the site
 filled in.
 
 ## How it runs
@@ -168,7 +168,7 @@ can only call the tools it is given and no key is ever in front of it.
   chose, so it can't be long enough to carry a message. The longest of 4,486
   startup domains checked is 35 characters and 3 labels.
 - **Reading the site.** The Worker fetches pages itself, as a crawler named
-  `aiseome-reports` that obeys `robots.txt`. It reads only the report's own
+  `yourbrand-reports` that obeys `robots.txt`. It reads only the report's own
   site, over `http` or `https`, 10 seconds and 2 MB a page, 12 pages a
   report, and no address over 2,000 characters. Every redirect is checked the
   same way before it is followed. A `robots.txt` is read once per site, up to
@@ -195,7 +195,7 @@ can only call the tools it is given and no key is ever in front of it.
 - **What a report may carry.** Nobody reads a report before it goes out, and
   the site it is about shapes what the model writes. So the PDF has no
   images, and a link stays a link only when it goes to the report's own site,
-  a site on a results page the report checked, or aiseome.com. PDF readers
+  a site on a results page the report checked, or yourbrand.example. PDF readers
   make links of written-out addresses by themselves, so any other address
   loses its `https://` and `www.`. The filter runs on the parsed Markdown
   (`pdf.ts`), raw HTML is printed as text, and the first page says the report
@@ -376,7 +376,7 @@ account. Commands run from `web/`.
    pnpm exec wrangler secret put LOOPS_SEO_REPORT_FAILED_ID
    ```
 
-   `source` is where the address was entered: `aiseome.com/seo-report` or a
+   `source` is where the address was entered: `yourbrand.example/seo-report` or a
    partner's hostname. `reason` is one of five sentences of ours
    (`failure.ts`). The failure email names no site, because whoever asked
    chose the name. Keep both to the report: they can't carry marketing.
@@ -402,24 +402,24 @@ once the deploy finishes, in order of what would hurt most if wrong. Keep the
 logs open in a second terminal:
 
 ```sh
-pnpm exec wrangler tail aiseome-landing --format json --search seo_report_
+pnpm exec wrangler tail yourbrand-landing --format json --search seo_report_
 ```
 
-| #   | Do                                                                                                   | Good answer                                                                                                                                                                         |
-| --- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | `curl https://aiseome.com/api/seo-report`                                                            | `{"open":true}`. `false` means a secret is missing; the log names it                                                                                                                |
-| 2   | Ask for a report on a US site of ours at `https://aiseome.com/seo-report`                            | The page says to check the inbox. Within two minutes a `seo_report_written` line whose `countedUsd` and `chargedUsd` agree, no `seo_report_cost_mismatch` line, and the ready email |
-| 3   | Ask again at once with the same address and another site                                             | "That address has already asked for a report today." Nothing starts                                                                                                                 |
-| 4   | `curl -sI https://aiseome.com/seo-report/r/<token from the email>`                                   | `content-type: application/pdf`, `content-disposition: inline`, `x-robots-tag: noindex, nofollow` and `cache-control: private, no-store`                                            |
-| 5   | Open the link from the email in a browser                                                            | The PDF opens in the tab, and saving it gives a file named `seo-report-<site>.pdf`                                                                                                  |
-| 6   | Choose the United States for a site that serves only the United Kingdom                              | A `seo_report_failed` line with `side: "site"`, and the failure email naming the selected country.                                                                                  |
-| 7   | Submit from SF SEO's form, and from `https://www.aiseome.com/seo-report` if `www` doesn't redirect   | Both are taken. `not_human` means that hostname is missing from the Turnstile widget                                                                                                |
-| 8   | `pnpm exec wrangler workflows instances describe seo-report latest`                                  | The "write report" step succeeded once. In the dashboard's Workers observability, that invocation's CPU time is far under 30,000 ms                                                 |
-| 9   | Start a report, then run the deploy (`gh workflow run deploy-website.yml`) while it is being written | For that site, at most one `seo_report_written`, or one `seo_report_failed`. One email. Never two reports                                                                           |
-| 10  | Ask for a report on `127-0-0-1.nip.io`, a public name that resolves to a private address             | No report. The log's `calls` show `read_page` and nothing was read. This costs a few cents of model                                                                                 |
-| 11  | Ask for a report on a site of ours that answers its headers at once and then sends a byte a second   | `read_page` gives up at ten seconds: the run's `seconds` is not minutes long                                                                                                        |
-| 12  | Unpublish the failed template in Loops, repeat check 6 from another address, publish it again        | `seo_report_email_refused` with `status: 400`, and no retry                                                                                                                         |
-| 13  | Lower the OpenRouter key's limit to $0, ask for a report, restore the limit                          | `seo_report_failed` with `side: "provider"`, and the failure email                                                                                                                  |
+| #   | Do                                                                                                       | Good answer                                                                                                                                                                         |
+| --- | -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `curl https://yourbrand.example/api/seo-report`                                                          | `{"open":true}`. `false` means a secret is missing; the log names it                                                                                                                |
+| 2   | Ask for a report on a US site of ours at `https://yourbrand.example/seo-report`                          | The page says to check the inbox. Within two minutes a `seo_report_written` line whose `countedUsd` and `chargedUsd` agree, no `seo_report_cost_mismatch` line, and the ready email |
+| 3   | Ask again at once with the same address and another site                                                 | "That address has already asked for a report today." Nothing starts                                                                                                                 |
+| 4   | `curl -sI https://yourbrand.example/seo-report/r/<token from the email>`                                 | `content-type: application/pdf`, `content-disposition: inline`, `x-robots-tag: noindex, nofollow` and `cache-control: private, no-store`                                            |
+| 5   | Open the link from the email in a browser                                                                | The PDF opens in the tab, and saving it gives a file named `seo-report-<site>.pdf`                                                                                                  |
+| 6   | Choose the United States for a site that serves only the United Kingdom                                  | A `seo_report_failed` line with `side: "site"`, and the failure email naming the selected country.                                                                                  |
+| 7   | Submit from SF SEO's form, and from `https://www.yourbrand.example/seo-report` if `www` doesn't redirect | Both are taken. `not_human` means that hostname is missing from the Turnstile widget                                                                                                |
+| 8   | `pnpm exec wrangler workflows instances describe seo-report latest`                                      | The "write report" step succeeded once. In the dashboard's Workers observability, that invocation's CPU time is far under 30,000 ms                                                 |
+| 9   | Start a report, then run the deploy (`gh workflow run deploy-website.yml`) while it is being written     | For that site, at most one `seo_report_written`, or one `seo_report_failed`. One email. Never two reports                                                                           |
+| 10  | Ask for a report on `127-0-0-1.nip.io`, a public name that resolves to a private address                 | No report. The log's `calls` show `read_page` and nothing was read. This costs a few cents of model                                                                                 |
+| 11  | Ask for a report on a site of ours that answers its headers at once and then sends a byte a second       | `read_page` gives up at ten seconds: the run's `seconds` is not minutes long                                                                                                        |
+| 12  | Unpublish the failed template in Loops, repeat check 6 from another address, publish it again            | `seo_report_email_refused` with `status: 400`, and no retry                                                                                                                         |
+| 13  | Lower the OpenRouter key's limit to $0, ask for a report, restore the limit                              | `seo_report_failed` with `side: "provider"`, and the failure email                                                                                                                  |
 
 ### Stopping it, and taking it out
 

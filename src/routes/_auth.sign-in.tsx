@@ -181,7 +181,7 @@ function SignInPage() {
             ) : (
               // Mirrors sign-up's "Already have an account? Sign in".
               <span>
-                New to AISEOME?{" "}
+                New to YourBrand?{" "}
                 <Link
                   to="/sign-up"
                   search={getSignInSearch(redirectTo)}

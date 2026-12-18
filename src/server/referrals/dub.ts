@@ -6,8 +6,8 @@ import { captureServerError } from "@/server/lib/posthog";
 import { buildDubSaleRequest } from "./dub-sale";
 
 // Dub referral attribution (hosted only). Flow:
-//  1. links.aiseome.com/<partner> redirects to aiseome.com/?dub_id=<clickId>;
-//     the marketing site persists it as a `dub_id` cookie on `.aiseome.com`.
+//  1. links.yourbrand.example/<partner> redirects to yourbrand.example/?dub_id=<clickId>;
+//     the marketing site persists it as a `dub_id` cookie on `.yourbrand.example`.
 //  2. On signup we send a Dub lead and pin `referred-user:<userId>` in KV.
 //     The lead creates a pseudonymous Dub customer record (random name +
 //     our user id) — account deletion deletes the KV pins here; the Dub-side

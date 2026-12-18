@@ -41,9 +41,9 @@ const credentialsSchema = (keyOnGateway: boolean) =>
 
 const PROBLEM_COPY: Record<AnalyticsSetupProblem, string> = {
   [AnalyticsSetupProblem.HostRejected]:
-    "AISEOME can't reach that address. Use your instance's public https address.",
+    "YourBrand can't reach that address. Use your instance's public https address.",
   [AnalyticsSetupProblem.SelfHostedUnavailable]:
-    "This AISEOME install can connect Umami Cloud only.",
+    "This YourBrand install can connect Umami Cloud only.",
   [AnalyticsSetupProblem.KeyRejected]:
     "Umami rejected this key. Self-hosted Umami needs version 3.4 or later for API keys.",
   [AnalyticsSetupProblem.PlanRequired]:

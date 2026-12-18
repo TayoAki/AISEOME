@@ -36,7 +36,7 @@ export const stripeProjectsGrants = pgTable(
   ],
 );
 
-// A provisioned `aiseome/api` resource: one MCP API key in the organization.
+// A provisioned `yourbrand/api` resource: one MCP API key in the organization.
 // Removing the resource deletes the row.
 export const stripeProjectsResources = pgTable(
   "stripe_projects_resource",

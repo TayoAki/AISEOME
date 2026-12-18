@@ -7,7 +7,7 @@ export const Route = createFileRoute("/agent-setup.txt")({
   server: {
     handlers: {
       GET: () =>
-        new Response(getAgentSetupPrompt("https://app.aiseome.com"), {
+        new Response(getAgentSetupPrompt("https://app.yourbrand.example"), {
           headers: {
             "content-type": "text/plain; charset=utf-8",
             "cache-control": "public, max-age=3600",

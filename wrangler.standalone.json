@@ -1,5 +1,5 @@
 {
-  "name": "aiseome-standalone",
+  "name": "yourbrand-standalone",
   "main": "src/standalone-server.ts",
   "compatibility_date": "2025-09-02",
   "compatibility_flags": ["nodejs_compat"],
@@ -45,7 +45,7 @@
   "services": [
     {
       "binding": "AUDIT_ENGINE",
-      "service": "aiseome-standalone",
+      "service": "yourbrand-standalone",
       "entrypoint": "AuditEngine"
     }
   ],
@@ -71,7 +71,7 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "aiseome-standalone",
+      "database_name": "yourbrand-standalone",
       "database_id": "standalone-db",
       "migrations_dir": "drizzle"
     }
@@ -79,7 +79,7 @@
   "r2_buckets": [
     {
       "binding": "R2",
-      "bucket_name": "aiseome-standalone"
+      "bucket_name": "yourbrand-standalone"
     }
   ]
 }

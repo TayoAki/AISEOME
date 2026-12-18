@@ -27,10 +27,13 @@ function PrivacyPage() {
 
         <h2>Who operates this site</h2>
         <p>
-          badseo.dev is a public test site for AISEOME. The site has no
+          badseo.dev is a public test site for YourBrand. The site has no
           accounts, forms, purchases, or user-submitted content. Privacy
           questions and requests can be sent to{" "}
-          <a href="mailto:support@aiseome.com">support@aiseome.com</a>.
+          <a href="mailto:support@yourbrand.example">
+            support@yourbrand.example
+          </a>
+          .
         </p>
 
         <h2>Plausible Analytics</h2>
@@ -52,7 +55,7 @@ function PrivacyPage() {
         <h2>Google Analytics</h2>
         <p>
           Separately, with your permission, we use Google Analytics 4 to
-          understand traffic in the analytics product many AISEOME users use.
+          understand traffic in the analytics product many YourBrand users use.
           The Google tag does not load until you select <strong>Accept</strong>
           in the analytics banner.
         </p>

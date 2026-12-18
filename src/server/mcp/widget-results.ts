@@ -96,7 +96,7 @@ export async function displayWidgetResult(
     );
   }
   const result = mcpResponse({
-    text: "Showing the saved AISEOME results.",
+    text: "Showing the saved YourBrand results.",
     meta: { projectId: args.projectId },
     structuredContent: { displayed: true, resultId: args.resultId },
   });

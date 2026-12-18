@@ -319,7 +319,7 @@ function RenderHelp({
     return (
       <>
         This deployment has no browser, so rendering needs a Context.dev API
-        key. Set <code>CONTEXT_API_KEY</code>, restart AISEOME, then reload.{" "}
+        key. Set <code>CONTEXT_API_KEY</code>, restart YourBrand, then reload.{" "}
         <a
           href="https://github.com/TayoAki/AISEOME/blob/main/docs/SELF_HOSTING_CLOUDFLARE_OPERATIONS.md#render-javascript-in-site-audits"
           target="_blank"

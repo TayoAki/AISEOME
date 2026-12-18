@@ -10,10 +10,10 @@ type AuxiliaryWorkerConfig = Exclude<
 >;
 
 /**
- * The Cloudflare Vite plugin for AISEOME on an Every App gateway
+ * The Cloudflare Vite plugin for YourBrand on an Every App gateway
  * (AUTH_MODE=everyapp): the app's Worker from cloudflare.config.ts, and the
  * site-audit engine (src/audit-worker.ts) as its helper Worker, which keeps
- * the audits' memory spikes off the app's isolate as the aiseome-audit
+ * the audits' memory spikes off the app's isolate as the yourbrand-audit
  * Worker does elsewhere.
  */
 export function everyAppCloudflare({ mode }: { mode: string }) {
@@ -22,12 +22,12 @@ export function everyAppCloudflare({ mode }: { mode: string }) {
     viteEnvironment: { name: "ssr" },
     // Local dev never touches remote resources.
     remoteBindings: false,
-    // AISEOME types its Env itself (src/env.d.ts).
+    // YourBrand types its Env itself (src/env.d.ts).
     types: { generate: false },
     auxiliaryWorkers: [
       {
         // The name vite-plugin-lean-worker-bundle.ts checks.
-        viteEnvironment: { name: "aiseome_audit" },
+        viteEnvironment: { name: "yourbrand_audit" },
         // The SDK types the Durable Object references and the gateway
         // binding more precisely than this plugin beta's input schema does;
         // the shapes agree at run time (cf validates them on deploy).

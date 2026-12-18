@@ -25,12 +25,12 @@ jobs:
     timeout-minutes: 30
     environment:
       name: production
-      url: https://app.aiseome.com
+      url: https://app.yourbrand.example
     env:
       # Shared by Vite's client build and Alchemy's runtime configuration.
       AUTH_MODE: hosted
       DATABASE_PROVIDER: postgres
-      BETTER_AUTH_URL: https://app.aiseome.com
+      BETTER_AUTH_URL: https://app.yourbrand.example
       BYPASS_EMAIL_VERIFICATION: "false"
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       HYPERDRIVE_ID: ${{ vars.HYPERDRIVE_ID }}
@@ -49,7 +49,7 @@ jobs:
       POSTHOG_PROJECT_ID: ${{ vars.POSTHOG_PROJECT_ID }}
       POSTHOG_API_HOST: ${{ vars.POSTHOG_API_HOST }}
       OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
-      AISEOME_TELEMETRY_DISABLED: ${{ vars.AISEOME_TELEMETRY_DISABLED }}
+      YOURBRAND_TELEMETRY_DISABLED: ${{ vars.YOURBRAND_TELEMETRY_DISABLED }}
       TRUSTPILOT_BUSINESS_UNIT_ID: ${{ vars.TRUSTPILOT_BUSINESS_UNIT_ID }}
       TRUSTPILOT_BUSINESS_USER_ID: ${{ vars.TRUSTPILOT_BUSINESS_USER_ID }}
       TRUSTPILOT_TEMPLATE_ID: ${{ vars.TRUSTPILOT_TEMPLATE_ID }}
@@ -112,7 +112,7 @@ jobs:
             LOOPS_PRODUCT_UPDATES_LIST_ID META_PIXEL_ID
             LOOPS_WEEKLY_REPORT_EVENT_NAME LOOPS_WEBHOOK_SECRET
             POSTHOG_PUBLIC_KEY OPENROUTER_MODEL
-            AISEOME_TELEMETRY_DISABLED
+            YOURBRAND_TELEMETRY_DISABLED
             TRUSTPILOT_API_KEY TRUSTPILOT_API_SECRET
             TRUSTPILOT_BUSINESS_UNIT_ID TRUSTPILOT_BUSINESS_USER_ID
             TRUSTPILOT_TEMPLATE_ID)

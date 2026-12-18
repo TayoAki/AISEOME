@@ -37,7 +37,7 @@ export function PrivacySettings() {
       <Row
         label="Usage analytics"
         htmlFor={choices ? analyticsId : undefined}
-        description="Share usage analytics and session replays to help improve AISEOME."
+        description="Share usage analytics and session replays to help improve YourBrand."
       >
         {choices ? (
           <Switch

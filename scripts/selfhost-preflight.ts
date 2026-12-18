@@ -14,15 +14,15 @@ import {
 import { isTelemetryOptOutValue } from "../src/shared/selfhost-checks";
 import { version } from "../package.json";
 
-// Off until AISEOME_TELEMETRY_POSTHOG_KEY names your own PostHog project.
+// Off until YOURBRAND_TELEMETRY_POSTHOG_KEY names your own PostHog project.
 const SELF_HOST_POSTHOG_KEY =
-  process.env.AISEOME_TELEMETRY_POSTHOG_KEY?.trim() ?? "";
+  process.env.YOURBRAND_TELEMETRY_POSTHOG_KEY?.trim() ?? "";
 const SELF_HOST_POSTHOG_HOST = "https://us.i.posthog.com";
 
 function telemetryDisabled(): boolean {
   return (
     !SELF_HOST_POSTHOG_KEY ||
-    isTelemetryOptOutValue(process.env.AISEOME_TELEMETRY_DISABLED) ||
+    isTelemetryOptOutValue(process.env.YOURBRAND_TELEMETRY_DISABLED) ||
     isTelemetryOptOutValue(process.env.DO_NOT_TRACK)
   );
 }
@@ -56,7 +56,7 @@ async function sendPreflightFailedBeacon(failedChecks: string[]) {
 
 const result = runSelfhostPreflight(process.env);
 
-console.log("--- AISEOME self-host preflight ---");
+console.log("--- YourBrand self-host preflight ---");
 console.log(formatPreflightReport(result));
 
 if (result.failed) {

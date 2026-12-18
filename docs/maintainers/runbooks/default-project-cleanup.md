@@ -13,19 +13,19 @@ metadata where possible, then removes duplicate Default projects.
 1. Preview the cleanup:
 
    ```sh
-   pnpm cleanup:default-projects:d1 --database aiseome
+   pnpm cleanup:default-projects:d1 --database yourbrand
    ```
 
 2. If the output looks right, apply it:
 
    ```sh
-   pnpm cleanup:default-projects:d1 --database aiseome --apply --confirm-remote-apply
+   pnpm cleanup:default-projects:d1 --database yourbrand --apply --confirm-remote-apply
    ```
 
 3. Validate or re-run validation:
 
    ```sh
-   pnpm cleanup:default-projects:d1 --database aiseome --validate-only
+   pnpm cleanup:default-projects:d1 --database yourbrand --validate-only
    ```
 
 4. Re-run the normal migration/deploy.
@@ -39,19 +39,19 @@ roughly 60 seconds while the cleanup runs.
 1. Preview the cleanup:
 
    ```sh
-   pnpm cleanup:default-projects:d1 --database aiseome --local
+   pnpm cleanup:default-projects:d1 --database yourbrand --local
    ```
 
 2. Apply it:
 
    ```sh
-   pnpm cleanup:default-projects:d1 --database aiseome --local --apply
+   pnpm cleanup:default-projects:d1 --database yourbrand --local --apply
    ```
 
 3. Validate or re-run validation:
 
    ```sh
-   pnpm cleanup:default-projects:d1 --database aiseome --local --validate-only
+   pnpm cleanup:default-projects:d1 --database yourbrand --local --validate-only
    ```
 
 4. Re-run the normal local migration.

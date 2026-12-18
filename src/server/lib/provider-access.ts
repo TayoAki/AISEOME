@@ -15,8 +15,8 @@ import {
   getWorkersEnv,
 } from "@/server/lib/runtime-env";
 
-// How AISEOME reaches the APIs it calls with a key (DataForSEO, Context.dev).
-// Without a DataForSEO key, AISEOME reaches DataForSEO through treg
+// How YourBrand reaches the APIs it calls with a key (DataForSEO, Context.dev).
+// Without a DataForSEO key, YourBrand reaches DataForSEO through treg
 // (dataforseo/treg.ts) with TREG_API_TOKEN, on a gateway as anywhere else.
 // Every mode but one holds the keys itself. Behind an Every App gateway
 // (AUTH_MODE=everyapp) the gateway holds them: calls go over the gateway's
@@ -41,10 +41,10 @@ function withHeader(name: string, value: string): typeof fetch {
   };
 }
 
-/** The gateway capabilities AISEOME calls through its fetch: its API-key providers. */
+/** The gateway capabilities YourBrand calls through its fetch: its API-key providers. */
 type GatewayProvider = "dataforseo" | "treg" | "context";
 
-/** What AISEOME asks about: DataForSEO is reached directly or through treg. */
+/** What YourBrand asks about: DataForSEO is reached directly or through treg. */
 type OpenSeoProvider = "dataforseo" | "context";
 
 /**
@@ -97,7 +97,7 @@ export async function getDataforseoFetch(): Promise<typeof fetch> {
       // thrown message is what a rank check stores and a tool answers with,
       // so it is the member's sentence; the developer's hint goes to the log.
       console.warn(
-        "[aiseome] no DataForSEO key: set DATAFORSEO_API_KEY or TREG_API_TOKEN in .dev.vars for local development",
+        "[yourbrand] no DataForSEO key: set DATAFORSEO_API_KEY or TREG_API_TOKEN in .dev.vars for local development",
       );
       throw new AppError(
         "DATAFORSEO_AUTH_FAILED",

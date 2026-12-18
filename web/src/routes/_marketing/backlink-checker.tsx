@@ -16,7 +16,7 @@ export const Route = createFileRoute("/_marketing/backlink-checker")({
       description:
         "Free SEO backlink checker tool. Find the backlinks of any site or competitor: referring domains, anchor text and follow status. No signup, no email.",
       path: TOOL.path,
-      titleSuffix: "AISEOME",
+      titleSuffix: "YourBrand",
     }),
   component: BacklinkCheckerPage,
 });
@@ -25,12 +25,12 @@ const FAQS = [
   {
     question: "Where does the backlink data come from?",
     answer:
-      "Results come from DataForSEO's link index, the same data source that powers backlink research inside AISEOME. The index is refreshed continuously, so counts can differ slightly from other tools that crawl the web on their own schedule.",
+      "Results come from DataForSEO's link index, the same data source that powers backlink research inside YourBrand. The index is refreshed continuously, so counts can differ slightly from other tools that crawl the web on their own schedule.",
   },
   {
     question: "How many backlinks can I see for free?",
     answer:
-      "The free checker shows a domain's summary metrics and its top 15 backlinks, one per referring domain, ranked by domain strength. Sign up for AISEOME to page through the full list, see referring domains and anchors, filter out spam, and export the data.",
+      "The free checker shows a domain's summary metrics and its top 15 backlinks, one per referring domain, ranked by domain strength. Sign up for YourBrand to page through the full list, see referring domains and anchors, filter out spam, and export the data.",
   },
   {
     question: "Can I check a competitor's backlinks?",
@@ -45,7 +45,7 @@ const FAQS = [
   {
     question: "Can I track new and lost backlinks?",
     answer:
-      "Not with the free checker, which shows the profile as it is today. The Backlinks feature in AISEOME charts a domain's backlinks and referring domains for the last 12 months, with new and lost links for each month.",
+      "Not with the free checker, which shows the profile as it is today. The Backlinks feature in YourBrand charts a domain's backlinks and referring domains for the last 12 months, with new and lost links for each month.",
   },
   {
     question: "How is this different from the links report in Search Console?",
@@ -95,7 +95,7 @@ const SECTIONS = [
           </li>
         </ol>
         <p>
-          The free check stops at the top 15 links. AISEOME lists the rest, with
+          The free check stops at the top 15 links. YourBrand lists the rest, with
           filters and export.
         </p>
       </>
@@ -146,7 +146,7 @@ function BacklinkCheckerPage() {
       faqs={FAQS}
       cta={{
         heading: "Explore more backlinks",
-        body: "Browse referring domains, review anchor text, and filter backlinks in AISEOME. Start with free trial credits.",
+        body: "Browse referring domains, review anchor text, and filter backlinks in YourBrand. Start with free trial credits.",
         featureLabel: "Learn about the Backlinks feature",
       }}
     >

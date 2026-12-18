@@ -27,7 +27,7 @@ const { build } = wranglerRequire("esbuild");
     platform: "browser",
     external: ["cloudflare:workers"],
   });
-  const persist = await fs.mkdtemp(path.join(os.tmpdir(), "aiseome-budget-"));
+  const persist = await fs.mkdtemp(path.join(os.tmpdir(), "yourbrand-budget-"));
   const options = {
     modules: true,
     script: built.outputFiles[0].text,

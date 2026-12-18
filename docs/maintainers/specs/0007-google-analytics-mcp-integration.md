@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (2026-08-05) by the AISEOME maintainer under EVE-33.
+Accepted (2026-08-05) by the YourBrand maintainer under EVE-33.
 
 Implementation update (2026-08-06): the EVE-33 branch now implements the
 connection lifecycle, dashboard/settings UI, and the four reports specified
@@ -19,7 +19,7 @@ became provider-neutral `get_analytics_*` tools when PostHog was added
 
 ## Context
 
-AISEOME can read a project's Google Search Console (GSC) property, but an agent
+YourBrand can read a project's Google Search Console (GSC) property, but an agent
 cannot see what visitors do after the click. GA4 adds first-party signals such
 as organic sessions, engagement, key events, transactions, and revenue. The
 first release should answer SEO questions without exposing an unrestricted
@@ -64,7 +64,7 @@ subsequently approved tools without rewriting the historical contract.
 Use a dedicated Google OAuth grant with the provider ID `google-analytics`.
 The app's own Google OAuth flow issues it, the same flow as Search Console
 (see spec 0003). It first shipped as a Better Auth `genericOAuth` provider,
-which could not link one Google account to two AISEOME users. It requests
+which could not link one Google account to two YourBrand users. It requests
 these scopes:
 
 - `openid`, `email`, and `profile` identify the connected Google account.
@@ -76,15 +76,15 @@ keeps GSC access unchanged, allows an agency to use different Google accounts
 for GSC and GA4, and gives GA4 its own reconnect and disconnect lifecycle. No
 Analytics write scope is allowed.
 
-The connecting AISEOME user owns the grant. The app stores its OAuth access
+The connecting YourBrand user owns the grant. The app stores its OAuth access
 and refresh tokens, encrypted at rest with the Better Auth secret, in the
 `account` table under the `google-analytics` provider ID. The row is keyed by
-AISEOME user and Google account, so two AISEOME users can each connect the
+YourBrand user and Google account, so two YourBrand users can each connect the
 same Google account. Feature tables must not copy those
 tokens. Refresh-token rotation preserves the existing encrypted refresh token
 when Google omits a new one.
 
-Hosted AISEOME reuses its Google OAuth client and registers
+Hosted YourBrand reuses its Google OAuth client and registers
 `/api/ga4/oauth/callback` on it. A self-hosted operator reuses
 `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `BETTER_AUTH_SECRET`, enables
 the Google Analytics Admin API and Google Analytics Data API, and registers
@@ -99,7 +99,7 @@ The Integrations UI and the `list_google_analytics_properties` /
 service checks; only the UI can connect a Google account. Reporting tools accept
 a `projectId` and read the property bound to it.
 
-The `ga4_connections` row belongs to the AISEOME project and organization, not
+The `ga4_connections` row belongs to the YourBrand project and organization, not
 to the connecting user. Any current member who can access the project can read
 through the mapping. The service still executes the Google request through the
 specific connector account that selected the property.
@@ -187,7 +187,7 @@ restricts `purchaseRevenue`, the service returns `purchaseRevenue: null` and
 includes the restriction. It does not turn a restricted value into zero.
 
 Realtime, demographic, interest, audience, user-level, custom-dimension, and
-custom-metric inputs are excluded from v1. These reports do not consume AISEOME
+custom-metric inputs are excluded from v1. These reports do not consume YourBrand
 credits.
 
 ### Success output
@@ -367,7 +367,7 @@ The service copies these GA4 response metadata fields into the success output:
 `emptyReason`, and `subjectToThresholding`. Tests cover each field alone and in
 combination. Agent-facing text states that limited rows are unknown, not zero.
 
-AISEOME does not persist report rows in v1. A later cache needs an approved
+YourBrand does not persist report rows in v1. A later cache needs an approved
 retention policy and keys scoped to project, property, normalized request, and
 date range. Instrumentation records tool name, project and organization IDs,
 duration, outcome, row count, and quota/error category. It does not log raw
@@ -491,7 +491,7 @@ values. Tests never call live Google APIs.
 - The combined tool preserves source provenance and exposes the limits of its
   join and score.
 - Acceptance authorizes implementation work. It does not advertise GA4 as an
-  available AISEOME capability.
+  available YourBrand capability.
 
 ## References
 
@@ -505,4 +505,4 @@ values. Tests never call live Google APIs.
 - [Google Analytics Data API: `getMetadata`](https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/properties/getMetadata)
 - [Google Analytics Data API response metadata](https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/ResponseMetaData)
 - [Search Console Search Analytics query](https://developers.google.com/webmaster-tools/v1/searchanalytics/query)
-- [AISEOME GSC integration decision](./0003-google-search-console-integration.md)
+- [YourBrand GSC integration decision](./0003-google-search-console-integration.md)

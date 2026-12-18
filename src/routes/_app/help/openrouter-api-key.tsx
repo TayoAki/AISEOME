@@ -47,7 +47,7 @@ function OpenrouterApiKeyHelpPage() {
       title="Set up your OpenRouter API key"
       intro={
         <>
-          Set <code>OPENROUTER_API_KEY</code> to let AISEOME research your
+          Set <code>OPENROUTER_API_KEY</code> to let YourBrand research your
           website and suggest prompts for AI visibility. Other features work
           without it.
         </>
@@ -71,7 +71,7 @@ function OpenrouterApiKeyHelpPage() {
               </li>
             </ul>
           </li>
-          <li>Restart AISEOME.</li>
+          <li>Restart YourBrand.</li>
         </>
       }
       everyAppSteps={
@@ -83,7 +83,7 @@ function OpenrouterApiKeyHelpPage() {
             the key:
             <CommandBlock command="pnpm everyapp secret set OPENROUTER_API_KEY" />
           </li>
-          <li>Reload AISEOME.</li>
+          <li>Reload YourBrand.</li>
         </>
       }
       dashboardPasteStep="Paste your OpenRouter API key and save."

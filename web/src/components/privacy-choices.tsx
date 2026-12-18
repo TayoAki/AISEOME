@@ -10,7 +10,7 @@ import {
 } from "../../../src/shared/privacy-choices";
 
 // The footer's "Your privacy choices" link dispatches this to open the dialog.
-const OPEN_PRIVACY_CHOICES_EVENT = "aiseome:open-privacy-choices";
+const OPEN_PRIVACY_CHOICES_EVENT = "yourbrand:open-privacy-choices";
 const PLAUSIBLE_IGNORE = "plausible_ignore";
 
 // Plausible counts visits without cookies for everyone (the dialog offers an
@@ -98,9 +98,9 @@ export function PrivacyChoices() {
     // A loaded script can't be unloaded; a reload stops it.
     const stopScripts =
       (!next.referrals &&
-        document.querySelector("script[data-aiseome-dub]") !== null) ||
+        document.querySelector("script[data-yourbrand-dub]") !== null) ||
       (!next.advertising &&
-        document.querySelector("script[data-aiseome-meta]") !== null);
+        document.querySelector("script[data-yourbrand-meta]") !== null);
     savePrivacyChoices(next);
     setSaved(next);
     setView("none");
@@ -332,13 +332,13 @@ async function fetchOptIn(): Promise<boolean> {
 }
 
 // The Meta Pixel, served first-party by routes/js/meta[.]js.ts. Its `_fbp` and
-// `_fbc` cookies on `.aiseome.com` let the app attribute a signup to an ad.
+// `_fbc` cookies on `.yourbrand.example` let the app attribute a signup to an ad.
 function loadMetaPixel() {
-  if (document.querySelector("script[data-aiseome-meta]")) return;
+  if (document.querySelector("script[data-yourbrand-meta]")) return;
   const script = document.createElement("script");
   script.async = true;
   script.src = "/js/meta.js";
-  script.dataset.aiseomeMeta = "";
+  script.dataset.yourbrandMeta = "";
   // The route serves an empty script where the pixel isn't allowed. Dropping
   // that tag keeps a save from reloading the page to stop a pixel that never
   // ran, and lets an Allow on this page request the pixel again.
@@ -350,15 +350,15 @@ function loadMetaPixel() {
 }
 
 // Dub partner links land here with ?dub_id= (and ?via=). Dub's script stores
-// the click id as a `dub_id` cookie on `.aiseome.com` so the app at
-// app.aiseome.com can attribute the signup. Only those visits need it.
+// the click id as a `dub_id` cookie on `.yourbrand.example` so the app at
+// app.yourbrand.example can attribute the signup. Only those visits need it.
 function loadReferralAttribution() {
   if (!isPartnerVisit()) return;
-  if (document.querySelector("script[data-aiseome-dub]")) return;
+  if (document.querySelector("script[data-yourbrand-dub]")) return;
   const script = document.createElement("script");
   script.src = "https://www.dubcdn.com/analytics/script.js";
-  script.dataset.aiseomeDub = "";
-  script.dataset.domains = JSON.stringify({ refer: "links.aiseome.com" });
-  script.dataset.cookieOptions = JSON.stringify({ domain: ".aiseome.com" });
+  script.dataset.yourbrandDub = "";
+  script.dataset.domains = JSON.stringify({ refer: "links.yourbrand.example" });
+  script.dataset.cookieOptions = JSON.stringify({ domain: ".yourbrand.example" });
   document.head.appendChild(script);
 }

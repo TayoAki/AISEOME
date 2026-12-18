@@ -305,8 +305,8 @@ function SubscribePage() {
               : isUpgradeFlow
                 ? "Upgrade your plan"
                 : firstName
-                  ? `Welcome to AISEOME, ${firstName}!`
-                  : "Welcome to AISEOME!"}
+                  ? `Welcome to YourBrand, ${firstName}!`
+                  : "Welcome to YourBrand!"}
           </h1>
           <p>
             SEO on your terms. All your SEO tools in one place at a fair price.
@@ -395,7 +395,7 @@ function SubscribePage() {
 
       <p className="o-plan-foot flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
         <a
-          href="https://aiseome.com/pricing"
+          href="https://yourbrand.example/pricing"
           target="_blank"
           rel="noreferrer"
           onClick={() => captureClientEvent("billing:pricing_estimator_click")}

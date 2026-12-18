@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-// Publishes the AISEOME plugin to ClawHub for OpenClaw users.
+// Publishes the YourBrand plugin to ClawHub for OpenClaw users.
 //
-// ClawHub takes a folder with exactly one plugin manifest, and plugins/aiseome
+// ClawHub takes a folder with exactly one plugin manifest, and plugins/yourbrand
 // has three (Claude, Codex, Cursor). This stages a copy with only the Claude
 // manifest, lays the OpenClaw-specific files in plugins/openclaw over it, and
 // marks the MCP server as OAuth so OpenClaw shows a Sign in button.
 //
 // Usage: pnpm openclaw:publish [--dry-run]
 // Run `npx clawhub@0.27.0 login` first. ClawHub never accepts a version twice,
-// so this publishes the version in plugins/aiseome/.claude-plugin/plugin.json.
+// so this publishes the version in plugins/yourbrand/.claude-plugin/plugin.json.
 import { execFileSync } from "node:child_process";
 import {
   cpSync,
@@ -22,11 +22,11 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
-const pluginDir = join(repoRoot, "plugins/aiseome");
+const pluginDir = join(repoRoot, "plugins/yourbrand");
 const openclawDir = join(repoRoot, "plugins/openclaw");
 const otherManifests = [".codex-plugin", ".cursor-plugin"];
 
-const stageDir = mkdtempSync(join(tmpdir(), "aiseome-clawhub-"));
+const stageDir = mkdtempSync(join(tmpdir(), "yourbrand-clawhub-"));
 try {
   cpSync(pluginDir, stageDir, {
     recursive: true,
@@ -37,13 +37,13 @@ try {
   cpSync(openclawDir, stageDir, { recursive: true });
 
   updateJson(join(stageDir, ".mcp.json"), (mcp) => {
-    mcp.mcpServers.aiseome.auth = "oauth";
+    mcp.mcpServers.yourbrand.auth = "oauth";
   });
   // OpenClaw titles the plugin with this name and lowercases it for the id.
   const { version } = updateJson(
     join(stageDir, ".claude-plugin/plugin.json"),
     (manifest) => {
-      manifest.name = "AISEOME";
+      manifest.name = "YourBrand";
     },
   );
 
@@ -60,9 +60,9 @@ try {
       "--owner",
       "everyapp",
       "--name",
-      "@everyapp/aiseome",
+      "@everyapp/yourbrand",
       "--display-name",
-      "AISEOME",
+      "YourBrand",
       "--version",
       version,
       ...process.argv.slice(2),

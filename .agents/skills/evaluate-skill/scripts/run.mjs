@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Run fresh, isolated Codex sessions against a candidate skill on the local
-// AISEOME backend. One session per --site, all in parallel. See ../SKILL.md.
+// YourBrand backend. One session per --site, all in parallel. See ../SKILL.md.
 //
 //   node .agents/skills/evaluate-skill/scripts/run.mjs \
 //     --skill seo-audit --site example.com --site holdout.example \
@@ -122,7 +122,7 @@ if (identity.mode !== "self-hosted") {
   process.exit(1);
 }
 
-const workspace = await mkdtemp(path.join(tmpdir(), "aiseome-skill-eval-"));
+const workspace = await mkdtemp(path.join(tmpdir(), "yourbrand-skill-eval-"));
 const manifest = {
   skill,
   upstream,
@@ -303,7 +303,7 @@ async function start(name, run) {
 
   const prompt = `Use the supplied .agents/skills/${skill}/SKILL.md and .agents/skills/seo-report/SKILL.md to work on https://${run.domain}. Read those exact local files. Produce a useful result with enough investigation to support your conclusions.
 
-Your only AISEOME project is ${run.projectId}. Its local MCP endpoint is ${run.endpoint}. You are authorized to perform the research and save a completed report there. Do not access any other AISEOME project or production app/connector. Do not read prior reports, evaluator materials, personal memories, or files outside this working folder. Use only these supplied skills; do not substitute a globally installed skill.
+Your only YourBrand project is ${run.projectId}. Its local MCP endpoint is ${run.endpoint}. You are authorized to perform the research and save a completed report there. Do not access any other YourBrand project or production app/connector. Do not read prior reports, evaluator materials, personal memories, or files outside this working folder. Use only these supplied skills; do not substitute a globally installed skill.
 
 The project's business brief is sufficient to start. Verify details from the website; if further business details are unavailable, state reasonable assumptions and continue without questions. External public-web reading is allowed. Do not submit forms or alter the audited website.
 
@@ -336,11 +336,11 @@ Save evidence and notes inside this working folder. Deliver the report using loc
     "-c",
     'web_search="live"',
     "-c",
-    `mcp_servers.aiseome-local.url=${JSON.stringify(run.endpoint)}`,
+    `mcp_servers.yourbrand-local.url=${JSON.stringify(run.endpoint)}`,
     "-c",
-    "mcp_servers.aiseome-local.required=true",
+    "mcp_servers.yourbrand-local.required=true",
     "-c",
-    'mcp_servers.aiseome-local.default_tools_approval_mode="approve"',
+    'mcp_servers.yourbrand-local.default_tools_approval_mode="approve"',
     "--json",
     "--output-last-message",
     path.join(run.folder, "result.md"),

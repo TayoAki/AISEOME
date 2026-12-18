@@ -5,9 +5,9 @@ import { buildPageSeo } from "@/lib/seo";
 export const Route = createFileRoute("/_campaign/agents")({
   head: () =>
     buildPageSeo({
-      title: "Give your agent SEO superpowers - AISEOME",
+      title: "Give your agent SEO superpowers - YourBrand",
       description:
-        "Connect AISEOME to Claude, Codex, or any MCP client in 2 minutes for live keyword and competitor research. Open source, from $10/month.",
+        "Connect YourBrand to Claude, Codex, or any MCP client in 2 minutes for live keyword and competitor research. Open source, from $10/month.",
       path: "/agents",
     }),
   component: AgentLandingPage,

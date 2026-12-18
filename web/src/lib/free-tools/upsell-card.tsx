@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
 import { trackTool } from "@/lib/free-tools/analytics";
 
-const SIGNUP_URL = "https://app.aiseome.com/sign-up";
+const SIGNUP_URL = "https://app.yourbrand.example/sign-up";
 
 /** Shown under truncated results: what the free run leaves out, and the CTA. */
 export function UpsellCard({
   tool,
   children,
-  cta = "Explore more in AISEOME",
+  cta = "Explore more in YourBrand",
 }: {
   tool: string;
   children: ReactNode;

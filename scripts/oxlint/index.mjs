@@ -166,7 +166,7 @@ const serverContext = {
 };
 
 export default {
-  meta: { name: "aiseome" },
+  meta: { name: "yourbrand" },
   rules: {
     "database-imports": databaseImports,
     "billing-imports": billingImports,
@@ -182,7 +182,7 @@ export default {
     ),
     "no-raw-registration": banMethod(
       "registerTool",
-      "Use the central AISEOME tool registry so handlers receive instrumentation and output validation.",
+      "Use the central YourBrand tool registry so handlers receive instrumentation and output validation.",
     ),
     "project-query-key": projectQueryKey,
     "server-context": serverContext,

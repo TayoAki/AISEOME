@@ -6,7 +6,7 @@ const DEAD_GRANT_REASONS = new Set([
   "refresh_token_mismatch",
 ]);
 const REAUTHORIZE_DESCRIPTION =
-  "Your AISEOME sign-in has expired or was revoked. Reconnect AISEOME in your agent and approve the sign-in again: https://aiseome.com/docs/agent-setup";
+  "Your YourBrand sign-in has expired or was revoked. Reconnect YourBrand in your agent and approve the sign-in again: https://yourbrand.example/docs/agent-setup";
 
 export function handleOAuthError(error: {
   code: string;

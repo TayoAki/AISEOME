@@ -6,12 +6,12 @@ import { getDocsPageTree, getDocsPosts } from "@/lib/content.functions";
 import { buildPageSeo } from "@/lib/seo";
 
 const docsDescription =
-  "AISEOME setup and reference docs for MCP, AI clients, and workflow configuration.";
+  "YourBrand setup and reference docs for MCP, AI clients, and workflow configuration.";
 
 export const Route = createFileRoute("/docs/")({
   head: () =>
     buildPageSeo({
-      title: "AISEOME Docs",
+      title: "YourBrand Docs",
       description: docsDescription,
       path: "/docs",
     }),
@@ -29,7 +29,7 @@ function DocsIndex() {
     <DocsLayout tree={pageTree} {...baseOptions()}>
       <ContentIndex
         eyebrow="Docs"
-        title="AISEOME Docs"
+        title="YourBrand Docs"
         description={docsDescription}
         emptyLabel="No docs yet. Check back soon."
         items={pages}

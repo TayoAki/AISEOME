@@ -176,7 +176,7 @@ export async function runScheduledSiteAudits() {
       organizationId,
       projectId,
       userId: "system",
-      userEmail: "system@aiseome.com",
+      userEmail: "system@yourbrand.example",
     };
     const defer = async (observed: Due["schedule"]) => {
       const restored = await repo.schedules.updateSlot(

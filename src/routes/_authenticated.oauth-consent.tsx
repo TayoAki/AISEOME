@@ -161,14 +161,14 @@ function ConsentRequest({
         setError("Authorization response did not include a redirect URL.");
       }
     } catch {
-      setError("We couldn't reach AISEOME. Please try again.");
+      setError("We couldn't reach YourBrand. Please try again.");
     }
     setPendingAction(null);
   }
 
   return (
     <AuthPageCard
-      title={`Allow ${request.clientName ?? "this app"} to access your AISEOME account?`}
+      title={`Allow ${request.clientName ?? "this app"} to access your YourBrand account?`}
       footer={showPrompt ? <ConsentStarterPrompt /> : null}
     >
       <div className="flex items-center gap-3">

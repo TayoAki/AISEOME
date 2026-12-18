@@ -6,7 +6,7 @@ export const ONE_CLICK_INSTALLS = [
   {
     agent: "chatgpt",
     name: "ChatGPT",
-    href: "https://aiseome.com/docs/chatgpt#custom-connection",
+    href: "https://yourbrand.example/docs/chatgpt#custom-connection",
     newChatUrl: (prompt: string) =>
       `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`,
     Icon: OpenAIIcon,
@@ -14,7 +14,7 @@ export const ONE_CLICK_INSTALLS = [
   {
     agent: "claude",
     name: "Claude",
-    href: "https://aiseome.com/docs/claude-code-plugin#custom-connector",
+    href: "https://yourbrand.example/docs/claude-code-plugin#custom-connector",
     newChatUrl: (prompt: string) =>
       `https://claude.ai/new?q=${encodeURIComponent(prompt)}`,
     Icon: ClaudeIcon,

@@ -1,6 +1,6 @@
-# Running AISEOME on Postgres locally
+# Running YourBrand on Postgres locally
 
-AISEOME runs on **Cloudflare D1 (SQLite) by default**. Postgres is an opt-in
+YourBrand runs on **Cloudflare D1 (SQLite) by default**. Postgres is an opt-in
 backend for installs that outgrow D1's storage ceiling. The application code is
 written once against a provider-aware `db` layer (see `src/db/`), so the only
 difference at runtime is the `DATABASE_PROVIDER` flag and a connection string.
@@ -20,10 +20,10 @@ Port `5433` is used on the host to avoid clashing with a system Postgres on the
 default `5432`.
 
 ```sh
-docker run --name aiseome-postgres \
-  -e POSTGRES_USER=aiseome \
-  -e POSTGRES_PASSWORD=aiseome \
-  -e POSTGRES_DB=aiseome \
+docker run --name yourbrand-postgres \
+  -e POSTGRES_USER=yourbrand \
+  -e POSTGRES_PASSWORD=yourbrand \
+  -e POSTGRES_DB=yourbrand \
   -p 5433:5432 \
   -d postgres:16
 ```
@@ -31,13 +31,13 @@ docker run --name aiseome-postgres \
 Wait until it accepts connections:
 
 ```sh
-docker exec aiseome-postgres pg_isready -U aiseome -d aiseome
+docker exec yourbrand-postgres pg_isready -U yourbrand -d yourbrand
 ```
 
 The connection string is:
 
 ```
-postgres://aiseome:aiseome@localhost:5433/aiseome
+postgres://yourbrand:yourbrand@localhost:5433/yourbrand
 ```
 
 ## 2. Apply the Postgres migrations
@@ -48,7 +48,7 @@ them with `POSTGRES_DATABASE_URL` set — `drizzle-kit` reads it from the shell
 environment:
 
 ```sh
-POSTGRES_DATABASE_URL=postgres://aiseome:aiseome@localhost:5433/aiseome \
+POSTGRES_DATABASE_URL=postgres://yourbrand:yourbrand@localhost:5433/yourbrand \
   pnpm db:migrate:pg
 ```
 
@@ -90,10 +90,10 @@ restart.
 
 ```sh
 # Tables created by the migrations
-docker exec aiseome-postgres psql -U aiseome -d aiseome -c "\dt"
+docker exec yourbrand-postgres psql -U yourbrand -d yourbrand -c "\dt"
 
 # Inspect rows the app writes (e.g. after creating a project / saving keywords)
-docker exec aiseome-postgres psql -U aiseome -d aiseome -c "select count(*) from projects;"
+docker exec yourbrand-postgres psql -U yourbrand -d yourbrand -c "select count(*) from projects;"
 ```
 
 ## Schema changes
@@ -115,7 +115,7 @@ Run the migrations locally as well to check how the SQL affects existing rows.
 ## Teardown
 
 ```sh
-docker rm -f aiseome-postgres
+docker rm -f yourbrand-postgres
 ```
 
 This deletes the container and all its data. Re-run from step 1 for a clean slate.

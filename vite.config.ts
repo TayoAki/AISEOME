@@ -67,22 +67,23 @@ export default defineConfig(
     // `vite build --mode standalone` produces the Docker edition: one server
     // module for celld (see deploy/standalone/) instead of the Workers pair.
     const standalone = mode === "standalone";
-    // AUTH_MODE=everyapp builds AISEOME for an Every App gateway, from
+    // AUTH_MODE=everyapp builds YourBrand for an Every App gateway, from
     // cloudflare.config.ts rather than wrangler.jsonc (everyapp.config.ts).
     // The client reads the same AUTH_MODE, so both sides agree.
     const everyApp = env.AUTH_MODE === "everyapp";
     const performanceTest =
-      process.env.AISEOME_PERF_TEST === "1" && env.AUTH_MODE === "local_noauth";
+      process.env.YOURBRAND_PERF_TEST === "1" &&
+      env.AUTH_MODE === "local_noauth";
     // Names this build on both sides, so a tab still running an older build
     // can tell when a server function answers from a newer one (start.ts).
     // Vite evaluates this config once per environment, so the first
     // evaluation keeps the ID in the process for the others to reuse.
-    process.env.AISEOME_BUILD_ID ??= new Date().toISOString();
+    process.env.YOURBRAND_BUILD_ID ??= new Date().toISOString();
 
     return {
       define: {
         "import.meta.env.BUILD_ID": JSON.stringify(
-          process.env.AISEOME_BUILD_ID,
+          process.env.YOURBRAND_BUILD_ID,
         ),
       },
       // Static files (favicons, manifest) live beside the app code instead of at
@@ -184,7 +185,7 @@ export default defineConfig(
                 : true,
               inspectorPort: false,
               viteEnvironment: { name: "ssr" },
-              // The site-audit aux worker builds to dist/aiseome_audit/ and
+              // The site-audit aux worker builds to dist/yourbrand_audit/ and
               // runs beside the main worker in dev and preview, with the app's
               // cross-script SITE_AUDIT_WORKFLOW / AUDIT_SCRATCHPAD bindings
               // resolved against it.

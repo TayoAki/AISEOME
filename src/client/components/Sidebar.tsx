@@ -193,7 +193,7 @@ export function Sidebar({
 
 // Behind an Every App gateway, which owns sign-in, organizations, teams and
 // billing: the sidebar's first row links back to the gateway, and the footer
-// holds help and AISEOME settings.
+// holds help and YourBrand settings.
 const everyApp = isEveryAppClientAuthMode();
 
 /**

@@ -6,8 +6,8 @@ describe("agent setup prompt", () => {
     const prompt = getAgentSetupPrompt("https://seo.example.com");
     expect(prompt).toContain("https://seo.example.com/mcp");
     expect(prompt).toContain("https://seo.example.com/settings");
-    expect(prompt).not.toContain("https://app.aiseome.com");
-    expect(prompt).toContain("https://aiseome.com/docs/mcp");
+    expect(prompt).not.toContain("https://app.yourbrand.example");
+    expect(prompt).toContain("https://yourbrand.example/docs/mcp");
     expect(prompt).not.toContain("internal: true");
   });
 });

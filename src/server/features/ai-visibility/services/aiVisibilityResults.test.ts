@@ -24,7 +24,7 @@ vi.mock("@/db", () => ({ db: testDb.db }));
 vi.mock("@/db/runBatch", () => ({ runBatch: testDb.runBatch }));
 
 const projectId = "project";
-const own = { name: "AISEOME", domain: "aiseome.com", own: true };
+const own = { name: "Acme", domain: "acme.test", own: true };
 const rival = { name: "Ahrefs", domain: "ahrefs.com", own: false };
 type Answer = {
   markdown?: string | null;
@@ -116,8 +116,8 @@ beforeEach(() => testDb.seedProject());
 describe("AI visibility results", () => {
   it("rates brands over answered collections only; empty and failed ones are coverage", async () => {
     await seedRun("baseline", [
-      { markdown: "AISEOME and Ahrefs", mentioned: ["AISEOME", "Ahrefs"] },
-      { markdown: "Ahrefs", mentioned: ["Ahrefs"], cited: ["AISEOME"] },
+      { markdown: "Acme and Ahrefs", mentioned: ["Acme", "Ahrefs"] },
+      { markdown: "Ahrefs", mentioned: ["Ahrefs"], cited: ["Acme"] },
       { markdown: null },
       { failed: "UPSTREAM_UNAVAILABLE" },
     ]);
@@ -137,7 +137,7 @@ describe("AI visibility results", () => {
     });
     expect(results.summaries).toMatchObject([
       {
-        domain: "aiseome.com",
+        domain: "acme.test",
         answers: 2,
         mentions: 1,
         citations: 1,
@@ -186,9 +186,9 @@ describe("AI visibility results", () => {
   it("matches the open answer and its citations across more than 100 observations", async () => {
     const runId = await seedRun("baseline", [
       {
-        markdown: "AISEOME",
-        sources: ["https://aiseome.com/", "https://example.com/"],
-        mentioned: ["AISEOME"],
+        markdown: "Acme",
+        sources: ["https://acme.test/", "https://example.com/"],
+        mentioned: ["Acme"],
       },
       { markdown: null },
       ...Array.from({ length: 99 }, () => ({ markdown: "x" })),
@@ -219,7 +219,7 @@ describe("AI visibility results", () => {
   it("finds competitor gaps: a competitor appears where the brand is neither named nor cited", async () => {
     await seedRun("baseline", [
       { markdown: "Ahrefs", mentioned: ["Ahrefs"] },
-      { markdown: "Ahrefs, AISEOME", mentioned: ["Ahrefs", "AISEOME"] },
+      { markdown: "Ahrefs, Acme", mentioned: ["Ahrefs", "Acme"] },
       { markdown: "Something else" },
     ]);
     const results = await loadAiResults({
@@ -234,9 +234,9 @@ describe("AI visibility results", () => {
     await seedRun("baseline", [
       {
         markdown: "a",
-        sources: ["https://aiseome.com/pricing", "https://ahrefs.com/blog"],
+        sources: ["https://acme.test/pricing", "https://ahrefs.com/blog"],
       },
-      { markdown: "b", sources: ["https://aiseome.com/pricing"] },
+      { markdown: "b", sources: ["https://acme.test/pricing"] },
       { markdown: null, sources: ["https://example.com/ignored"] },
     ]);
     const sources = await loadAiSources({
@@ -248,7 +248,7 @@ describe("AI visibility results", () => {
     });
     expect(sources.rows).toMatchObject([
       {
-        url: "https://aiseome.com/pricing",
+        url: "https://acme.test/pricing",
         ownership: "own",
         answerCount: 2,
         promptIds: ["prompt-0", "prompt-1"],
@@ -259,15 +259,15 @@ describe("AI visibility results", () => {
 
   it("works out where each mentioned brand appears in the open answer", async () => {
     const runId = await seedRun("baseline", [
-      { markdown: "Use **AISEOME**.", mentioned: ["AISEOME"] },
+      { markdown: "Use **Acme**.", mentioned: ["Acme"] },
     ]);
     const answer = await loadAiAnswer({
       projectId,
       observationId: `${runId}:prompt-0`,
     });
-    expect(answer.answerText).toBe("Use AISEOME.");
+    expect(answer.answerText).toBe("Use Acme.");
     expect(answer.mentions).toEqual([
-      { domain: "aiseome.com", spans: [{ start: 4, end: 11 }] },
+      { domain: "acme.test", spans: [{ start: 4, end: 8 }] },
     ]);
   });
 });
@@ -275,7 +275,7 @@ describe("AI visibility results", () => {
 describe("AI visibility trend reads", () => {
   it("reads each answer's own-brand result and whether it was answered", async () => {
     const runId = await seedRun("baseline", [
-      { markdown: "AISEOME", mentioned: ["AISEOME"], cited: ["Ahrefs"] },
+      { markdown: "Acme", mentioned: ["Acme"], cited: ["Ahrefs"] },
       { markdown: null },
     ]);
     expect(await getTrendObservations([runId])).toMatchObject([
@@ -287,9 +287,7 @@ describe("AI visibility trend reads", () => {
 
 describe("AI visibility export", () => {
   it("returns an absolute download link, so it opens outside the app", async () => {
-    await seedRun("baseline", [
-      { markdown: "AISEOME", mentioned: ["AISEOME"] },
-    ]);
+    await seedRun("baseline", [{ markdown: "Acme", mentioned: ["Acme"] }]);
     const { url } = await exportAiData(
       {
         ...query,
@@ -297,19 +295,19 @@ describe("AI visibility export", () => {
         competitorGap: false,
         format: "csv",
       },
-      "https://app.aiseome.com",
+      "https://app.acme.test",
     );
     expect(url).toMatch(
-      /^https:\/\/app\.aiseome\.com\/api\/ai-visibility\/download\?projectId=project&exportId=/,
+      /^https:\/\/app\.acme\.test\/api\/ai-visibility\/download\?projectId=project&exportId=/,
     );
   });
 
   it("writes each answer with its own mentions and citations", async () => {
     await seedRun("baseline", [
       {
-        markdown: "AISEOME",
-        mentioned: ["AISEOME"],
-        sources: ["https://aiseome.com/pricing"],
+        markdown: "Acme",
+        mentioned: ["Acme"],
+        sources: ["https://acme.test/pricing"],
       },
       {
         markdown: "Ahrefs",
@@ -319,12 +317,12 @@ describe("AI visibility export", () => {
     ]);
     await exportAiData(
       { ...query, includeHistory: false, competitorGap: false, format: "csv" },
-      "https://app.aiseome.com",
+      "https://app.acme.test",
     );
     const csv = r2Put.mock.calls[0]?.[1];
     expect(csv?.split("\r\n").slice(1)).toEqual([
       expect.stringContaining(
-        '"Question 0?","chatgpt","completed","","AISEOME","https://aiseome.com/pricing","AISEOME"',
+        '"Question 0?","chatgpt","completed","","Acme","https://acme.test/pricing","Acme"',
       ),
       expect.stringContaining(
         '"Question 1?","chatgpt","completed","","Ahrefs","https://ahrefs.com/blog","Ahrefs"',

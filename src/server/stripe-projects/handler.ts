@@ -29,7 +29,7 @@ const SERVICES = [
   {
     id: API_SERVICE_ID,
     description:
-      "AISEOME MCP server and API key for SEO research: keyword data, SERPs, backlinks, rank tracking, site audits and AI visibility. New accounts start with free credits. Paid plans and credit top-ups are billed by AISEOME at https://aiseome.com/pricing.",
+      "YourBrand MCP server and API key for SEO research: keyword data, SERPs, backlinks, rank tracking, site audits and AI visibility. New accounts start with free credits. Paid plans and credit top-ups are billed by YourBrand at https://yourbrand.example/pricing.",
     categories: ["search", "analytics", "ai"],
     pricing: { type: "free" },
     kind: "deployable",

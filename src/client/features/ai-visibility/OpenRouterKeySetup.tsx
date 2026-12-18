@@ -26,8 +26,8 @@ export function OpenRouterKeySetup({
           </p>
           <p>
             Create a key on OpenRouter, set it as{" "}
-            <code>OPENROUTER_API_KEY</code>, restart AISEOME, then confirm here.
-            The{" "}
+            <code>OPENROUTER_API_KEY</code>, restart YourBrand, then confirm
+            here. The{" "}
             <Link to="/help/openrouter-api-key">
               OpenRouter API key setup guide
             </Link>{" "}

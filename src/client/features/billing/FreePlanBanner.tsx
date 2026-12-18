@@ -16,7 +16,7 @@ import { BILLING_ROUTE, SUBSCRIBE_ROUTE } from "@/shared/billing";
 // The banner's height when this browser last showed the app, so the slot can
 // hold its place while the billing account loads instead of pushing the page
 // down when it lands.
-const HEIGHT_KEY = "aiseome:plan-banner-height";
+const HEIGHT_KEY = "yourbrand:plan-banner-height";
 
 /** The stored height (0 when the banner was hidden), or null if never shown. */
 function readHeight() {
@@ -230,7 +230,7 @@ function PlanBanner({ chatGptVisit }: { chatGptVisit: boolean }) {
     return (
       <AppBanner variant="warning">
         You&rsquo;re running low on credits. {creditsActionLink} to keep using
-        AISEOME.
+        YourBrand.
       </AppBanner>
     );
   }
@@ -238,7 +238,7 @@ function PlanBanner({ chatGptVisit }: { chatGptVisit: boolean }) {
   if (isFreePlan) {
     return (
       <AppBanner variant="info">
-        We hope you&rsquo;re enjoying AISEOME!{" "}
+        We hope you&rsquo;re enjoying YourBrand!{" "}
         <Link
           to={SUBSCRIBE_ROUTE}
           search={{ upgrade: true }}

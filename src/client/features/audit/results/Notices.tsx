@@ -106,11 +106,11 @@ export function Notices({
         Run it again after the limit resets, or ask the site owner to allow the{" "}
         <a
           className="o-link"
-          href="https://aiseome.com/docs/crawler"
+          href="https://yourbrand.example/docs/crawler"
           target="_blank"
           rel="noreferrer"
         >
-          AISEOME-Audit crawler
+          YourBrand-Audit crawler
         </a>
         .
       </Notice>,

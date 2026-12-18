@@ -11,7 +11,7 @@ export const Route = createFileRoute("/_marketing/features/site-audit")({
       title: "Open Source SEO Audit Tool for Technical Audits",
       description: page.seoDescription ?? page.description,
       path: "/features/site-audit",
-      titleSuffix: "AISEOME",
+      titleSuffix: "YourBrand",
       imageAlt: page.imageAlt,
     }),
   component: () => <FeaturePageTemplate page={page} />,

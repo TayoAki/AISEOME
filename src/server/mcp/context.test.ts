@@ -9,10 +9,10 @@ const applicationContext = {
   userId: "user_123",
   userEmail: "alice@example.com",
   organizationId: "org_123",
-  baseUrl: "https://aiseome.test",
+  baseUrl: "https://yourbrand.test",
 };
 
-describe("AISEOME tool auth context", () => {
+describe("YourBrand tool auth context", () => {
   it("prefers standard OAuth client metadata over the props fallback", () => {
     const props = createWorkersOAuthMcpProps({
       ...applicationContext,

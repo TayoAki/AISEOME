@@ -7,7 +7,7 @@
 # rebuilds.
 set -e
 
-echo 'AISEOME sends an anonymous usage heartbeat (counts only). Disable: AISEOME_TELEMETRY_DISABLED=1. Details: docs/SELF_HOSTING_DOCKER_LEGACY.md#telemetry'
+echo 'YourBrand sends an anonymous usage heartbeat (counts only). Disable: YOURBRAND_TELEMETRY_DISABLED=1. Details: docs/SELF_HOSTING_DOCKER_LEGACY.md#telemetry'
 
 # The preflight validates env BEFORE the slow steps, so misconfiguration fails
 # in seconds with the exact fix instead of after a multi-minute build.
@@ -15,7 +15,7 @@ pnpm exec tsx scripts/selfhost-preflight.ts
 
 pnpm run db:migrate:local
 
-FP_FILE="dist/.aiseome-build-env"
+FP_FILE="dist/.yourbrand-build-env"
 
 # Everything that changes build output: the envPrefix prefixes from
 # vite.config.ts (keep in sync) plus POSTHOG_SOURCEMAPS.

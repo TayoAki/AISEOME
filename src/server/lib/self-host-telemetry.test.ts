@@ -87,9 +87,9 @@ describe("maybeSendSelfHostHeartbeat", () => {
   beforeEach(() => {
     vi.unstubAllEnvs();
     vi.stubEnv("AUTH_MODE", "cloudflare_access");
-    vi.stubEnv("AISEOME_TELEMETRY_DISABLED", "");
+    vi.stubEnv("YOURBRAND_TELEMETRY_DISABLED", "");
     vi.stubEnv("DO_NOT_TRACK", "");
-    vi.stubEnv("AISEOME_TELEMETRY_POSTHOG_KEY", "phc_test");
+    vi.stubEnv("YOURBRAND_TELEMETRY_POSTHOG_KEY", "phc_test");
   });
 
   afterEach(() => {
@@ -142,9 +142,9 @@ describe("maybeSendSelfHostHeartbeat", () => {
   it.each([
     ["AUTH_MODE", "hosted"],
     ["AUTH_MODE", "everyapp"],
-    ["AISEOME_TELEMETRY_DISABLED", "1"],
+    ["YOURBRAND_TELEMETRY_DISABLED", "1"],
     ["DO_NOT_TRACK", "1"],
-    ["AISEOME_TELEMETRY_POSTHOG_KEY", ""],
+    ["YOURBRAND_TELEMETRY_POSTHOG_KEY", ""],
   ])("does not send when %s=%s", async (name, value) => {
     vi.stubEnv(name, value);
     const harness = createHarness();

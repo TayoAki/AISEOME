@@ -57,7 +57,7 @@ function WidgetBody({ host }: { host: WidgetHost }) {
       {!snapshot && !host.error ? (
         <div role="status" aria-busy="true" className="space-y-3">
           <span className="text-sm text-muted-foreground">
-            Loading AISEOME results…
+            Loading YourBrand results…
           </span>
           <Skeleton className="h-10" />
           <Skeleton className="h-24" />
@@ -71,7 +71,7 @@ function WidgetBody({ host }: { host: WidgetHost }) {
       ) : snapshot ? (
         <p role="alert">
           {host.conversation
-            ? "Could not read these results. Ask your assistant to run the AISEOME tool again."
+            ? "Could not read these results. Ask your assistant to run the YourBrand tool again."
             : "Could not read these results. Refresh to try again."}
         </p>
       ) : null}
@@ -92,14 +92,14 @@ function McpWidget() {
   return (
     <main className="space-y-4 p-4">
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
-        <span className="font-medium">AISEOME</span>
+        <span className="font-medium">YourBrand</span>
         {appUrl && (
           <Button
             variant="ghost"
             disabled={!host.isConnected || host.busy}
             onClick={() => host.open(appUrl)}
           >
-            Open in AISEOME
+            Open in YourBrand
             <ArrowSquareOutIcon />
           </Button>
         )}
@@ -129,7 +129,7 @@ function EmbedWidgets({ page }: { page: EmbedPage }) {
   return (
     <main className="space-y-8 p-4">
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
-        <span className="font-medium">AISEOME</span>
+        <span className="font-medium">YourBrand</span>
         <Button variant="ghost" onClick={() => window.location.reload()}>
           <ArrowClockwiseIcon />
           Refresh

@@ -23,7 +23,7 @@ import { useQuery } from "@tanstack/react-query";
 import { everyAppAccountQueryOptions } from "@/client/features/every-app/everyAppAccountQueries";
 
 const GSC_SETUP_GUIDE_URL =
-  "https://aiseome.com/blogs/google-search-console-setup";
+  "https://yourbrand.example/blogs/google-search-console-setup";
 
 export type GooglePickerSelection = { accountId: string; propertyId: string };
 type Property = {

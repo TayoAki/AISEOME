@@ -13,12 +13,12 @@ function getHandlers(route: { options: { server?: { handlers?: unknown } } }) {
   return handlers;
 }
 
-describe("aiseome.com Poppy discovery endpoints", () => {
-  it("serves poppy.json for aiseome.com and redirects www.aiseome.com", async () => {
+describe("yourbrand.example Poppy discovery endpoints", () => {
+  it("serves poppy.json for yourbrand.example and redirects www.yourbrand.example", async () => {
     const handlers = getHandlers(PoppyRoute);
 
     const response = await handlers.GET({
-      request: new Request("https://aiseome.com/.well-known/poppy.json", {
+      request: new Request("https://yourbrand.example/.well-known/poppy.json", {
         headers: { Accept: "application/json" },
       }),
     });
@@ -28,15 +28,15 @@ describe("aiseome.com Poppy discovery endpoints", () => {
     expect(await response.json()).toMatchObject({
       protocol_version: "1.0",
       organization: {
-        name: "AISEOME",
-        domain: "aiseome.com",
-        logo_uri: "https://aiseome.com/android-chrome-512x512.png",
+        name: "YourBrand",
+        domain: "yourbrand.example",
+        logo_uri: "https://yourbrand.example/android-chrome-512x512.png",
       },
-      apis: [{ type: "mcp", url: "https://app.aiseome.com/mcp" }],
+      apis: [{ type: "mcp", url: "https://app.yourbrand.example/mcp" }],
     });
 
     const headResponse = await handlers.HEAD({
-      request: new Request("https://aiseome.com/.well-known/poppy.json", {
+      request: new Request("https://yourbrand.example/.well-known/poppy.json", {
         method: "HEAD",
       }),
     });
@@ -44,37 +44,37 @@ describe("aiseome.com Poppy discovery endpoints", () => {
     expect(await headResponse.text()).toBe("");
 
     const wwwResponse = await handlers.GET({
-      request: new Request("https://www.aiseome.com/.well-known/poppy.json"),
+      request: new Request("https://www.yourbrand.example/.well-known/poppy.json"),
     });
     expect(wwwResponse.status).toBe(308);
     expect(wwwResponse.headers.get("location")).toBe(
-      "https://aiseome.com/.well-known/poppy.json",
+      "https://yourbrand.example/.well-known/poppy.json",
     );
   });
 
-  it("serves RFC 9728 protected resource metadata pointing at app.aiseome.com", async () => {
+  it("serves RFC 9728 protected resource metadata pointing at app.yourbrand.example", async () => {
     const handlers = getHandlers(ProtectedResourceRoute);
 
     const response = await handlers.GET({
       request: new Request(
-        "https://aiseome.com/.well-known/oauth-protected-resource",
+        "https://yourbrand.example/.well-known/oauth-protected-resource",
       ),
     });
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({
-      resource: "https://aiseome.com",
-      authorization_servers: ["https://app.aiseome.com"],
+      resource: "https://yourbrand.example",
+      authorization_servers: ["https://app.yourbrand.example"],
       scopes_supported: ["offline_access", "mcp"],
     });
 
     const wwwResponse = await handlers.GET({
       request: new Request(
-        "https://www.aiseome.com/.well-known/oauth-protected-resource",
+        "https://www.yourbrand.example/.well-known/oauth-protected-resource",
       ),
     });
     expect(wwwResponse.status).toBe(308);
     expect(wwwResponse.headers.get("location")).toBe(
-      "https://aiseome.com/.well-known/oauth-protected-resource",
+      "https://yourbrand.example/.well-known/oauth-protected-resource",
     );
   });
 });

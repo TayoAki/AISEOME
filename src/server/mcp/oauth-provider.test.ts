@@ -55,7 +55,7 @@ vi.mock("@cloudflare/workers-oauth-provider", async (importOriginal) => {
 });
 
 vi.mock("@/lib/auth", () => ({
-  getHostedBaseUrl: () => "https://app.aiseome.com",
+  getHostedBaseUrl: () => "https://app.yourbrand.example",
 }));
 
 vi.mock("@/middleware/ensure-user/hosted", () => ({
@@ -97,7 +97,7 @@ function tokenExchangeOptions(requestedScope: string[]) {
     subjectClientId: "client-1",
     userId: "user-1",
     grantId: "grant-1",
-    resource: "https://app.aiseome.com/mcp",
+    resource: "https://app.yourbrand.example/mcp",
     env: {},
     scope: ["offline_access", "mcp"],
     requestedScope,
@@ -106,7 +106,7 @@ function tokenExchangeOptions(requestedScope: string[]) {
         userId: "user-1",
         userEmail: "user@example.com",
         organizationId: "org-1",
-        baseUrl: "https://app.aiseome.com",
+        baseUrl: "https://app.yourbrand.example",
         clientId: "client-1",
         scopes: ["offline_access", "mcp"],
       },
@@ -143,7 +143,7 @@ async function invokeDefaultHandler(
   return rawResponse;
 }
 
-describe("AISEOME OAuth provider configuration", () => {
+describe("YourBrand OAuth provider configuration", () => {
   beforeEach(() => {
     mocks.options.length = 0;
     mocks.requests.length = 0;
@@ -156,18 +156,24 @@ describe("AISEOME OAuth provider configuration", () => {
   it("binds tokens and protected-resource metadata to the canonical MCP URL", async () => {
     const provider = createOpenSeoOAuthProvider(() => new Response("app"));
 
-    await dispatch(provider, new Request("https://app.aiseome.com/health"));
+    await dispatch(
+      provider,
+      new Request("https://app.yourbrand.example/health"),
+    );
 
     expect(mocks.options).toHaveLength(1);
     expect(mocks.options[0]?.resourceMetadata).toMatchObject({
-      resource: "https://app.aiseome.com/mcp",
+      resource: "https://app.yourbrand.example/mcp",
     });
   });
 
   it("rejects token exchanges that drop the required MCP scope", async () => {
     const provider = createOpenSeoOAuthProvider(() => new Response("app"));
 
-    await dispatch(provider, new Request("https://app.aiseome.com/health"));
+    await dispatch(
+      provider,
+      new Request("https://app.yourbrand.example/health"),
+    );
 
     const callback = mocks.options[0]?.tokenExchangeCallback;
     if (!callback) throw new Error("Missing token exchange callback");
@@ -180,7 +186,7 @@ describe("AISEOME OAuth provider configuration", () => {
           userId: "user-1",
           userEmail: "user@example.com",
           organizationId: "org-1",
-          baseUrl: "https://app.aiseome.com",
+          baseUrl: "https://app.yourbrand.example",
           clientId: "client-1",
           scopes: ["mcp"],
         },
@@ -190,12 +196,15 @@ describe("AISEOME OAuth provider configuration", () => {
 
   it.each([
     { guestClaimToken: "retired" },
-    { userEmail: "former@guest.aiseome.invalid" },
+    { userEmail: "former@guest.yourbrand.invalid" },
   ])(
     "rejects refresh of an otherwise valid former guest grant (%o)",
     async (legacy) => {
       const provider = createOpenSeoOAuthProvider(() => new Response("app"));
-      await dispatch(provider, new Request("https://app.aiseome.com/health"));
+      await dispatch(
+        provider,
+        new Request("https://app.yourbrand.example/health"),
+      );
       const callback = mocks.options[0]?.tokenExchangeCallback;
       if (!callback) throw new Error("Missing token exchange callback");
       const options = tokenExchangeOptions(["mcp"]);
@@ -213,7 +222,7 @@ describe("AISEOME OAuth provider configuration", () => {
 
     await dispatch(
       provider,
-      new Request("https://app.aiseome.com/api/auth/oauth2/register", {
+      new Request("https://app.yourbrand.example/api/auth/oauth2/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -230,14 +239,17 @@ describe("AISEOME OAuth provider configuration", () => {
 
   it("includes the authorization-server issuer when consent is denied", async () => {
     const provider = createOpenSeoOAuthProvider(() => new Response("app"));
-    await dispatch(provider, new Request("https://app.aiseome.com/health"));
+    await dispatch(
+      provider,
+      new Request("https://app.yourbrand.example/health"),
+    );
 
     const response = await invokeDefaultHandler(
-      new Request("https://app.aiseome.com/api/oauth/consent", {
+      new Request("https://app.yourbrand.example/api/oauth/consent", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Origin: "https://app.aiseome.com",
+          Origin: "https://app.yourbrand.example",
         },
         body: JSON.stringify({ accept: false, query: "state=state-1" }),
       }),
@@ -249,7 +261,7 @@ describe("AISEOME OAuth provider configuration", () => {
               redirectUri: "https://client.example/callback",
               scope: ["mcp"],
               state: "state-1",
-              issuer: "https://app.aiseome.com",
+              issuer: "https://app.yourbrand.example",
             }),
         },
       },
@@ -263,16 +275,19 @@ describe("AISEOME OAuth provider configuration", () => {
     ).toMatchObject({
       error: "access_denied",
       state: "state-1",
-      iss: "https://app.aiseome.com",
+      iss: "https://app.yourbrand.example",
     });
   });
 
   it("redirects safe authorization errors with state and issuer, rethrowing anything else", async () => {
     const provider = createOpenSeoOAuthProvider(() => new Response("app"));
-    await dispatch(provider, new Request("https://app.aiseome.com/health"));
+    await dispatch(
+      provider,
+      new Request("https://app.yourbrand.example/health"),
+    );
 
     const response = await invokeDefaultHandler(
-      new Request("https://app.aiseome.com/api/auth/oauth2/authorize"),
+      new Request("https://app.yourbrand.example/api/auth/oauth2/authorize"),
       {
         OAUTH_PROVIDER: {
           parseAuthRequest: () =>
@@ -281,7 +296,7 @@ describe("AISEOME OAuth provider configuration", () => {
                 description: "Unsupported scope",
                 redirectUri: "https://client.example/callback",
                 state: "state-1",
-                issuer: "https://app.aiseome.com",
+                issuer: "https://app.yourbrand.example",
               }),
             ),
         },
@@ -295,13 +310,13 @@ describe("AISEOME OAuth provider configuration", () => {
       error: "invalid_scope",
       error_description: "Unsupported scope",
       state: "state-1",
-      iss: "https://app.aiseome.com",
+      iss: "https://app.yourbrand.example",
     });
 
     // Anything other than a provider AuthorizationError is not a client error.
     await expect(
       invokeDefaultHandler(
-        new Request("https://app.aiseome.com/api/auth/oauth2/authorize"),
+        new Request("https://app.yourbrand.example/api/auth/oauth2/authorize"),
         {
           OAUTH_PROVIDER: {
             parseAuthRequest: () =>
@@ -316,9 +331,12 @@ describe("AISEOME OAuth provider configuration", () => {
     const provider = createOpenSeoOAuthProvider(
       () => new Response(null, { status: 404 }),
     );
-    await dispatch(provider, new Request("https://app.aiseome.com/health"));
+    await dispatch(
+      provider,
+      new Request("https://app.yourbrand.example/health"),
+    );
     const response = await invokeDefaultHandler(
-      new Request("https://app.aiseome.com/api/oauth/guest", {
+      new Request("https://app.yourbrand.example/api/oauth/guest", {
         method: "POST",
       }),
       {},
@@ -328,11 +346,14 @@ describe("AISEOME OAuth provider configuration", () => {
 
   it("sends every signed-out client to sign in and preserves its authorization request", async () => {
     const provider = createOpenSeoOAuthProvider(() => new Response("app"));
-    await dispatch(provider, new Request("https://app.aiseome.com/health"));
+    await dispatch(
+      provider,
+      new Request("https://app.yourbrand.example/health"),
+    );
     const authorize = async (query: string, clientId = "client-1") => {
       const response = await invokeDefaultHandler(
         new Request(
-          `https://app.aiseome.com/api/auth/oauth2/authorize${query}`,
+          `https://app.yourbrand.example/api/auth/oauth2/authorize${query}`,
         ),
         {
           OAUTH_PROVIDER: {

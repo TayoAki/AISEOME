@@ -83,7 +83,9 @@ async function checkKeyFile(host: string, key: string): Promise<KeyFileStatus> {
     // publicFetch, not fetch: the standalone edition's gateway pins the
     // address it checked, so a domain can't rebind to an internal host.
     response = await publicFetch(await normalizeAndValidateStartUrl(url), {
-      headers: { "user-agent": "AISEOME-IndexNow/1.0 (+https://aiseome.com)" },
+      headers: {
+        "user-agent": "YourBrand-IndexNow/1.0 (+https://yourbrand.example)",
+      },
       redirect: "manual",
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });

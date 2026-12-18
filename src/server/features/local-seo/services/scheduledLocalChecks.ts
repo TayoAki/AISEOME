@@ -230,7 +230,7 @@ export async function runScheduledLocalChecks() {
       const customer: BillingCustomerContext = {
         organizationId,
         userId: "system",
-        userEmail: "system@aiseome.com",
+        userEmail: "system@yourbrand.example",
         projectId: tracker.projectId,
       };
 

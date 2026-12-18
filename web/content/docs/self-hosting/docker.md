@@ -1,9 +1,9 @@
 ---
 title: "Docker Self-Hosting"
-description: "Run AISEOME on your own server or computer with Docker Compose and a prebuilt image."
+description: "Run YourBrand on your own server or computer with Docker Compose and a prebuilt image."
 ---
 
-Run AISEOME on your own server or computer with Docker Compose. The image is prebuilt, so AISEOME is ready a few seconds after it starts. You sign in with email and password accounts: the first visitor creates the administrator's account and teammates join from invitation links.
+Run YourBrand on your own server or computer with Docker Compose. The image is prebuilt, so YourBrand is ready a few seconds after it starts. You sign in with email and password accounts: the first visitor creates the administrator's account and teammates join from invitation links.
 
 ## Prerequisites
 
@@ -14,12 +14,12 @@ Run AISEOME on your own server or computer with Docker Compose. The image is pre
 
 ```bash
 git clone https://github.com/TayoAki/AISEOME.git
-cd aiseome
+cd yourbrand
 export COMPOSE_FILE=deploy/standalone/compose.yaml
 cp deploy/standalone/.env.example deploy/standalone/.env
 ```
 
-In `deploy/standalone/.env`, set `STORAGE_SECRET_KEY` to a unique random value (for example the output of `openssl rand -hex 32`) and `DATAFORSEO_API_KEY` to your key. Then start AISEOME:
+In `deploy/standalone/.env`, set `STORAGE_SECRET_KEY` to a unique random value (for example the output of `openssl rand -hex 32`) and `DATAFORSEO_API_KEY` to your key. Then start YourBrand:
 
 ```bash
 docker compose pull
@@ -27,7 +27,7 @@ docker compose up -d
 docker compose logs -f init
 ```
 
-Wait for `AISEOME initialized and ready.`, open `http://localhost:3001` and create the administrator's account. Registration closes once that account exists, so create it before you put the installation on the internet.
+Wait for `YourBrand initialized and ready.`, open `http://localhost:3001` and create the administrator's account. Registration closes once that account exists, so create it before you put the installation on the internet.
 
 To add teammates, invite them from Team settings. The app copies an invitation link; send it yourself, since there is no email delivery.
 
@@ -43,7 +43,7 @@ AI Visibility uses your `DATAFORSEO_API_KEY` and sends tracked questions to Data
 
 ## Without sign-in (advanced)
 
-`AUTH_MODE=local_noauth` runs AISEOME without sign-in, as one admin user. Use it only where the network already controls who can reach the app, such as Tailscale, a private network or your own authenticating proxy. See [Without sign-in](https://github.com/TayoAki/AISEOME/blob/main/docs/SELF_HOSTING_DOCKER.md#without-sign-in-advanced) on GitHub.
+`AUTH_MODE=local_noauth` runs YourBrand without sign-in, as one admin user. Use it only where the network already controls who can reach the app, such as Tailscale, a private network or your own authenticating proxy. See [Without sign-in](https://github.com/TayoAki/AISEOME/blob/main/docs/SELF_HOSTING_DOCKER.md#without-sign-in-advanced) on GitHub.
 
 ## Running the older image?
 

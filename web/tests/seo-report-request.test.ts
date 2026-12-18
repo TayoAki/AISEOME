@@ -34,7 +34,7 @@ const env = {
 } as unknown as SeoReportEnv;
 
 /** What the outside world answers: Turnstile's verdict and whether DNS knows the name. */
-const world = { turnstileHost: "aiseome.com", dnsStatus: 0 };
+const world = { turnstileHost: "yourbrand.example", dnsStatus: 0 };
 let fetchMock: ReturnType<typeof vi.fn>;
 
 const send = (
@@ -42,7 +42,7 @@ const send = (
   headers: Record<string, string> = {},
 ) =>
   requestReport(
-    new Request("https://aiseome.com/api/seo-report", {
+    new Request("https://yourbrand.example/api/seo-report", {
       method: "POST",
       headers: {
         "content-type": "application/json",
@@ -58,7 +58,7 @@ const good = { site: "example.com", email: "person@inbox.test" };
 beforeEach(() => {
   vi.stubEnv("DEV", false);
   env.OPENROUTER_API_KEY = "key";
-  world.turnstileHost = "aiseome.com";
+  world.turnstileHost = "yourbrand.example";
   world.dnsStatus = 0;
   bindings.value.TURNSTILE_SECRET_KEY = "production-secret";
   bindings.value.BACKLINK_CHECK_RATE_LIMIT = {
@@ -146,8 +146,8 @@ describe("who may send it", () => {
   });
 
   it("names this site's page as the source of its own requests", async () => {
-    await send(good, { origin: "https://aiseome.com" });
-    expect(ask.mock.calls[0]![0].source).toBe("aiseome.com/seo-report");
+    await send(good, { origin: "https://yourbrand.example" });
+    expect(ask.mock.calls[0]![0].source).toBe("yourbrand.example/seo-report");
   });
 
   it("refuses an origin that isn't listed", async () => {
@@ -158,7 +158,7 @@ describe("who may send it", () => {
   });
 
   it("refuses a token solved on one allowed site and sent from another", async () => {
-    world.turnstileHost = "aiseome.com";
+    world.turnstileHost = "yourbrand.example";
     expect(await send(good, { origin: PARTNER })).toBe(Refusal.NotHuman);
   });
 

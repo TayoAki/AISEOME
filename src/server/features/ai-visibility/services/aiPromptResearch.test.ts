@@ -87,17 +87,25 @@ describe("researchAiPrompts", () => {
     getCached.mockResolvedValue(null);
     getTracker.mockResolvedValue({
       brands: [
-        { own: true, name: "AISEOME", domain: "aiseome.com", aliases: [] },
+        {
+          own: true,
+          name: "YourBrand",
+          domain: "yourbrand.example",
+          aliases: [],
+        },
       ],
       prompts: [{ text: "Is Moz a good SEO tool?", archived: false }],
     });
     mentionsSearch.mockResolvedValue([
       {
         question: "what is the most accurate seo tool?",
-        answer: "Ahrefs or AISEOME.",
+        answer: "Ahrefs or YourBrand.",
         ai_search_volume: 40,
         sources: [
-          { domain: "www.aiseome.com", url: "https://www.aiseome.com/a" },
+          {
+            domain: "www.yourbrand.example",
+            url: "https://www.yourbrand.example/a",
+          },
         ],
       },
       {

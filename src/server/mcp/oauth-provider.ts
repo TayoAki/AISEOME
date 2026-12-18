@@ -328,12 +328,12 @@ function createProvider(appFetch: AppFetch, resource: string) {
     resourceMetadata: {
       resource,
       scopes_supported: [MCP_SCOPE],
-      resource_name: "AISEOME MCP",
+      resource_name: "YourBrand MCP",
     },
     tokenExchangeCallback: ({ props, requestedScope }) => {
       if (isRetiredGrant(props)) {
         throw new OAuthError("invalid_grant", {
-          description: "Sign in and reconnect AISEOME",
+          description: "Sign in and reconnect YourBrand",
         });
       }
       if (!requestedScope.includes(MCP_SCOPE)) {

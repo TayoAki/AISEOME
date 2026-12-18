@@ -156,7 +156,7 @@ describe("DataForSEO SDK-backed endpoints", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     await fetchLlmResponse({
-      userPrompt: "What is AISEOME?",
+      userPrompt: "What is YourBrand?",
       modelSlug: "perplexity",
       modelName: "sonar",
       webSearch: false,
@@ -174,7 +174,7 @@ describe("DataForSEO SDK-backed endpoints", () => {
     ]);
     expect(parseDataforseoRequestBody(fetchMock.mock.calls[0]?.[1])).toEqual([
       {
-        user_prompt: "What is AISEOME?",
+        user_prompt: "What is YourBrand?",
         model_name: "sonar",
         web_search: false,
         max_output_tokens: 1024,
@@ -197,7 +197,7 @@ describe("fetchLlmResponse force_web_search", () => {
       .mockResolvedValueOnce(okLlmResponse());
     vi.stubGlobal("fetch", fetchMock);
 
-    const base = { userPrompt: "What is AISEOME?", webSearch: true } as const;
+    const base = { userPrompt: "What is YourBrand?", webSearch: true } as const;
     const claude = {
       modelSlug: "claude",
       modelName: "claude-sonnet-4-6",
@@ -212,7 +212,7 @@ describe("fetchLlmResponse force_web_search", () => {
 
     expect(parseDataforseoRequestBody(fetchMock.mock.calls[0]?.[1])).toEqual([
       {
-        user_prompt: "What is AISEOME?",
+        user_prompt: "What is YourBrand?",
         model_name: "claude-sonnet-4-6",
         web_search: true,
         force_web_search: true,
@@ -221,7 +221,7 @@ describe("fetchLlmResponse force_web_search", () => {
     ]);
     expect(parseDataforseoRequestBody(fetchMock.mock.calls[1]?.[1])).toEqual([
       {
-        user_prompt: "What is AISEOME?",
+        user_prompt: "What is YourBrand?",
         model_name: "gpt-5",
         web_search: true,
         max_output_tokens: 1024,
@@ -238,7 +238,7 @@ describe("fetchLlmResponse model_name validation", () => {
 
     await expect(
       fetchLlmResponse({
-        userPrompt: "What is AISEOME?",
+        userPrompt: "What is YourBrand?",
         modelSlug: "claude",
         // DataForSEO dropped this from its catalog; it must never be dispatched.
         modelName: "claude-sonnet-4-0",

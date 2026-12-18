@@ -19,7 +19,7 @@ vi.mock("@/lib/auth", () => ({
       createOrganization: vi.fn(),
     },
   }),
-  getHostedBaseUrl: () => "https://app.aiseome.com",
+  getHostedBaseUrl: () => "https://app.yourbrand.example",
 }));
 
 vi.mock("@/server/auth/repositories/AuthRepository", () => ({
@@ -48,7 +48,7 @@ const ctx: ExecutionContext = {
 };
 
 function request(headers?: HeadersInit, method = "POST") {
-  return new Request("https://app.aiseome.com/mcp", { method, headers });
+  return new Request("https://app.yourbrand.example/mcp", { method, headers });
 }
 
 // What verifyApiKey returns for a key bound to org-1 at creation.
@@ -107,7 +107,7 @@ describe("handleMcpApiKeyRequest", () => {
           role: "owner",
           scopes: [...MCP_OAUTH_SCOPES],
           clientId: "api_key",
-          baseUrl: "https://app.aiseome.com",
+          baseUrl: "https://app.yourbrand.example",
         },
       });
     },
@@ -195,11 +195,11 @@ describe("handleMcpApiKeyRequest", () => {
 
   it.each([
     [
-      "non-AISEOME bearer tokens",
+      "non-YourBrand bearer tokens",
       request({ Authorization: "Bearer oauth-access-token" }),
     ],
     [
-      "non-AISEOME x-api-key values",
+      "non-YourBrand x-api-key values",
       request({
         "x-api-key": "some-foreign-key",
         Authorization: "Bearer oauth-access-token",

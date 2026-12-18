@@ -21,7 +21,6 @@ import { Route as MarketingIndexRouteImport } from './routes/_marketing/index'
 import { Route as MarketingAhrefsAlternativeRouteImport } from './routes/_marketing/ahrefs-alternative'
 import { Route as MarketingAhrefsFreeTrialRouteImport } from './routes/_marketing/ahrefs-free-trial'
 import { Route as MarketingAhrefsPricingRouteImport } from './routes/_marketing/ahrefs-pricing'
-import { Route as MarketingAiseomeVsDataforseoRouteImport } from './routes/_marketing/aiseome-vs-dataforseo'
 import { Route as MarketingBacklinkCheckerRouteImport } from './routes/_marketing/backlink-checker'
 import { Route as MarketingCompetitorAnalysisRouteImport } from './routes/_marketing/competitor-analysis'
 import { Route as MarketingCompetitorKeywordFinderRouteImport } from './routes/_marketing/competitor-keyword-finder'
@@ -41,7 +40,8 @@ import { Route as MarketingSupportRouteImport } from './routes/_marketing/suppor
 import { Route as MarketingTermsAndConditionsRouteImport } from './routes/_marketing/terms-and-conditions'
 import { Route as MarketingToolsRouteImport } from './routes/_marketing/tools'
 import { Route as MarketingWebsiteTrafficCheckerRouteImport } from './routes/_marketing/website-traffic-checker'
-import { Route as MarketingWhyAiseomeRouteImport } from './routes/_marketing/why-aiseome'
+import { Route as MarketingWhyYourbrandRouteImport } from './routes/_marketing/why-yourbrand'
+import { Route as MarketingYourbrandVsDataforseoRouteImport } from './routes/_marketing/yourbrand-vs-dataforseo'
 import { Route as ApiBacklinkCheckRouteImport } from './routes/api/backlink-check'
 import { Route as ApiCompetitorAnalysisRouteImport } from './routes/api/competitor-analysis'
 import { Route as ApiCompetitorKeywordFinderRouteImport } from './routes/api/competitor-keyword-finder'
@@ -176,12 +176,6 @@ const MarketingAhrefsPricingRoute = MarketingAhrefsPricingRouteImport.update({
   path: '/ahrefs-pricing',
   getParentRoute: () => MarketingRoute,
 } as any)
-const MarketingAiseomeVsDataforseoRoute =
-  MarketingAiseomeVsDataforseoRouteImport.update({
-    id: '/aiseome-vs-dataforseo',
-    path: '/aiseome-vs-dataforseo',
-    getParentRoute: () => MarketingRoute,
-  } as any)
 const MarketingBacklinkCheckerRoute =
   MarketingBacklinkCheckerRouteImport.update({
     id: '/backlink-checker',
@@ -288,11 +282,17 @@ const MarketingWebsiteTrafficCheckerRoute =
     path: '/website-traffic-checker',
     getParentRoute: () => MarketingRoute,
   } as any)
-const MarketingWhyAiseomeRoute = MarketingWhyAiseomeRouteImport.update({
-  id: '/why-aiseome',
-  path: '/why-aiseome',
+const MarketingWhyYourbrandRoute = MarketingWhyYourbrandRouteImport.update({
+  id: '/why-yourbrand',
+  path: '/why-yourbrand',
   getParentRoute: () => MarketingRoute,
 } as any)
+const MarketingYourbrandVsDataforseoRoute =
+  MarketingYourbrandVsDataforseoRouteImport.update({
+    id: '/yourbrand-vs-dataforseo',
+    path: '/yourbrand-vs-dataforseo',
+    getParentRoute: () => MarketingRoute,
+  } as any)
 const ApiBacklinkCheckRoute = ApiBacklinkCheckRouteImport.update({
   id: '/api/backlink-check',
   path: '/api/backlink-check',
@@ -710,7 +710,6 @@ export interface FileRoutesByFullPath {
   '/ahrefs-alternative': typeof MarketingAhrefsAlternativeRoute
   '/ahrefs-free-trial': typeof MarketingAhrefsFreeTrialRoute
   '/ahrefs-pricing': typeof MarketingAhrefsPricingRoute
-  '/aiseome-vs-dataforseo': typeof MarketingAiseomeVsDataforseoRoute
   '/backlink-checker': typeof MarketingBacklinkCheckerRoute
   '/competitor-analysis': typeof MarketingCompetitorAnalysisRoute
   '/competitor-keyword-finder': typeof MarketingCompetitorKeywordFinderRoute
@@ -730,7 +729,8 @@ export interface FileRoutesByFullPath {
   '/terms-and-conditions': typeof MarketingTermsAndConditionsRoute
   '/tools': typeof MarketingToolsRoute
   '/website-traffic-checker': typeof MarketingWebsiteTrafficCheckerRoute
-  '/why-aiseome': typeof MarketingWhyAiseomeRoute
+  '/why-yourbrand': typeof MarketingWhyYourbrandRoute
+  '/yourbrand-vs-dataforseo': typeof MarketingYourbrandVsDataforseoRoute
   '/api/backlink-check': typeof ApiBacklinkCheckRoute
   '/api/competitor-analysis': typeof ApiCompetitorAnalysisRoute
   '/api/competitor-keyword-finder': typeof ApiCompetitorKeywordFinderRoute
@@ -813,7 +813,6 @@ export interface FileRoutesByTo {
   '/ahrefs-alternative': typeof MarketingAhrefsAlternativeRoute
   '/ahrefs-free-trial': typeof MarketingAhrefsFreeTrialRoute
   '/ahrefs-pricing': typeof MarketingAhrefsPricingRoute
-  '/aiseome-vs-dataforseo': typeof MarketingAiseomeVsDataforseoRoute
   '/backlink-checker': typeof MarketingBacklinkCheckerRoute
   '/competitor-analysis': typeof MarketingCompetitorAnalysisRoute
   '/competitor-keyword-finder': typeof MarketingCompetitorKeywordFinderRoute
@@ -833,7 +832,8 @@ export interface FileRoutesByTo {
   '/terms-and-conditions': typeof MarketingTermsAndConditionsRoute
   '/tools': typeof MarketingToolsRoute
   '/website-traffic-checker': typeof MarketingWebsiteTrafficCheckerRoute
-  '/why-aiseome': typeof MarketingWhyAiseomeRoute
+  '/why-yourbrand': typeof MarketingWhyYourbrandRoute
+  '/yourbrand-vs-dataforseo': typeof MarketingYourbrandVsDataforseoRoute
   '/api/backlink-check': typeof ApiBacklinkCheckRoute
   '/api/competitor-analysis': typeof ApiCompetitorAnalysisRoute
   '/api/competitor-keyword-finder': typeof ApiCompetitorKeywordFinderRoute
@@ -919,7 +919,6 @@ export interface FileRoutesById {
   '/_marketing/ahrefs-alternative': typeof MarketingAhrefsAlternativeRoute
   '/_marketing/ahrefs-free-trial': typeof MarketingAhrefsFreeTrialRoute
   '/_marketing/ahrefs-pricing': typeof MarketingAhrefsPricingRoute
-  '/_marketing/aiseome-vs-dataforseo': typeof MarketingAiseomeVsDataforseoRoute
   '/_marketing/backlink-checker': typeof MarketingBacklinkCheckerRoute
   '/_marketing/competitor-analysis': typeof MarketingCompetitorAnalysisRoute
   '/_marketing/competitor-keyword-finder': typeof MarketingCompetitorKeywordFinderRoute
@@ -939,7 +938,8 @@ export interface FileRoutesById {
   '/_marketing/terms-and-conditions': typeof MarketingTermsAndConditionsRoute
   '/_marketing/tools': typeof MarketingToolsRoute
   '/_marketing/website-traffic-checker': typeof MarketingWebsiteTrafficCheckerRoute
-  '/_marketing/why-aiseome': typeof MarketingWhyAiseomeRoute
+  '/_marketing/why-yourbrand': typeof MarketingWhyYourbrandRoute
+  '/_marketing/yourbrand-vs-dataforseo': typeof MarketingYourbrandVsDataforseoRoute
   '/api/backlink-check': typeof ApiBacklinkCheckRoute
   '/api/competitor-analysis': typeof ApiCompetitorAnalysisRoute
   '/api/competitor-keyword-finder': typeof ApiCompetitorKeywordFinderRoute
@@ -1026,7 +1026,6 @@ export interface FileRouteTypes {
     | '/ahrefs-alternative'
     | '/ahrefs-free-trial'
     | '/ahrefs-pricing'
-    | '/aiseome-vs-dataforseo'
     | '/backlink-checker'
     | '/competitor-analysis'
     | '/competitor-keyword-finder'
@@ -1046,7 +1045,8 @@ export interface FileRouteTypes {
     | '/terms-and-conditions'
     | '/tools'
     | '/website-traffic-checker'
-    | '/why-aiseome'
+    | '/why-yourbrand'
+    | '/yourbrand-vs-dataforseo'
     | '/api/backlink-check'
     | '/api/competitor-analysis'
     | '/api/competitor-keyword-finder'
@@ -1129,7 +1129,6 @@ export interface FileRouteTypes {
     | '/ahrefs-alternative'
     | '/ahrefs-free-trial'
     | '/ahrefs-pricing'
-    | '/aiseome-vs-dataforseo'
     | '/backlink-checker'
     | '/competitor-analysis'
     | '/competitor-keyword-finder'
@@ -1149,7 +1148,8 @@ export interface FileRouteTypes {
     | '/terms-and-conditions'
     | '/tools'
     | '/website-traffic-checker'
-    | '/why-aiseome'
+    | '/why-yourbrand'
+    | '/yourbrand-vs-dataforseo'
     | '/api/backlink-check'
     | '/api/competitor-analysis'
     | '/api/competitor-keyword-finder'
@@ -1234,7 +1234,6 @@ export interface FileRouteTypes {
     | '/_marketing/ahrefs-alternative'
     | '/_marketing/ahrefs-free-trial'
     | '/_marketing/ahrefs-pricing'
-    | '/_marketing/aiseome-vs-dataforseo'
     | '/_marketing/backlink-checker'
     | '/_marketing/competitor-analysis'
     | '/_marketing/competitor-keyword-finder'
@@ -1254,7 +1253,8 @@ export interface FileRouteTypes {
     | '/_marketing/terms-and-conditions'
     | '/_marketing/tools'
     | '/_marketing/website-traffic-checker'
-    | '/_marketing/why-aiseome'
+    | '/_marketing/why-yourbrand'
+    | '/_marketing/yourbrand-vs-dataforseo'
     | '/api/backlink-check'
     | '/api/competitor-analysis'
     | '/api/competitor-keyword-finder'
@@ -1445,13 +1445,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketingAhrefsPricingRouteImport
       parentRoute: typeof MarketingRoute
     }
-    '/_marketing/aiseome-vs-dataforseo': {
-      id: '/_marketing/aiseome-vs-dataforseo'
-      path: '/aiseome-vs-dataforseo'
-      fullPath: '/aiseome-vs-dataforseo'
-      preLoaderRoute: typeof MarketingAiseomeVsDataforseoRouteImport
-      parentRoute: typeof MarketingRoute
-    }
     '/_marketing/backlink-checker': {
       id: '/_marketing/backlink-checker'
       path: '/backlink-checker'
@@ -1585,11 +1578,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketingWebsiteTrafficCheckerRouteImport
       parentRoute: typeof MarketingRoute
     }
-    '/_marketing/why-aiseome': {
-      id: '/_marketing/why-aiseome'
-      path: '/why-aiseome'
-      fullPath: '/why-aiseome'
-      preLoaderRoute: typeof MarketingWhyAiseomeRouteImport
+    '/_marketing/why-yourbrand': {
+      id: '/_marketing/why-yourbrand'
+      path: '/why-yourbrand'
+      fullPath: '/why-yourbrand'
+      preLoaderRoute: typeof MarketingWhyYourbrandRouteImport
+      parentRoute: typeof MarketingRoute
+    }
+    '/_marketing/yourbrand-vs-dataforseo': {
+      id: '/_marketing/yourbrand-vs-dataforseo'
+      path: '/yourbrand-vs-dataforseo'
+      fullPath: '/yourbrand-vs-dataforseo'
+      preLoaderRoute: typeof MarketingYourbrandVsDataforseoRouteImport
       parentRoute: typeof MarketingRoute
     }
     '/api/backlink-check': {
@@ -2112,7 +2112,6 @@ interface MarketingRouteChildren {
   MarketingAhrefsAlternativeRoute: typeof MarketingAhrefsAlternativeRoute
   MarketingAhrefsFreeTrialRoute: typeof MarketingAhrefsFreeTrialRoute
   MarketingAhrefsPricingRoute: typeof MarketingAhrefsPricingRoute
-  MarketingAiseomeVsDataforseoRoute: typeof MarketingAiseomeVsDataforseoRoute
   MarketingBacklinkCheckerRoute: typeof MarketingBacklinkCheckerRoute
   MarketingCompetitorAnalysisRoute: typeof MarketingCompetitorAnalysisRoute
   MarketingCompetitorKeywordFinderRoute: typeof MarketingCompetitorKeywordFinderRoute
@@ -2132,7 +2131,8 @@ interface MarketingRouteChildren {
   MarketingTermsAndConditionsRoute: typeof MarketingTermsAndConditionsRoute
   MarketingToolsRoute: typeof MarketingToolsRoute
   MarketingWebsiteTrafficCheckerRoute: typeof MarketingWebsiteTrafficCheckerRoute
-  MarketingWhyAiseomeRoute: typeof MarketingWhyAiseomeRoute
+  MarketingWhyYourbrandRoute: typeof MarketingWhyYourbrandRoute
+  MarketingYourbrandVsDataforseoRoute: typeof MarketingYourbrandVsDataforseoRoute
   MarketingIndexRoute: typeof MarketingIndexRoute
   MarketingFeaturesAiBrandVisibilityRoute: typeof MarketingFeaturesAiBrandVisibilityRoute
   MarketingFeaturesAiSearchPromptsRoute: typeof MarketingFeaturesAiSearchPromptsRoute
@@ -2187,7 +2187,6 @@ const MarketingRouteChildren: MarketingRouteChildren = {
   MarketingAhrefsAlternativeRoute: MarketingAhrefsAlternativeRoute,
   MarketingAhrefsFreeTrialRoute: MarketingAhrefsFreeTrialRoute,
   MarketingAhrefsPricingRoute: MarketingAhrefsPricingRoute,
-  MarketingAiseomeVsDataforseoRoute: MarketingAiseomeVsDataforseoRoute,
   MarketingBacklinkCheckerRoute: MarketingBacklinkCheckerRoute,
   MarketingCompetitorAnalysisRoute: MarketingCompetitorAnalysisRoute,
   MarketingCompetitorKeywordFinderRoute: MarketingCompetitorKeywordFinderRoute,
@@ -2207,7 +2206,8 @@ const MarketingRouteChildren: MarketingRouteChildren = {
   MarketingTermsAndConditionsRoute: MarketingTermsAndConditionsRoute,
   MarketingToolsRoute: MarketingToolsRoute,
   MarketingWebsiteTrafficCheckerRoute: MarketingWebsiteTrafficCheckerRoute,
-  MarketingWhyAiseomeRoute: MarketingWhyAiseomeRoute,
+  MarketingWhyYourbrandRoute: MarketingWhyYourbrandRoute,
+  MarketingYourbrandVsDataforseoRoute: MarketingYourbrandVsDataforseoRoute,
   MarketingIndexRoute: MarketingIndexRoute,
   MarketingFeaturesAiBrandVisibilityRoute:
     MarketingFeaturesAiBrandVisibilityRoute,

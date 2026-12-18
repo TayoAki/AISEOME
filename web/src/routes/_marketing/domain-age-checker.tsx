@@ -13,7 +13,7 @@ export const Route = createFileRoute("/_marketing/domain-age-checker")({
       description:
         "Free domain age checker tool. See how old a website is: registration date, age, expiry and registrar for up to 10 domain names at once. No signup.",
       path: TOOL.path,
-      titleSuffix: "AISEOME",
+      titleSuffix: "YourBrand",
     }),
   component: DomainAgeCheckerPage,
 });
@@ -107,7 +107,7 @@ function DomainAgeCheckerPage() {
       faqs={FAQS}
       cta={{
         heading: "Check the domain's rankings and links",
-        body: "Look up the domain's ranking keywords and backlinks in AISEOME. Start with free trial credits.",
+        body: "Look up the domain's ranking keywords and backlinks in YourBrand. Start with free trial credits.",
         featureLabel: "Learn about Domain Overview",
       }}
     >

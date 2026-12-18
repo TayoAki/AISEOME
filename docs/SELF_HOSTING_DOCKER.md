@@ -1,6 +1,6 @@
 # Docker Self-Hosting
 
-Run AISEOME on your own server or computer with Docker Compose. The image is prebuilt (`ghcr.io/tayoaki/aiseome-standalone`), so AISEOME is ready a few seconds after it starts. You sign in with email and password accounts: the first visitor creates the administrator's account and teammates join from invitation links. You pay DataForSEO, OpenRouter and any rendering provider directly.
+Run YourBrand on your own server or computer with Docker Compose. The image is prebuilt (`ghcr.io/tayoaki/aiseome-standalone`), so YourBrand is ready a few seconds after it starts. You sign in with email and password accounts: the first visitor creates the administrator's account and teammates join from invitation links. You pay DataForSEO, OpenRouter and any rendering provider directly.
 
 Already running the older single-container image (`ghcr.io/tayoaki/aiseome`)? It keeps getting updates. When you are ready, [move to this setup](#move-from-the-old-docker-image); your data comes with you.
 
@@ -10,12 +10,12 @@ You need Docker Engine or Docker Desktop with Compose, at least 4 GiB of memory 
 
 ```sh
 git clone https://github.com/TayoAki/AISEOME.git
-cd aiseome
+cd yourbrand
 export COMPOSE_FILE=deploy/standalone/compose.yaml
 cp deploy/standalone/.env.example deploy/standalone/.env
 ```
 
-In `deploy/standalone/.env`, set `STORAGE_SECRET_KEY` to a unique random value (for example the output of `openssl rand -hex 32`) and `DATAFORSEO_API_KEY` to your key. Leave `BETTER_AUTH_URL=http://localhost:3001` for use on this machine. Then start AISEOME:
+In `deploy/standalone/.env`, set `STORAGE_SECRET_KEY` to a unique random value (for example the output of `openssl rand -hex 32`) and `DATAFORSEO_API_KEY` to your key. Leave `BETTER_AUTH_URL=http://localhost:3001` for use on this machine. Then start YourBrand:
 
 ```sh
 docker compose pull
@@ -23,7 +23,7 @@ docker compose up -d
 docker compose logs -f init
 ```
 
-Wait for `AISEOME initialized and ready.`, open <http://localhost:3001> and create the administrator's account. Registration closes once that account exists, so create it before you put the installation on the internet.
+Wait for `YourBrand initialized and ready.`, open <http://localhost:3001> and create the administrator's account. Registration closes once that account exists, so create it before you put the installation on the internet.
 
 ### Coolify, Portainer and Dokploy
 
@@ -45,7 +45,7 @@ unset password
 
 ### Without sign-in (advanced)
 
-`AUTH_MODE=local_noauth` runs AISEOME without sign-in, as one admin user. Use it only where the network already controls who can reach the app, for example on a private network, behind Tailscale or behind your own authenticating proxy. To switch an existing installation to accounts later, set `AUTH_MODE=password`, run `docker compose up -d --force-recreate init web crawl-gateway`, and give the admin an email and password. Existing projects stay in place.
+`AUTH_MODE=local_noauth` runs YourBrand without sign-in, as one admin user. Use it only where the network already controls who can reach the app, for example on a private network, behind Tailscale or behind your own authenticating proxy. To switch an existing installation to accounts later, set `AUTH_MODE=password`, run `docker compose up -d --force-recreate init web crawl-gateway`, and give the admin an email and password. Existing projects stay in place.
 
 ```sh
 pnpm standalone:admin claim-legacy-user local-admin you@example.com delegated-local-admin
@@ -73,15 +73,15 @@ docker compose up -d --force-recreate init web crawl-gateway
 
 For Google, register your own OAuth application with these redirect URLs under your public address: `/api/gsc/oauth/callback` for Search Console and `/api/ga4/oauth/callback` for Analytics. See [`SELF_HOSTING_GOOGLE_SEARCH_CONSOLE.md`](./SELF_HOSTING_GOOGLE_SEARCH_CONSOLE.md). Signing in with Google is not offered; accounts use email and password.
 
-MCP clients connect to `/mcp` and sign in with your AISEOME account, or use an API key from Settings. Clients that register with a metadata URL (CIMD) are not supported; use dynamic client registration or an API key.
+MCP clients connect to `/mcp` and sign in with your YourBrand account, or use an API key from Settings. Clients that register with a metadata URL (CIMD) are not supported; use dynamic client registration or an API key.
 
 ## Scheduled site audits
 
 Open **Site Audit → Configure schedule** to run a crawl weekly or on the last day of each month. The default is **Manual**. Saving sets the next run. **Start audit** and **Run again** leave the schedule unchanged.
 
-Keep the stack running. AISEOME checks for due audits every five minutes. If the stack was offline or another audit is running, AISEOME catches up once. Check the next time shown in Site Audit after daylight saving changes.
+Keep the stack running. YourBrand checks for due audits every five minutes. If the stack was offline or another audit is running, YourBrand catches up once. Check the next time shown in Site Audit after daylight saving changes.
 
-Each audit can crawl up to 10,000 pages, including with JavaScript rendering. Schedules start at 50 pages with both paid options off. Rendering requires `CONTEXT_API_KEY`. Lighthouse needs DataForSEO access and can run up to 20 checks per audit. You pay providers directly. AISEOME skips a run if a required provider is missing.
+Each audit can crawl up to 10,000 pages, including with JavaScript rendering. Schedules start at 50 pages with both paid options off. Rendering requires `CONTEXT_API_KEY`. Lighthouse needs DataForSEO access and can run up to 20 checks per audit. You pay providers directly. YourBrand skips a run if a required provider is missing.
 
 Self-hosted installs have no cumulative audit limit. Reports use disk space until you delete them. Switching to **Manual** stops future runs and leaves reports and running audits alone. Delete a running audit to stop it.
 
@@ -133,10 +133,10 @@ The `config` volume holds the secrets generated at the first start. Keep it in y
 
 ## Move from the old Docker image
 
-The older image (`ghcr.io/tayoaki/aiseome`) keeps its data in a volume named `aiseome_data`, in a format this setup cannot read directly. A one-time `migrate` service copies it over. It carries projects, saved keywords, rank trackers and their history, audits and reports. It leaves behind chat history, Google connections, sessions, API keys, MCP connections, provider caches and work that is still running.
+The older image (`ghcr.io/tayoaki/aiseome`) keeps its data in a volume named `yourbrand_data`, in a format this setup cannot read directly. A one-time `migrate` service copies it over. It carries projects, saved keywords, rank trackers and their history, audits and reports. It leaves behind chat history, Google connections, sessions, API keys, MCP connections, provider caches and work that is still running.
 
 1. Update the old installation and start it once (`docker compose pull && docker compose up -d` in its directory). Let running audits and rank checks finish.
-2. Stop it with `docker compose down`. The data volume stays; find its name with `docker volume ls`. For a checkout in a directory called `aiseome` it is `aiseome_aiseome_data`.
+2. Stop it with `docker compose down`. The data volume stays; find its name with `docker volume ls`. For a checkout in a directory called `yourbrand` it is `yourbrand_yourbrand_data`.
 3. Update the checkout (`git pull`), then prepare `deploy/standalone/.env` as in [Install](#install), but do not start it yet. Set `LEGACY_VOLUME` to the volume name. Set `AUTH_MODE=local_noauth` to keep working without sign-in, or leave `AUTH_MODE=password` to switch to accounts.
 4. Start it with the migration file added:
 
@@ -159,7 +159,7 @@ When the old volume is on another machine, run `node scripts/celld/export-legacy
 To hand the move to a coding agent, give it this:
 
 ```text
-Move my AISEOME Docker installation from the old image (ghcr.io/tayoaki/aiseome) to the new Docker setup, following "Move from the old Docker image" in docs/SELF_HOSTING_DOCKER.md of this checkout. Update the old installation first and let its running work finish, stop it, find its data volume, prepare deploy/standalone/.env (keep AUTH_MODE=local_noauth unless I say otherwise), run the migration, and then tell me what was not migrated and what I need to reconnect. Do not delete the old volume.
+Move my YourBrand Docker installation from the old image (ghcr.io/tayoaki/aiseome) to the new Docker setup, following "Move from the old Docker image" in docs/SELF_HOSTING_DOCKER.md of this checkout. Update the old installation first and let its running work finish, stop it, find its data volume, prepare deploy/standalone/.env (keep AUTH_MODE=local_noauth unless I say otherwise), run the migration, and then tell me what was not migrated and what I need to reconnect. Do not delete the old volume.
 ```
 
 ## Troubleshooting
@@ -176,6 +176,6 @@ The runtime needs a kernel with 4 KiB memory pages. A Raspberry Pi 5's default k
 
 ## How it works
 
-AISEOME is written for Cloudflare Workers. In Docker it runs on [celld](https://github.com/denoland/celld), an open-source runtime for Workers code, which provides the same database, storage, background workflows and scheduled jobs on your own machine. [RustFS](https://github.com/rustfs/rustfs) stores that state, Nginx serves the app, and a small crawl gateway keeps site crawls away from private network addresses. `init` runs once at each start: it generates secrets on the first run, loads the app and applies database migrations.
+YourBrand is written for Cloudflare Workers. In Docker it runs on [celld](https://github.com/denoland/celld), an open-source runtime for Workers code, which provides the same database, storage, background workflows and scheduled jobs on your own machine. [RustFS](https://github.com/rustfs/rustfs) stores that state, Nginx serves the app, and a small crawl gateway keeps site crawls away from private network addresses. `init` runs once at each start: it generates secrets on the first run, loads the app and applies database migrations.
 
 The runtime container is limited to 2 GiB of memory, and the whole stack typically uses 1 to 2 GiB. Adjust `mem_limit` in `deploy/standalone/compose.yaml` if you need to.

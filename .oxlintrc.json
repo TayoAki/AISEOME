@@ -51,7 +51,7 @@
     "eslint/max-depth": ["error", 4],
     "eslint/max-params": ["error", 5],
     "import/no-cycle": "error",
-    "aiseome/database-imports": "error"
+    "yourbrand/database-imports": "error"
   },
   "overrides": [
     {
@@ -64,7 +64,7 @@
         "src/types/**/*.ts",
         "src/types/**/*.tsx"
       ],
-      "rules": { "aiseome/client-imports": "error" }
+      "rules": { "yourbrand/client-imports": "error" }
     },
     {
       "files": [
@@ -74,7 +74,7 @@
         "src/routes/**/*.tsx"
       ],
       "rules": {
-        "aiseome/project-query-key": "error",
+        "yourbrand/project-query-key": "error",
         "react/jsx-no-target-blank": "error",
         "react/rules-of-hooks": "error"
       }
@@ -82,11 +82,11 @@
     {
       "files": ["src/**/*.ts", "src/**/*.tsx"],
       "rules": {
-        "aiseome/billing-imports": "error",
-        "aiseome/no-direct-batch": "error",
-        "aiseome/batch-transaction": "error",
-        "aiseome/server-context": "error",
-        "aiseome/no-raw-registration": "error"
+        "yourbrand/billing-imports": "error",
+        "yourbrand/no-direct-batch": "error",
+        "yourbrand/batch-transaction": "error",
+        "yourbrand/server-context": "error",
+        "yourbrand/no-raw-registration": "error"
       }
     },
     {
@@ -95,17 +95,17 @@
         "src/server/lib/provider-access.ts",
         "src/server/billing/autumn.ts"
       ],
-      "rules": { "aiseome/billing-imports": "off" }
+      "rules": { "yourbrand/billing-imports": "off" }
     },
     {
       "files": ["src/db/runBatch.ts"],
-      "rules": { "aiseome/no-direct-batch": "off" }
+      "rules": { "yourbrand/no-direct-batch": "off" }
     },
     {
       "files": ["src/server/workflows/**/*.ts"],
       "rules": {
-        "aiseome/no-raw-step": "error",
-        "aiseome/yielding-step": "error"
+        "yourbrand/no-raw-step": "error",
+        "yourbrand/yielding-step": "error"
       }
     },
     {
@@ -113,21 +113,21 @@
         "src/server/workflows/pgStep.ts",
         "src/server/workflows/yieldingStep.ts"
       ],
-      "rules": { "aiseome/no-raw-step": "off" }
+      "rules": { "yourbrand/no-raw-step": "off" }
     },
     {
       "files": ["src/**/*.test.ts", "src/**/*.test.tsx"],
       "plugins": ["typescript", "import", "react", "unicorn", "oxc", "vitest"],
       "rules": {
-        "aiseome/client-imports": "off",
-        "aiseome/billing-imports": "off",
-        "aiseome/no-direct-batch": "off",
-        "aiseome/batch-transaction": "off",
-        "aiseome/no-raw-step": "off",
-        "aiseome/no-raw-registration": "off",
-        "aiseome/project-query-key": "off",
-        "aiseome/server-context": "off",
-        "aiseome/yielding-step": "off",
+        "yourbrand/client-imports": "off",
+        "yourbrand/billing-imports": "off",
+        "yourbrand/no-direct-batch": "off",
+        "yourbrand/batch-transaction": "off",
+        "yourbrand/no-raw-step": "off",
+        "yourbrand/no-raw-registration": "off",
+        "yourbrand/project-query-key": "off",
+        "yourbrand/server-context": "off",
+        "yourbrand/yielding-step": "off",
         "vitest/no-focused-tests": "error",
         "vitest/no-disabled-tests": "error",
         "vitest/no-identical-title": "error",
@@ -140,7 +140,7 @@
     {
       "files": ["src/db/**", "src/lib/auth.ts", "scripts/check-db-schema.ts"],
       "rules": {
-        "aiseome/database-imports": "off"
+        "yourbrand/database-imports": "off"
       }
     }
   ]

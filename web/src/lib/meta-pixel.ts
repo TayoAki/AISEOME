@@ -1,4 +1,4 @@
-// Meta standard events sent from aiseome.com. The app's signup, setup, checkout
+// Meta standard events sent from yourbrand.example. The app's signup, setup, checkout
 // and subscription events go to the Conversions API
 // (src/server/referrals/meta.ts).
 

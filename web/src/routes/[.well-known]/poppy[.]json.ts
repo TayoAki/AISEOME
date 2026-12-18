@@ -5,16 +5,16 @@ import {
   POPPY_WELL_KNOWN_PATH,
 } from "../../../../src/shared/poppy";
 
-const MARKETING_DOMAIN = "aiseome.com";
+const MARKETING_DOMAIN = "yourbrand.example";
 const MARKETING_ORIGIN = `https://${MARKETING_DOMAIN}`;
 const POPPY_DOCUMENT = buildPoppyDocument({
   domain: MARKETING_DOMAIN,
   logoUri: `${MARKETING_ORIGIN}/android-chrome-512x512.png`,
-  mcpUrl: "https://app.aiseome.com/mcp",
+  mcpUrl: "https://app.yourbrand.example/mcp",
 });
 
 function handleRequest(request: Request) {
-  if (new URL(request.url).hostname.toLowerCase() === "www.aiseome.com") {
+  if (new URL(request.url).hostname.toLowerCase() === "www.yourbrand.example") {
     return Response.redirect(
       `${MARKETING_ORIGIN}${POPPY_WELL_KNOWN_PATH}`,
       308,

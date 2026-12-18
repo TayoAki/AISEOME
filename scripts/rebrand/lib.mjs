@@ -26,6 +26,7 @@ export const CONFIG_FILE = "brand.config.json";
 export const APPLIED_FILE = "scripts/rebrand/applied.json";
 export const REMOVE_FILE = "scripts/rebrand/remove.txt";
 
+// Never rewritten.
 const EXCLUDED_FILES = new Set([
   CONFIG_FILE,
   APPLIED_FILE,
@@ -33,11 +34,13 @@ const EXCLUDED_FILES = new Set([
   "scripts/rebrand/apply.mjs",
   "scripts/rebrand/lib.mjs",
   "scripts/rebrand/merge-upstream.mjs",
-  "CREDITS.md",
-  "docs/REBRAND.md",
+  "docs/maintainers/rebrand.md",
   "pnpm-lock.yaml",
   "web/pnpm-lock.yaml",
 ]);
+// Name upstream on purpose (attribution): they follow a change of this
+// brand, but their upstream references stay as written.
+const KEEP_UPSTREAM_FILES = new Set(["CREDITS.md"]);
 const KEEP_LINE = /rebrand:keep|github\.repository\s*==/;
 const UPSTREAM_TOKENS =
   /OpenSEO|Open SEO|OPEN_?SEO|openseo|open-seo|open_seo|bensenescu|Ben Senescu|discord\.gg\/c9uGs3cFXr|analytics\.everyapp\.team|Every App, Inc|sfseo\.dev|plugin_asdk_app_6abddd2c|QEZZWxoLl4/;
@@ -76,14 +79,19 @@ const envPrefix = (b) => b.slug.toUpperCase().replaceAll("-", "_");
 const underscoreSlug = (b) => b.slug.replaceAll("-", "_");
 const escapeDots = (s) => s.replaceAll(".", "\\.");
 
+// Stand-ins that keep the repository, image and registry names out of the
+// name and slug rules: the repository keeps its name when the brand changes.
+const hold = (key) => `\u0000${key}\u0000`;
+const HELD = ["containerImage", "mcpRegistryName", "githubRepo"];
+
 // Upstream strings to this brand. Longer, more specific strings come first.
-export function upstreamRules(b) {
+function upstreamRules(b) {
   const env = envPrefix(b);
   return [
-    ["ghcr.io/every-app/open-seo", b.containerImage],
-    ["com.everyapp/openseo", b.mcpRegistryName],
-    ["every-app/open-seo", b.githubRepo],
-    ["bensenescu/open-seo", b.githubRepo],
+    ["ghcr.io/every-app/open-seo", hold("containerImage")],
+    ["com.everyapp/openseo", hold("mcpRegistryName")],
+    ["every-app/open-seo", hold("githubRepo")],
+    ["bensenescu/open-seo", hold("githubRepo")],
     ...UPSTREAM_TRACKING_IDS.map((id) => [id, ""]),
     // Upstream's own listings and examples, which would send customers to
     // upstream's service. They point at this brand's docs instead.
@@ -121,12 +129,9 @@ export function upstreamRules(b) {
 }
 
 // The brand applied last to the new one, for a change of name or domain.
-export function renameRules(prev, b) {
+function renameRules(prev, b) {
   if (!prev) return [];
   const pairs = [
-    [prev.containerImage, b.containerImage],
-    [prev.mcpRegistryName, b.mcpRegistryName],
-    [prev.githubRepo, b.githubRepo],
     [escapeDots(prev.domain), escapeDots(b.domain)],
     [prev.domain, b.domain],
     [`${envPrefix(prev)}_`, `${envPrefix(b)}_`],
@@ -136,6 +141,49 @@ export function renameRules(prev, b) {
     [prev.slug, b.slug],
   ];
   return pairs.filter(([from, to]) => from !== to);
+}
+
+/**
+ * `full` turns upstream text, or text with the previous brand, into this
+ * brand. `renameOnly` changes the previous brand and leaves upstream's names
+ * alone, for attribution.
+ */
+export function brandRules(b, prev = null) {
+  const holdRules = [prev, b]
+    .filter(Boolean)
+    .flatMap((brand) => HELD.map((key) => [brand[key], hold(key)]));
+  const releaseRules = HELD.map((key) => [hold(key), b[key]]);
+  const rename = renameRules(prev, b);
+  const article = articleRule(b.name);
+  return {
+    full: [
+      ...holdRules,
+      ...upstreamRules(b),
+      ...rename,
+      article,
+      ...releaseRules,
+    ],
+    renameOnly: [...holdRules, ...rename, article, ...releaseRules],
+  };
+}
+
+// "an OpenSEO" must become "a YourBrand": pick the article from the name's
+// first letter (a vowel letter takes "an"). Names that break that guess,
+// such as "Hourly" or "SEOkit" read "ess-ee-oh", need a manual pass.
+function articleRule(name) {
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const article = /^[aeiou]/i.test(name) ? "an" : "a";
+  return [
+    new RegExp(`\\b([Aa])n? ${escaped}\\b`, "g"),
+    (_match, a) =>
+      `${a === "A" ? article[0].toUpperCase() + article.slice(1) : article} ${name}`,
+  ];
+}
+
+function containsRule(text, from) {
+  return typeof from === "string"
+    ? text.includes(from)
+    : text.search(from) !== -1;
 }
 
 export function applyRules(text, rules) {
@@ -166,11 +214,17 @@ export function readText(file) {
   return buffer.toString("utf8");
 }
 
-export function rewriteText(text, rules) {
-  if (!rules.some(([from]) => text.includes(from))) return text;
+export function rewriteText(file, text, ruleset) {
+  const keepFile = KEEP_UPSTREAM_FILES.has(file);
+  if (!ruleset.full.some(([from]) => containsRule(text, from))) return text;
   return text
     .split("\n")
-    .map((line) => (KEEP_LINE.test(line) ? line : applyRules(line, rules)))
+    .map((line) =>
+      applyRules(
+        line,
+        keepFile || KEEP_LINE.test(line) ? ruleset.renameOnly : ruleset.full,
+      ),
+    )
     .join("\n");
 }
 
@@ -190,6 +244,7 @@ function removeUpstreamOnlyFiles() {
 }
 
 function renamePaths(rules) {
+  // Paths never hold the repository name, so `full` is enough here.
   const tracked = new Set(listFiles({ includeUntracked: false }));
   let count = 0;
   for (const file of listFiles({ includeUntracked: true })) {
@@ -242,7 +297,8 @@ function isSymlink(file) {
 export function applyBrand() {
   const brand = readBrand(CONFIG_FILE);
   const prev = existsSync(APPLIED_FILE) ? readBrand(APPLIED_FILE) : null;
-  const rules = [...upstreamRules(brand), ...renameRules(prev, brand)];
+  const ruleset = brandRules(brand, prev);
+  const rules = ruleset.full;
 
   const removed = removeUpstreamOnlyFiles();
 
@@ -251,7 +307,7 @@ export function applyBrand() {
     if (isExcluded(file)) continue;
     const text = readText(file);
     if (text === null) continue;
-    const next = rewriteText(text, rules);
+    const next = rewriteText(file, text, ruleset);
     if (next !== text) {
       writeFileSync(file, next);
       changed.push(file);
@@ -290,7 +346,7 @@ function formatWithPrettier(files) {
 export function check() {
   const hits = [];
   for (const file of listFiles({ includeUntracked: true })) {
-    if (isExcluded(file)) continue;
+    if (isExcluded(file) || KEEP_UPSTREAM_FILES.has(file)) continue;
     if (UPSTREAM_TOKENS.test(file)) hits.push(`${file} (path)`);
     const text = readText(file);
     if (text === null) continue;

@@ -1,23 +1,23 @@
 ---
-title: "Set up AISEOME MCP"
-description: "Connect AISEOME MCP to ChatGPT, Claude, Codex, and other AI clients."
+title: "Set up YourBrand MCP"
+description: "Connect YourBrand MCP to ChatGPT, Claude, Codex, and other AI clients."
 ---
 
-AISEOME MCP lets compatible AI clients call AISEOME tools for keyword research, SERP inspection, local business research, competitive search intelligence, domain research, backlink overview, saved keywords, rank tracking, shared project context, and Google Search Console performance and URL inspection.
+YourBrand MCP lets compatible AI clients call YourBrand tools for keyword research, SERP inspection, local business research, competitive search intelligence, domain research, backlink overview, saved keywords, rank tracking, shared project context, and Google Search Console performance and URL inspection.
 
-In ChatGPT or Claude, add AISEOME from their directories:
+In ChatGPT or Claude, add YourBrand from their directories:
 
 <AddToAgentButtons />
 
 For other clients, the hosted MCP server URL is:
 
 ```txt
-https://app.aiseome.com/mcp
+https://app.yourbrand.example/mcp
 ```
 
-The first connection sends you through AISEOME login. After authorization, your MCP client can call AISEOME tools with the project context and account scopes you approved. For headless environments and CI, [connect with an API key](#connect-with-an-api-key) instead.
+The first connection sends you through YourBrand login. After authorization, your MCP client can call YourBrand tools with the project context and account scopes you approved. For headless environments and CI, [connect with an API key](#connect-with-an-api-key) instead.
 
-For the most current setup UI and a copyable endpoint, open [Agent setup in AISEOME](https://app.aiseome.com/ai).
+For the most current setup UI and a copyable endpoint, open [Agent setup in YourBrand](https://app.yourbrand.example/ai).
 
 For setup prompts, plugin commands, and skill updates, see [Agent setup](/docs/agent-setup).
 
@@ -27,7 +27,7 @@ No account yet? Try the [free SEO tools](/tools).
 
 | Client | How to connect |
 | --- | --- |
-| ChatGPT on the web or desktop | [ChatGPT guide](/docs/chatgpt): the AISEOME plugin, or a custom connection |
+| ChatGPT on the web or desktop | [ChatGPT guide](/docs/chatgpt): the YourBrand plugin, or a custom connection |
 | Claude on the web, desktop or mobile, Claude Code, Claude Cowork | [Claude guide](/docs/claude-code-plugin): the connector, the plugin, or a custom connector |
 | Codex in the ChatGPT desktop app or the CLI | [Codex guide](/docs/codex-plugin): the plugin, or MCP only |
 | Cursor | [Below](#cursor) |
@@ -43,25 +43,25 @@ No account yet? Try the [free SEO tools](/tools).
 ```json
 {
   "mcpServers": {
-    "aiseome": {
-      "url": "https://app.aiseome.com/mcp"
+    "yourbrand": {
+      "url": "https://app.yourbrand.example/mcp"
     }
   }
 }
 ```
 
-4. Approve the AISEOME login when prompted.
+4. Approve the YourBrand login when prompted.
 
 ## Connect with an API key
 
 Use an API key in headless environments, CI, or clients where OAuth is inconvenient. API keys are personal: anything an agent does with your key acts as you in the workspace that was active when you created it.
 
-In the [AISEOME app](https://app.aiseome.com/settings), open **Settings -> API keys**, create a key, and copy it when it appears. It won't be shown again.
+In the [YourBrand app](https://app.yourbrand.example/settings), open **Settings -> API keys**, create a key, and copy it when it appears. It won't be shown again.
 
 For Claude Code, run:
 
 ```bash
-claude mcp add --transport http --scope user aiseome https://app.aiseome.com/mcp --header "Authorization: Bearer oseo_YOUR_KEY"
+claude mcp add --transport http --scope user yourbrand https://app.yourbrand.example/mcp --header "Authorization: Bearer oseo_YOUR_KEY"
 ```
 
 For Cursor, add `headers` to the server entry in `mcp.json`:
@@ -69,8 +69,8 @@ For Cursor, add `headers` to the server entry in `mcp.json`:
 ```json
 {
   "mcpServers": {
-    "aiseome": {
-      "url": "https://app.aiseome.com/mcp",
+    "yourbrand": {
+      "url": "https://app.yourbrand.example/mcp",
       "headers": {
         "Authorization": "Bearer oseo_YOUR_KEY"
       }
@@ -82,25 +82,25 @@ For Cursor, add `headers` to the server entry in `mcp.json`:
 For Codex CLI, put the key in an environment variable and reference it:
 
 ```bash
-export AISEOME_API_KEY=oseo_YOUR_KEY
-codex mcp add aiseome --url https://app.aiseome.com/mcp --bearer-token-env-var AISEOME_API_KEY
+export YOURBRAND_API_KEY=oseo_YOUR_KEY
+codex mcp add yourbrand --url https://app.yourbrand.example/mcp --bearer-token-env-var YOURBRAND_API_KEY
 ```
 
 Any other client that supports custom HTTP headers can send `Authorization: Bearer oseo_YOUR_KEY` or `x-api-key: oseo_YOUR_KEY`.
 
 ## Workspaces and revoking access
 
-An OAuth connection or API key is tied to the workspace that was active when you authorized or created it. To use AISEOME in another workspace, connect again and pick that workspace on the authorization page, or switch to it in the app before creating a key. To disconnect an agent, open [Settings](https://app.aiseome.com/settings) and choose **Disconnect** under **Connected agents**. To revoke a key, choose **Revoke key** under **API keys**. A disconnected agent has to sign in again before it can call AISEOME.
+An OAuth connection or API key is tied to the workspace that was active when you authorized or created it. To use YourBrand in another workspace, connect again and pick that workspace on the authorization page, or switch to it in the app before creating a key. To disconnect an agent, open [Settings](https://app.yourbrand.example/settings) and choose **Disconnect** under **Connected agents**. To revoke a key, choose **Revoke key** under **API keys**. A disconnected agent has to sign in again before it can call YourBrand.
 
 ## Available tools
 
-See [AISEOME MCP tools](/docs/mcp-tools) for everything your agent can do through AISEOME MCP, and which tools use credits.
+See [YourBrand MCP tools](/docs/mcp-tools) for everything your agent can do through YourBrand MCP, and which tools use credits.
 
 ## What to do after setup
 
 See the [AI Visibility guide](/docs/ai-visibility) for supported engines, research coverage, and costs.
 
-Once AISEOME MCP is connected, [set up AISEOME Agent Skills](/docs/skills/setup). MCP gives your agent access to AISEOME data. Skills are separate `SKILL.md` files that tell your agent how to use that data for specific SEO jobs.
+Once YourBrand MCP is connected, [set up YourBrand Agent Skills](/docs/skills/setup). MCP gives your agent access to YourBrand data. Skills are separate `SKILL.md` files that tell your agent how to use that data for specific SEO jobs.
 
 Start with one focused workflow instead of asking your agent to "do SEO" broadly.
 
@@ -116,10 +116,10 @@ Start with one focused workflow instead of asking your agent to "do SEO" broadly
 
 ## Troubleshooting
 
-If your client cannot connect, check that the server URL is exactly `https://app.aiseome.com/mcp`.
+If your client cannot connect, check that the server URL is exactly `https://app.yourbrand.example/mcp`.
 
-If authorization fails, disconnect the AISEOME server in your client, add it again, and repeat the login flow.
+If authorization fails, disconnect the YourBrand server in your client, add it again, and repeat the login flow.
 
-If your agent cannot find a project, ask it to list AISEOME projects first and use the returned project ID in later tool calls.
+If your agent cannot find a project, ask it to list YourBrand projects first and use the returned project ID in later tool calls.
 
 For client-specific errors, see the troubleshooting sections for [ChatGPT](/docs/chatgpt#troubleshooting), [Claude](/docs/claude-code-plugin#troubleshooting) and [Codex](/docs/codex-plugin#troubleshooting).

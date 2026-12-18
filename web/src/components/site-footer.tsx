@@ -14,7 +14,7 @@ export function SiteFooter({ className }: { className?: string }) {
   return (
     <div className={className}>
       <Link to="/" className="text-sm font-semibold text-neutral-900">
-        AISEOME
+        YourBrand
       </Link>
 
       <div className="mt-6 grid grid-cols-2 gap-8 md:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]">
@@ -34,7 +34,7 @@ export function SiteFooter({ className }: { className?: string }) {
           <div>
             <p className="font-semibold text-neutral-900">AI agents</p>
             <div className="mt-2 flex flex-col gap-1.5">
-              <Link to="/features/mcp">AISEOME MCP</Link>
+              <Link to="/features/mcp">YourBrand MCP</Link>
               <Link to="/google-search-console-mcp">
                 Google Search Console MCP
               </Link>
@@ -45,7 +45,7 @@ export function SiteFooter({ className }: { className?: string }) {
           <div>
             <p className="font-semibold text-neutral-900">Compare</p>
             <div className="mt-2 flex flex-col gap-1.5">
-              <Link to="/aiseome-vs-dataforseo">AISEOME vs DataForSEO</Link>
+              <Link to="/yourbrand-vs-dataforseo">YourBrand vs DataForSEO</Link>
               <Link to="/semrush-alternative">Semrush alternative</Link>
               <Link to="/semrush-pricing">Semrush pricing</Link>
               <Link to="/ahrefs-alternative">Ahrefs alternative</Link>
@@ -84,7 +84,7 @@ export function SiteFooter({ className }: { className?: string }) {
         <div>
           <p className="font-semibold text-neutral-900">Company</p>
           <div className="mt-2 flex flex-col gap-1.5">
-            <Link to="/why-aiseome">Why AISEOME</Link>
+            <Link to="/why-yourbrand">Why YourBrand</Link>
             <Link to="/support">Support</Link>
             <Link to="/pricing">Pricing</Link>
             <a

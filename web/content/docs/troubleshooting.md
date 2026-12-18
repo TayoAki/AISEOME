@@ -13,7 +13,7 @@ description: "Where to find fixes for connection, sign-in, site audit, rank trac
 ## Site audits
 
 - [When an audit looks wrong](/docs/site-audits#when-an-audit-looks-wrong): blocked, rate-limited or partial crawls, and audits that find no issues.
-- [AISEOME-Audit crawler](/docs/crawler): how the crawler identifies itself, and how to allow it through robots.txt or a firewall.
+- [YourBrand-Audit crawler](/docs/crawler): how the crawler identifies itself, and how to allow it through robots.txt or a firewall.
 
 ## Rank tracking
 
@@ -35,4 +35,4 @@ description: "Where to find fixes for connection, sign-in, site audit, rank trac
 
 ## Still stuck?
 
-Email [support@aiseome.com](mailto:support@aiseome.com) with what you tried, the step that failed, and the error message. Don't include passwords, API keys, or sign-in codes.
+Email [support@yourbrand.example](mailto:support@yourbrand.example) with what you tried, the step that failed, and the error message. Don't include passwords, API keys, or sign-in codes.

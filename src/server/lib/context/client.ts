@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { MAX_HTML_BYTES, readTextUpTo } from "@/server/lib/audit/html-response";
 
-// Every call AISEOME makes to Context.dev goes through this module: audit
+// Every call YourBrand makes to Context.dev goes through this module: audit
 // rendering (audit/rendered-page.ts) and the web research tools
 // (web-research.ts).
 

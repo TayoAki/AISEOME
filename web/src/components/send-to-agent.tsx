@@ -1,7 +1,7 @@
 import { CopyPromptButton } from "@/components/add-to-agent-links";
 
 function sendToAgentPrompt(url: string) {
-  return `AISEOME is an open source tool for SEO and AI visibility.
+  return `YourBrand is an open source tool for SEO and AI visibility.
 
 Read this post and tell me whether it makes sense for my workflow: ${url}`;
 }

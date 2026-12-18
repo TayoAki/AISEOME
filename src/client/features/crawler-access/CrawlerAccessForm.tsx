@@ -28,7 +28,7 @@ export function CrawlerAccessSetupHint() {
       <>
         An admin sets <code>CRAWLER_ACCESS_SECRET</code> with{" "}
         <code>
-          pnpm everyapp secret set CRAWLER_ACCESS_SECRET --app aiseome
+          pnpm everyapp secret set CRAWLER_ACCESS_SECRET --app yourbrand
         </code>
         .
       </>
@@ -151,7 +151,7 @@ export function CrawlerAccessForm({
               label="Signature"
               secret
               placeholder="sig1=:...:"
-              hint="Shopify also shows a Signature-Agent value. You don't need to paste it: AISEOME sends it with every request."
+              hint="Shopify also shows a Signature-Agent value. You don't need to paste it: YourBrand sends it with every request."
             />
           )}
         </form.AppField>

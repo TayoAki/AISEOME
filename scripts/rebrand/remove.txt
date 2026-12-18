@@ -30,3 +30,6 @@ web/public/a1fb3b2efc2b4ca09727f0b22dfbab36.txt
 # Upstream's product demo video and poster (they show the upstream brand).
 web/public/demo.mp4
 web/public/demo-poster.webp
+
+# Upstream screenshot that used to illustrate its README.
+docs/images/openseo-keyword-research.png

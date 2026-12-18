@@ -48,7 +48,7 @@ describe("report social image access", () => {
     const response = await handleReportSocialImage(TOKEN);
     expect(response.status).toBe(302);
     expect(response.headers.get("Location")).toBe(
-      "https://aiseome.com/social-card.jpg",
+      "https://yourbrand.example/social-card.jpg",
     );
     expect(response.headers.get("Cache-Control")).toBe("no-store");
     expect(response.headers.get("Referrer-Policy")).toBe("no-referrer");

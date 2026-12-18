@@ -21,10 +21,10 @@ export const Route = createFileRoute("/docs/$")({
       | { title?: string; description?: string; url?: string }
       | undefined;
     return buildPageSeo({
-      title: data?.title ?? "AISEOME Docs",
+      title: data?.title ?? "YourBrand Docs",
       description: data?.description,
       path: data?.url ?? "/docs",
-      titleSuffix: "AISEOME",
+      titleSuffix: "YourBrand",
     });
   },
   component: DocsPost,

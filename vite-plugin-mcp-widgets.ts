@@ -2,7 +2,7 @@ import { build, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
-const moduleId = "virtual:aiseome-mcp-widget";
+const moduleId = "virtual:yourbrand-mcp-widget";
 const resolvedId = `\0${moduleId}`;
 
 // A separate browser bundle keeps React and the app's actual UI components out
@@ -11,7 +11,7 @@ const resolvedId = `\0${moduleId}`;
 // Embed links serve the same document (src/server/features/embeds).
 export function mcpWidgets(): Plugin {
   return {
-    name: "aiseome-mcp-widgets",
+    name: "yourbrand-mcp-widgets",
     resolveId(id) {
       if (id === moduleId) return resolvedId;
     },
@@ -69,6 +69,6 @@ async function buildWidget() {
           )
         : [],
     ),
-    html: `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AISEOME</title><style>${css.replaceAll("</style", "<\\/style")}</style></head><body><div id="root"></div><script>${script.replaceAll("</script", "<\\/script")}</script></body></html>`,
+    html: `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourBrand</title><style>${css.replaceAll("</style", "<\\/style")}</style></head><body><div id="root"></div><script>${script.replaceAll("</script", "<\\/script")}</script></body></html>`,
   };
 }

@@ -64,7 +64,7 @@ const toolContext = makeToolContext();
 
 const createdConfig = {
   id: trackerId,
-  domain: "aiseome.com",
+  domain: "yourbrand.example",
   devices: "mobile",
   scheduleInterval: "manual",
 };
@@ -73,7 +73,7 @@ describe("rank tracking management MCP tools", () => {
   beforeEach(() => {
     mocks.getAccessibleProject.mockResolvedValue({
       id: projectId,
-      domain: "aiseome.com",
+      domain: "yourbrand.example",
       locationCode: 2840,
       languageCode: "en",
     });
@@ -91,7 +91,7 @@ describe("rank tracking management MCP tools", () => {
 
     expect(mocks.createConfig).toHaveBeenCalledWith(
       expect.objectContaining({
-        domain: "aiseome.com",
+        domain: "yourbrand.example",
         devices: "mobile",
         serpDepth: 40,
         scheduleInterval: "manual",

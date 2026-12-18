@@ -1,15 +1,15 @@
 ---
 title: Open source alternative to Semrush and Ahrefs
-description: AISEOME is an MIT-licensed SEO platform. Self-host it with Docker or Cloudflare, or use it hosted from $10 a month. You pay for search data by usage.
+description: YourBrand is an MIT-licensed SEO platform. Self-host it with Docker or Cloudflare, or use it hosted from $10 a month. You pay for search data by usage.
 ---
 
-AISEOME does keyword research, rank tracking, backlink checks, site audits, competitor research and AI visibility tracking. It has an [MCP server](/features/mcp), so an AI agent like Claude or ChatGPT can work with the same data. The code is [on GitHub](https://github.com/TayoAki/AISEOME) under the MIT license.
+YourBrand does keyword research, rank tracking, backlink checks, site audits, competitor research and AI visibility tracking. It has an [MCP server](/features/mcp), so an AI agent like Claude or ChatGPT can work with the same data. The code is [on GitHub](https://github.com/TayoAki/AISEOME) under the MIT license.
 
 ## What costs money
 
-AISEOME's software costs nothing. You pay for search data, such as search volumes, rankings and backlinks, which come from [DataForSEO](https://dataforseo.com/) and are charged per lookup. You either pay DataForSEO yourself or pay us to do it for you.
+YourBrand's software costs nothing. You pay for search data, such as search volumes, rankings and backlinks, which come from [DataForSEO](https://dataforseo.com/) and are charged per lookup. You either pay DataForSEO yourself or pay us to do it for you.
 
-|                                   | Self-hosted                                                                                  | Hosted at app.aiseome.com                     |
+|                                   | Self-hosted                                                                                  | Hosted at app.yourbrand.example                     |
 | --------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------- |
 | Software                          | $0                                                                                           | From $10 a month, with $10 of usage included |
 | Search data                       | DataForSEO's prices, paid to them. New accounts get $1 of credit. The minimum top-up is $50. | DataForSEO's price plus 28%                  |
@@ -28,7 +28,7 @@ Self-hosted, the same lookups cost about a fifth less, because you skip the 28% 
 
 ## How to self-host
 
-There are two ways to run AISEOME yourself:
+There are two ways to run YourBrand yourself:
 
 - [Docker](/docs/self-hosting/docker), on your own server or computer. The image is prebuilt and starts with Docker Compose.
 - [Cloudflare](/docs/self-hosting/cloudflare), with no server to run. One command deploys it to your own Cloudflare account, and it works on Cloudflare's free plan with smaller site audits.
@@ -39,27 +39,27 @@ Both need a DataForSEO API key. The [self-hosting guide](/docs/self-hosting) cov
 
 ### Is there an open source alternative to Semrush or Ahrefs?
 
-Yes. AISEOME is MIT-licensed and covers the work most people use those tools for: keyword research, rank tracking, backlinks, site audits and competitor research. Semrush and Ahrefs run their own crawlers and have bigger keyword and backlink databases. AISEOME buys its data from DataForSEO and charges by usage. See the full comparisons with [Semrush](/semrush-alternative) and [Ahrefs](/ahrefs-alternative).
+Yes. YourBrand is MIT-licensed and covers the work most people use those tools for: keyword research, rank tracking, backlinks, site audits and competitor research. Semrush and Ahrefs run their own crawlers and have bigger keyword and backlink databases. YourBrand buys its data from DataForSEO and charges by usage. See the full comparisons with [Semrush](/semrush-alternative) and [Ahrefs](/ahrefs-alternative).
 
 ### Is there an SEO tool I can self-host?
 
-Yes. AISEOME runs on your own server with [Docker](/docs/self-hosting/docker), or on your own [Cloudflare](/docs/self-hosting/cloudflare) account. The first person to open it creates the admin account, and teammates join from invitation links. You bring a DataForSEO API key for the search data.
+Yes. YourBrand runs on your own server with [Docker](/docs/self-hosting/docker), or on your own [Cloudflare](/docs/self-hosting/cloudflare) account. The first person to open it creates the admin account, and teammates join from invitation links. You bring a DataForSEO API key for the search data.
 
 ### Is there an open source keyword research tool?
 
-Yes. AISEOME's [keyword research](/features/keyword-research) returns up to 500 ideas per search with volume, difficulty, CPC and search intent. It covers 211 countries. 94 of them have every metric, and the rest have volume and CPC only. A search costs about 5¢ on the hosted app. To try it without an account, the [free keyword generator](/keyword-generator) returns up to 20 ideas.
+Yes. YourBrand's [keyword research](/features/keyword-research) returns up to 500 ideas per search with volume, difficulty, CPC and search intent. It covers 211 countries. 94 of them have every metric, and the rest have volume and CPC only. A search costs about 5¢ on the hosted app. To try it without an account, the [free keyword generator](/keyword-generator) returns up to 20 ideas.
 
 ### Are open source SEO tools free?
 
-Open source SEO software costs nothing to use. Tools that only crawl your own site, like site auditors, also cost nothing to run. Tools that show search volumes, rankings or backlinks need a paid data source, and that is true of AISEOME too:
+Open source SEO software costs nothing to use. Tools that only crawl your own site, like site auditors, also cost nothing to run. Tools that show search volumes, rankings or backlinks need a paid data source, and that is true of YourBrand too:
 
-- Self-hosted AISEOME costs $0 for the software. DataForSEO gives new accounts $1 of credit, and its minimum top-up is $50.
-- Hosted AISEOME starts at $10 a month with $10 of usage included. New accounts get $0.50 of credits to try it, with no card.
+- Self-hosted YourBrand costs $0 for the software. DataForSEO gives new accounts $1 of credit, and its minimum top-up is $50.
+- Hosted YourBrand starts at $10 a month with $10 of usage included. New accounts get $0.50 of credits to try it, with no card.
 
-## Why AISEOME is open source
+## Why YourBrand is open source
 
-Open source puts the power in the hands of the users. Anyone can self-host AISEOME and use it at cost, and another company could offer the same service for less. That is a check on us: we cannot keep raising prices, so the hosted app has to stay worth paying for.
+Open source puts the power in the hands of the users. Anyone can self-host YourBrand and use it at cost, and another company could offer the same service for less. That is a check on us: we cannot keep raising prices, so the hosted app has to stay worth paying for.
 
-It also means you can build on it. If you are thinking of building your own SEO tool with an AI coding agent, start from AISEOME's keyword research, backlinks and rank tracking instead of rebuilding them.
+It also means you can build on it. If you are thinking of building your own SEO tool with an AI coding agent, start from YourBrand's keyword research, backlinks and rank tracking instead of rebuilding them.
 
 Open source is our mission.

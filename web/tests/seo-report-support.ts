@@ -141,7 +141,7 @@ export function deskWorld() {
       site,
       locationCode: from.locationCode ?? 2840,
       email: `person-${asked}@inbox.test`,
-      source: "aiseome.com/seo-report",
+      source: "yourbrand.example/seo-report",
       mailbox: from.mailbox ?? `mailbox-${asked}`,
       network: from.network ?? `network-${asked}`,
     });

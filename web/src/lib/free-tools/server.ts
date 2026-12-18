@@ -275,7 +275,7 @@ export async function chargeToolBudget(input: {
     const message =
       decision === "visitor"
         ? "You've hit today's free limit. Sign up for the full workspace."
-        : "This free tool has reached today's limit. Try again tomorrow, or sign up for AISEOME to keep researching.";
+        : "This free tool has reached today's limit. Try again tomorrow, or sign up for YourBrand to keep researching.";
     return jsonResponse({ error: message }, 429);
   } catch (err) {
     console.error(`Free tool budget unavailable (${input.tool}):`, err);
@@ -296,7 +296,7 @@ function cacheStore(): Cache {
 
 function cacheRequest(tool: string, key: string): Request {
   return new Request(
-    `https://aiseome.com/api/${tool}/${encodeURIComponent(key)}`,
+    `https://yourbrand.example/api/${tool}/${encodeURIComponent(key)}`,
   );
 }
 

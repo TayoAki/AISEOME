@@ -17,7 +17,7 @@ import {
   workerName,
 } from "./alchemy.access.ts";
 
-// Preview hostnames are `aiseome-<stage>.<WORKERS_SUBDOMAIN>` — the naming
+// Preview hostnames are `yourbrand-<stage>.<WORKERS_SUBDOMAIN>` — the naming
 // lives in alchemy.access.ts, shared with the Access wildcard the security
 // boundary depends on.
 
@@ -28,7 +28,7 @@ import {
 // - Any stage except "hosted-prod": fresh stage-suffixed resources. Previews
 //   deploy via `pnpm deploy:preview --stage <name>`; self-hosters via
 //   `pnpm deploy:selfhost` (stage "selfhost", no flag to pass).
-// - Stage "hosted-prod": names the EXISTING aiseome.com production resources
+// - Stage "hosted-prod": names the EXISTING yourbrand.example production resources
 //   so `--adopt` imports them. Deployed only by the manual GitHub workflow
 //   (.github/workflows/deploy-production.yml), which supplies secrets from
 //   the GitHub `production` environment.
@@ -63,7 +63,7 @@ const wrangler = z
         binding: z.string(),
         name: z.string(),
         class_name: z.string(),
-        // Set when the workflow class lives in the aiseome-audit aux
+        // Set when the workflow class lives in the yourbrand-audit aux
         // worker; alchemy substitutes the stage-suffixed worker name below.
         script_name: z.string().optional(),
       }),
@@ -74,8 +74,8 @@ const wrangler = z
 // Physical names of the wrangler-era production resources (see git history of
 // wrangler.jsonc). Adoption matches on these exact names/titles.
 const PROD_NAMES = {
-  d1: "aiseome",
-  r2: "aiseome",
+  d1: "yourbrand",
+  r2: "yourbrand",
   kv: "every-super-seo",
   oauthKv: "OAUTH_KV",
 } as const;
@@ -92,7 +92,7 @@ const makeResources = (stage: string, usesD1: boolean) => {
     ...(usesD1
       ? {
           DB: Cloudflare.D1.Database("DB", {
-            name: prod ? PROD_NAMES.d1 : `aiseome-db-${stage}`,
+            name: prod ? PROD_NAMES.d1 : `yourbrand-db-${stage}`,
             // drizzle-generated SQL migrations; tracked in the same
             // wrangler-compatible table prod already uses.
             migrationsDir: "drizzle/sqlite",
@@ -101,7 +101,7 @@ const makeResources = (stage: string, usesD1: boolean) => {
         }
       : {}),
     R2: Cloudflare.R2.Bucket("R2", {
-      name: prod ? PROD_NAMES.r2 : `aiseome-r2-${stage}`,
+      name: prod ? PROD_NAMES.r2 : `yourbrand-r2-${stage}`,
       // Expire cached DataForSEO responses. Prod's lifecycle rules are
       // dashboard-managed; its props stay omitted so alchemy leaves them be.
       ...(prod
@@ -119,10 +119,10 @@ const makeResources = (stage: string, usesD1: boolean) => {
           }),
     }).pipe(keep),
     KV: Cloudflare.KV.Namespace("KV", {
-      title: prod ? PROD_NAMES.kv : `aiseome-kv-${stage}`,
+      title: prod ? PROD_NAMES.kv : `yourbrand-kv-${stage}`,
     }).pipe(keep),
     OAUTH_KV: Cloudflare.KV.Namespace("OAUTH_KV", {
-      title: prod ? PROD_NAMES.oauthKv : `aiseome-oauth-kv-${stage}`,
+      title: prod ? PROD_NAMES.oauthKv : `yourbrand-oauth-kv-${stage}`,
     }).pipe(keep),
     // Feature flags (src/server/lib/featureFlags.ts), app worker and prod
     // only: every other stage, and every self-host, reads them all as off.
@@ -280,8 +280,8 @@ const resolveSelfHostAccess = (
       const application = yield* emailAccessGate({
         policyId: "SelfHostAllowUsers",
         applicationId: "SelfHostAccess",
-        policyName: `aiseome ${stage} self-host users`,
-        applicationName: `aiseome ${stage}`,
+        policyName: `yourbrand ${stage} self-host users`,
+        applicationName: `yourbrand ${stage}`,
         domain: `${workerName(stage)}.${subdomain}`,
         extraDomain: customDomain || undefined,
         emails: allowedEmails,
@@ -365,7 +365,7 @@ const resolveWorkerLimits = (stage: string, selfHost: boolean) =>
 // the production workflow exports them as job/step env instead.
 const dataEnv = {
   // AUTH_MODE, DATABASE_PROVIDER, BETTER_AUTH_URL, TEAM_DOMAIN, POLICY_AUD,
-  // and AISEOME_OPERATOR_SECRET are stage-dependent and set in the stack body
+  // and YOURBRAND_OPERATOR_SECRET are stage-dependent and set in the stack body
   // below, which also replaces an unset BETTER_AUTH_SECRET in password mode.
   DATAFORSEO_API_KEY: optionalSecret("DATAFORSEO_API_KEY"),
   TREG_API_TOKEN: optionalSecret("TREG_API_TOKEN"),
@@ -428,7 +428,7 @@ const dataEnv = {
   // Alchemy reconciles worker vars and secrets on every deploy, so every value
   // must come from the env file / GitHub environment — a dashboard-set one
   // would be wiped.
-  AISEOME_TELEMETRY_DISABLED: optionalVar("AISEOME_TELEMETRY_DISABLED"),
+  YOURBRAND_TELEMETRY_DISABLED: optionalVar("YOURBRAND_TELEMETRY_DISABLED"),
 };
 
 const requireDataForSeoCredentials = (prod: boolean) =>
@@ -450,7 +450,7 @@ const requireDataForSeoCredentials = (prod: boolean) =>
   });
 
 export default Alchemy.Stack(
-  "aiseome",
+  "yourbrand",
   {
     providers: Cloudflare.providers(),
     // Durable state in the Cloudflare state store (an `alchemy-state-store`
@@ -489,7 +489,7 @@ export default Alchemy.Stack(
       if (!authUrl) {
         return yield* Effect.die(
           new Error(
-            "Set BETTER_AUTH_URL (https://app.aiseome.com) in the production workflow.",
+            "Set BETTER_AUTH_URL (https://app.yourbrand.example) in the production workflow.",
           ),
         );
       }
@@ -533,7 +533,7 @@ export default Alchemy.Stack(
     // Operator account commands (`pnpm selfhost:admin`: password resets,
     // accounts outside the invitation flow) stay off until the self-hoster
     // sets a secret for them.
-    const operatorSecret = yield* optionalSecret("AISEOME_OPERATOR_SECRET");
+    const operatorSecret = yield* optionalSecret("YOURBRAND_OPERATOR_SECRET");
 
     const workerLimits = yield* resolveWorkerLimits(
       stage,
@@ -551,9 +551,9 @@ export default Alchemy.Stack(
     // batches) OOMed the app worker's near-limit baseline heap. Deployed
     // BEFORE the app worker so the app's cross-script workflow/DO bindings
     // always have a target. Takes no direct traffic (url off).
-    const auditWorker = yield* Cloudflare.Worker("aiseome-audit", {
+    const auditWorker = yield* Cloudflare.Worker("yourbrand-audit", {
       name: `${workerName(stage)}-audit`,
-      main: "./dist/aiseome_audit/index.js",
+      main: "./dist/yourbrand_audit/index.js",
       bundle: false,
       url: false,
       compatibility: {
@@ -608,11 +608,11 @@ export default Alchemy.Stack(
       yield* auditWorker.bind("hyperdrive", hyperdriveBinding(hyperdriveId));
     }
 
-    const app = yield* Cloudflare.Worker("aiseome", {
+    const app = yield* Cloudflare.Worker("yourbrand", {
       name: workerName(stage),
       // Prod serves the real domains; the zone is inferred from the hostname.
       domain: prod
-        ? ["app.aiseome.com", "www.app.aiseome.com"]
+        ? ["app.yourbrand.example", "www.app.yourbrand.example"]
         : customDomain || undefined,
       // Prebuilt worker from `vite build` (@cloudflare/vite-plugin). The entry
       // exports the DO + WorkflowEntrypoint classes (re-exported by
@@ -653,7 +653,7 @@ export default Alchemy.Stack(
         BETTER_AUTH_URL: authUrl,
         BETTER_AUTH_SECRET: betterAuthSecret,
         ...(authMode === "password" && Redacted.value(operatorSecret)
-          ? { AISEOME_OPERATOR_SECRET: operatorSecret }
+          ? { YOURBRAND_OPERATOR_SECRET: operatorSecret }
           : {}),
         // The audit worker above always binds BROWSER; the app worker checks
         // this before it offers "Render JavaScript".
@@ -708,7 +708,7 @@ export default Alchemy.Stack(
         }),
 
         // Preserve the legacy transcript binding for erasure. The audit
-        // scratchpad lives privately in the aiseome-audit worker.
+        // scratchpad lives privately in the yourbrand-audit worker.
         ...Object.fromEntries(
           wrangler.durable_objects.bindings.map((binding) => [
             binding.name,
@@ -741,7 +741,7 @@ export default Alchemy.Stack(
         ),
       },
     }).pipe(
-      // Prod adopts the live worker serving app.aiseome.com; never delete it
+      // Prod adopts the live worker serving app.yourbrand.example; never delete it
       // on destroy. (Workflow registrations aren't individually retainable —
       // they're created inside the worker provider — but re-registering them
       // is a lossless upsert, unlike deleting the data-bearing resources.)

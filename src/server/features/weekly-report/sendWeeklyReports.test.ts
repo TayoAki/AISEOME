@@ -257,7 +257,7 @@ describe("processWeeklyReportBatch", () => {
     await addUser("updates-off", { productUpdates: false });
     await addUser("inactive", { lastActive: "2026-11-06" });
     await addUser("unverified", { verified: false });
-    await addUser("guest", { email: "guest-1@guest.aiseome.invalid" });
+    await addUser("guest", { email: "guest-1@guest.yourbrand.invalid" });
     await addUser("no-gsc", { lastProjectId: "gamma" });
 
     await runBatch();

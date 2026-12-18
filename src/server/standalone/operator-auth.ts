@@ -11,15 +11,15 @@ const MIN_OPERATOR_SECRET_LENGTH = 32;
 // gates stays off there. A value too short for isOperatorRequest counts as
 // unset.
 export function hasOperatorSecret(): boolean {
-  const secret: unknown = Reflect.get(env, "AISEOME_OPERATOR_SECRET");
+  const secret: unknown = Reflect.get(env, "YOURBRAND_OPERATOR_SECRET");
   return (
     typeof secret === "string" && secret.length >= MIN_OPERATOR_SECRET_LENGTH
   );
 }
 
 export function isOperatorRequest(headers: Headers | undefined): boolean {
-  const secret: unknown = Reflect.get(env, "AISEOME_OPERATOR_SECRET");
-  const supplied = headers?.get("x-aiseome-operator-secret");
+  const secret: unknown = Reflect.get(env, "YOURBRAND_OPERATOR_SECRET");
+  const supplied = headers?.get("x-yourbrand-operator-secret");
   if (!hasOperatorSecret() || typeof secret !== "string" || !supplied)
     return false;
   const expectedBytes = Buffer.from(secret);

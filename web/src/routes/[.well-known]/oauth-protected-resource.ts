@@ -5,14 +5,14 @@ import {
   OAUTH_PROTECTED_RESOURCE_PATH,
 } from "../../../../src/shared/poppy";
 
-const MARKETING_ORIGIN = "https://aiseome.com";
+const MARKETING_ORIGIN = "https://yourbrand.example";
 const DOMAIN_PROTECTED_RESOURCE = buildDomainProtectedResourceMetadata({
   origin: MARKETING_ORIGIN,
-  issuer: "https://app.aiseome.com",
+  issuer: "https://app.yourbrand.example",
 });
 
 function handleRequest(request: Request) {
-  if (new URL(request.url).hostname.toLowerCase() === "www.aiseome.com") {
+  if (new URL(request.url).hostname.toLowerCase() === "www.yourbrand.example") {
     return Response.redirect(
       `${MARKETING_ORIGIN}${OAUTH_PROTECTED_RESOURCE_PATH}`,
       308,

@@ -28,7 +28,7 @@ export async function handleReportSocialImage(
     return new Response(null, {
       status: 302,
       headers: {
-        Location: "https://aiseome.com/social-card.jpg",
+        Location: "https://yourbrand.example/social-card.jpg",
         "Cache-Control": "no-store",
         "Referrer-Policy": "no-referrer",
         "X-Robots-Tag": "noindex, nofollow",

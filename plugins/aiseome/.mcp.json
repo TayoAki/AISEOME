@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "aiseome": {
-      "type": "http",
-      "url": "https://app.aiseome.com/mcp"
-    }
-  }
-}

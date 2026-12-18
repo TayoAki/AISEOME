@@ -2,7 +2,7 @@ import { bindings, defineConfig } from "cf/config";
 import { everyAppWorker } from "@every-app/sdk/cloudflare";
 import manifest from "./everyapp.config.ts";
 
-// AISEOME on an Every App gateway (AUTH_MODE=everyapp), as
+// YourBrand on an Every App gateway (AUTH_MODE=everyapp), as
 // `everyapp install` and `pnpm dev:everyapp` build it: the app's Worker
 // here, and the site-audit engine as its helper Worker
 // (vite-plugin-every-app.ts). Hosted, the other self-host modes and Docker
@@ -10,7 +10,7 @@ import manifest from "./everyapp.config.ts";
 // imported here: in dev the Cloudflare Vite plugin hides this file's
 // imports from the Workers.
 
-/** What both of AISEOME's Workers add to the SDK's definitions. */
+/** What both of YourBrand's Workers add to the SDK's definitions. */
 export function withOpenSeoRuntime<
   W extends { compatibilityFlags: string[]; env: object },
 >(worker: W, appWorkerName: string) {

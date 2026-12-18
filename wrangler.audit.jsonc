@@ -5,7 +5,7 @@
   // Must live at the repo root: wrangler resolves .env.local / .dev.vars
   // relative to this file's directory, so a nested config would never see
   // local secrets.
-  "name": "aiseome-audit",
+  "name": "yourbrand-audit",
   "main": "src/audit-worker.ts",
   // Only cross-script bindings from the app worker reach this worker.
   "workers_dev": false,
@@ -59,7 +59,7 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "aiseome",
+      "database_name": "yourbrand",
       "database_id": "37bee90a-e1aa-404f-b01e-b0d1d479bda1",
       "migrations_dir": "drizzle/sqlite",
     },
@@ -71,12 +71,12 @@
   //   {
   //     "binding": "HYPERDRIVE",
   //     "id": "9d64ccfb559f44449ce52a143912f898",
-  //     "localConnectionString": "postgres://aiseome:aiseome@localhost:5433/aiseome",
+  //     "localConnectionString": "postgres://yourbrand:yourbrand@localhost:5433/yourbrand",
   //   },
   // ],
   "r2_buckets": [
     {
-      "bucket_name": "aiseome",
+      "bucket_name": "yourbrand",
       "binding": "R2",
     },
   ],

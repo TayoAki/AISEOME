@@ -507,10 +507,10 @@ function getTrustedOrigins(baseUrl: string) {
 
   if (process.env.NODE_ENV !== "production") {
     trustedOrigins.push(
-      "http://aiseome.localhost:1355",
-      "http://*.aiseome.localhost:1355",
-      "https://aiseome.localhost:1355",
-      "https://*.aiseome.localhost:1355",
+      "http://yourbrand.localhost:1355",
+      "http://*.yourbrand.localhost:1355",
+      "https://yourbrand.localhost:1355",
+      "https://*.yourbrand.localhost:1355",
     );
   }
 

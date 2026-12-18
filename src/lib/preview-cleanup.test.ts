@@ -9,7 +9,7 @@ const deployed = {
   user,
   updated_at: "2026-01-01T00:00:00Z",
   body:
-    "**Preview deployed** (stage `pr-42`): https://aiseome-pr-42.example.workers.dev\n_Updated for " +
+    "**Preview deployed** (stage `pr-42`): https://yourbrand-pr-42.example.workers.dev\n_Updated for " +
     "a".repeat(40) +
     ". Torn down automatically when this PR closes._",
 };
@@ -50,7 +50,7 @@ describe("retiring existing previews", () => {
       comments: [
         {
           ...deployed,
-          body: deployed.body.replace("aiseome-pr-42", "aiseome-pr-41"),
+          body: deployed.body.replace("yourbrand-pr-42", "yourbrand-pr-41"),
         },
       ],
     },

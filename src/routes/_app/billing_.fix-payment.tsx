@@ -32,7 +32,7 @@ import {
 } from "@/client/features/settings/optic/layout";
 import { pageHead } from "@/client/lib/pageHead";
 
-const SUPPORT_EMAIL = "support@aiseome.com";
+const SUPPORT_EMAIL = "support@yourbrand.example";
 
 // How long the post-portal "checking" screen polls Autumn before telling the
 // user the retry is still pending, and how often it polls.

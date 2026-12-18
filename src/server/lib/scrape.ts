@@ -14,7 +14,7 @@ const FETCH_TIMEOUT_MS = 10_000;
 // Covers chains like https://apex -> http://www -> https://www.
 const MAX_REDIRECTS = 3;
 const MAX_RESPONSE_BYTES = 2_000_000;
-const USER_AGENT = "AISEOME-Onboarding/1.0 (+https://aiseome.com)";
+const USER_AGENT = "YourBrand-Onboarding/1.0 (+https://yourbrand.example)";
 
 type ScrapedPage = {
   url: string;

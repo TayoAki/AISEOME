@@ -237,11 +237,11 @@
 }
 /* In light, a raised email button is as white as Google's and weighs the
    same; a hairline face keeps Google the heaviest in both themes. */
-[data-theme="aiseome"] .o-btn.o-auth-email {
+[data-theme="yourbrand"] .o-btn.o-auth-email {
   background: transparent;
   box-shadow: inset 0 0 0 1px var(--o-line-2);
 }
-[data-theme="aiseome"] .o-btn.o-auth-email:hover:not(:disabled) {
+[data-theme="yourbrand"] .o-btn.o-auth-email:hover:not(:disabled) {
   background: var(--o-hover);
 }
 .o-btn.o-auth-chatgpt {
@@ -484,7 +484,7 @@
   margin-left: -10px;
 }
 
-/* The agents AISEOME works with, set as one wrapping sentence. */
+/* The agents YourBrand works with, set as one wrapping sentence. */
 .o-agent-list {
   margin-top: 12px;
   color: var(--o-ink-2);

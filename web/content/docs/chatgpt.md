@@ -1,9 +1,9 @@
 ---
-title: "Use AISEOME with ChatGPT"
-description: "Install the AISEOME plugin in ChatGPT, or add a custom connection, and check that it works."
+title: "Use YourBrand with ChatGPT"
+description: "Install the YourBrand plugin in ChatGPT, or add a custom connection, and check that it works."
 ---
 
-Install the [AISEOME plugin for ChatGPT](https://aiseome.com/docs/chatgpt#custom-connection) to use AISEOME on chatgpt.com and in the ChatGPT desktop app. It adds the AISEOME tools and SEO skills, and you sign in with your AISEOME account.
+Install the [YourBrand plugin for ChatGPT](https://yourbrand.example/docs/chatgpt#custom-connection) to use YourBrand on chatgpt.com and in the ChatGPT desktop app. It adds the YourBrand tools and SEO skills, and you sign in with your YourBrand account.
 
 If you paste the setup prompt into a regular ChatGPT chat, it sends you to the plugin. ChatGPT cannot install it by itself.
 
@@ -11,24 +11,24 @@ If you paste the setup prompt into a regular ChatGPT chat, it sends you to the p
 
 | Where you want to work                   | How to connect                                                     |
 | ---------------------------------------- | ------------------------------------------------------------------ |
-| ChatGPT on the web or in the desktop app | [Install the AISEOME plugin](#install-the-aiseome-plugin)          |
+| ChatGPT on the web or in the desktop app | [Install the YourBrand plugin](#install-the-yourbrand-plugin)          |
 | Plugin unavailable, or self-hosted       | [Add a custom connection](#custom-connection)                      |
 | Codex in the ChatGPT desktop app         | [Paste the agent setup prompt in Codex](#codex-in-the-desktop-app) |
 
-AISEOME billing is separate from your ChatGPT subscription. See [OpenAI's plan support](https://learn.chatgpt.com/docs/pricing) for Codex access.
+YourBrand billing is separate from your ChatGPT subscription. See [OpenAI's plan support](https://learn.chatgpt.com/docs/pricing) for Codex access.
 
-## Install the AISEOME plugin
+## Install the YourBrand plugin
 
-1. Open the [AISEOME plugin in ChatGPT](https://aiseome.com/docs/chatgpt#custom-connection).
-2. Select **Install plugin**, then sign in to AISEOME in the window that opens and approve the connection. No account yet? Create one from that sign-in page.
-3. Start a **new chat**. Type `@` and select AISEOME, or open the **+** menu and choose AISEOME.
-4. Send the [connection check](#check-that-aiseome-is-connected) below.
+1. Open the [YourBrand plugin in ChatGPT](https://yourbrand.example/docs/chatgpt#custom-connection).
+2. Select **Install plugin**, then sign in to YourBrand in the window that opens and approve the connection. No account yet? Create one from that sign-in page.
+3. Start a **new chat**. Type `@` and select YourBrand, or open the **+** menu and choose YourBrand.
+4. Send the [connection check](#check-that-yourbrand-is-connected) below.
 
-You do not need an AISEOME API key. The plugin connects to hosted AISEOME.
+You do not need a YourBrand API key. The plugin connects to hosted YourBrand.
 
 ## Custom connection
 
-Use a custom connection if the plugin isn't available for your account, or to connect a self-hosted instance. It works on ChatGPT Free and paid plans. It gives ChatGPT the AISEOME tools but not the SEO skills. To use it in the ChatGPT desktop app, add it on chatgpt.com first.
+Use a custom connection if the plugin isn't available for your account, or to connect a self-hosted instance. It works on ChatGPT Free and paid plans. It gives ChatGPT the YourBrand tools but not the SEO skills. To use it in the ChatGPT desktop app, add it on chatgpt.com first.
 
 1. Sign in to [chatgpt.com](https://chatgpt.com).
 2. If your version shows it, open **Settings → Security and login** and enable **Developer mode**. Some versions expose the custom connection flow directly in Plugins.
@@ -37,67 +37,67 @@ Use a custom connection if the plugin isn't available for your account, or to co
 
    | Field          | Value                        |
    | -------------- | ---------------------------- |
-   | Name           | `AISEOME`                    |
-   | Server URL     | `https://app.aiseome.com/mcp` |
+   | Name           | `YourBrand`                    |
+   | Server URL     | `https://app.yourbrand.example/mcp` |
    | Authentication | `OAuth`                      |
 
-   Type the full URL, including `https://`. These settings apply to hosted AISEOME. For a self-hosted instance, use a publicly reachable HTTPS endpoint with authentication supported by ChatGPT; localhost URLs cannot work from ChatGPT web. Follow the [self-hosting guide](/docs/self-hosting) or use a local Codex connection instead.
+   Type the full URL, including `https://`. These settings apply to hosted YourBrand. For a self-hosted instance, use a publicly reachable HTTPS endpoint with authentication supported by ChatGPT; localhost URLs cannot work from ChatGPT web. Follow the [self-hosting guide](/docs/self-hosting) or use a local Codex connection instead.
 
-5. Review the custom connection notice and create the connection. Sign in to AISEOME in the window that opens and approve the connection. Return to ChatGPT. If the new plugin needs installation, open it under **Personal** and select **Install** or **+**.
-6. Start a **new chat**. Open the **+ / tools** menu and select AISEOME. In versions that show **Developer mode** in that menu, choose it and enable AISEOME there. If the composer offers plugin mentions, you can also type `@` and select AISEOME.
+5. Review the custom connection notice and create the connection. Sign in to YourBrand in the window that opens and approve the connection. Return to ChatGPT. If the new plugin needs installation, open it under **Personal** and select **Install** or **+**.
+6. Start a **new chat**. Open the **+ / tools** menu and select YourBrand. In versions that show **Developer mode** in that menu, choose it and enable YourBrand there. If the composer offers plugin mentions, you can also type `@` and select YourBrand.
 7. Send the connection-check request below.
 
-Use OAuth for this flow. You do not need to create an AISEOME API key or paste one into ChatGPT. Without the skills, you can still ask for keyword research, audits, or competitor research in plain language.
+Use OAuth for this flow. You do not need to create a YourBrand API key or paste one into ChatGPT. Without the skills, you can still ask for keyword research, audits, or competitor research in plain language.
 
 See [OpenAI's connection guide](https://developers.openai.com/plugins/deploy/connect-chatgpt) for its current interface.
 
 ## Codex in the desktop app
 
-If you already use Codex in the desktop app, start a new **Codex** chat, then copy the [agent setup prompt](/docs/agent-setup#set-up-your-agent) into that chat. Codex can configure its own connection and guide you through sign-in. Approve the AISEOME login when prompted.
+If you already use Codex in the desktop app, start a new **Codex** chat, then copy the [agent setup prompt](/docs/agent-setup#set-up-your-agent) into that chat. Codex can configure its own connection and guide you through sign-in. Approve the YourBrand login when prompted.
 
 If you prefer manual setup, follow the [Codex plugin guide](/docs/codex-plugin#desktop-app), or add the [MCP connection alone](/docs/codex-plugin#mcp-only-in-the-desktop-app). Start a new Codex chat after installation if needed, then run the connection check below.
 
-Codex and ChatGPT chats use separate connections. Run the connection check in the chat where you want to use AISEOME. For the current mode controls, see [OpenAI's desktop guide](https://learn.chatgpt.com/docs/app).
+Codex and ChatGPT chats use separate connections. Run the connection check in the chat where you want to use YourBrand. For the current mode controls, see [OpenAI's desktop guide](https://learn.chatgpt.com/docs/app).
 
-## Check that AISEOME is connected
+## Check that YourBrand is connected
 
-Send this in a new chat with AISEOME selected:
+Send this in a new chat with YourBrand selected:
 
 ```text
-Use AISEOME to check my connection and list my projects. Do not run SEO research or create anything.
+Use YourBrand to check my connection and list my projects. Do not run SEO research or create anything.
 ```
 
-ChatGPT should call AISEOME and return your connection status and project list. An empty project list is a successful connection check too. These reads use no AISEOME credits.
+ChatGPT should call YourBrand and return your connection status and project list. An empty project list is a successful connection check too. These reads use no YourBrand credits.
 
-If it says it cannot access AISEOME, or only describes how to connect, setup is still incomplete. Check that AISEOME is installed, signed in, and selected in this chat. Start a new chat after changing the connection.
+If it says it cannot access YourBrand, or only describes how to connect, setup is still incomplete. Check that YourBrand is installed, signed in, and selected in this chat. Start a new chat after changing the connection.
 
 Once the check succeeds, try:
 
 ```text
-Use AISEOME to help me choose one SEO task for my website. Ask about my goal before starting paid research.
+Use YourBrand to help me choose one SEO task for my website. Ask about my goal before starting paid research.
 ```
 
-The AISEOME plugin also includes SEO skills, such as SEO Audit. The `@` menu shows AISEOME itself, not its skills. Select AISEOME and ask for a workflow by name, for example: "Use the AISEOME SEO Audit skill on example.com."
+The YourBrand plugin also includes SEO skills, such as SEO Audit. The `@` menu shows YourBrand itself, not its skills. Select YourBrand and ask for a workflow by name, for example: "Use the YourBrand SEO Audit skill on example.com."
 
 ## Troubleshooting
 
 | What you see                                            | What to do                                                                                                                                                                                                   |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| The AISEOME plugin isn't available                      | Availability depends on your ChatGPT plan, workspace, and region. On a workspace plan, ask your admin to allow it. Otherwise, add a [custom connection](#custom-connection).                                 |
+| The YourBrand plugin isn't available                      | Availability depends on your ChatGPT plan, workspace, and region. On a workspace plan, ask your admin to allow it. Otherwise, add a [custom connection](#custom-connection).                                 |
 | No Developer mode or Create MCP App option              | Check **Settings → Security and login** and **Settings → Plugins → Developer mode**. On a workspace plan, ask your admin whether custom connections are allowed.                                             |
-| "Error fetching OAuth configuration: Unsafe URL"        | Enter the server URL in full as `https://app.aiseome.com/mcp`, with no spaces. A URL without `https://` is rejected.                                                                                          |
-| ChatGPT asks for a client ID or secret                  | Keep OAuth selected and wait for discovery. Open Advanced OAuth settings and use Dynamic Client Registration (DCR) if offered. You should not need to supply your own client credentials for hosted AISEOME. |
-| The login window never appears                          | Allow the sign-in window to open, then retry authentication from the AISEOME connection's details.                                                                                                           |
-| Login succeeds but tools are unavailable                | Finish installing the plugin if prompted, start a new chat, and select AISEOME from the tools menu.                                                                                                          |
-| ChatGPT gives general advice instead of calling AISEOME | Select AISEOME and resend the connection-check request. Check that ChatGPT calls an AISEOME tool.                                                                                                            |
-| Codex works, but chatgpt.com cannot find AISEOME        | Connect ChatGPT web separately. It does not read your desktop Codex configuration.                                                                                                                           |
-| You have no projects                                    | An empty project list still confirms the connection. Create a project in AISEOME when you are ready to start research.                                                                                       |
+| "Error fetching OAuth configuration: Unsafe URL"        | Enter the server URL in full as `https://app.yourbrand.example/mcp`, with no spaces. A URL without `https://` is rejected.                                                                                          |
+| ChatGPT asks for a client ID or secret                  | Keep OAuth selected and wait for discovery. Open Advanced OAuth settings and use Dynamic Client Registration (DCR) if offered. You should not need to supply your own client credentials for hosted YourBrand. |
+| The login window never appears                          | Allow the sign-in window to open, then retry authentication from the YourBrand connection's details.                                                                                                           |
+| Login succeeds but tools are unavailable                | Finish installing the plugin if prompted, start a new chat, and select YourBrand from the tools menu.                                                                                                          |
+| ChatGPT gives general advice instead of calling YourBrand | Select YourBrand and resend the connection-check request. Check that ChatGPT calls a YourBrand tool.                                                                                                            |
+| Codex works, but chatgpt.com cannot find YourBrand        | Connect ChatGPT web separately. It does not read your desktop Codex configuration.                                                                                                                           |
+| You have no projects                                    | An empty project list still confirms the connection. Create a project in YourBrand when you are ready to start research.                                                                                       |
 
-If setup still fails, contact [support@aiseome.com](mailto:support@aiseome.com) with your ChatGPT plan, web or desktop version, the step that failed, and the error message. Do not include passwords, API keys, or sign-in codes.
+If setup still fails, contact [support@yourbrand.example](mailto:support@yourbrand.example) with your ChatGPT plan, web or desktop version, the step that failed, and the error message. Do not include passwords, API keys, or sign-in codes.
 
-## Update AISEOME
+## Update YourBrand
 
-For the AISEOME plugin, start a new chat to load the latest tools. The plugin's skills update when AISEOME publishes a new version of the plugin. Reconnect if ChatGPT reports that sign-in needs attention. Local Codex update commands do not update ChatGPT web.
+For the YourBrand plugin, start a new chat to load the latest tools. The plugin's skills update when YourBrand publishes a new version of the plugin. Reconnect if ChatGPT reports that sign-in needs attention. Local Codex update commands do not update ChatGPT web.
 
 For a custom MCP connection, open its details under **Plugins**, select **Refresh** to reload the tools, and start a new chat. Refresh updates tool definitions; it does not add repository skills. If sign-in has expired, authenticate again.
 

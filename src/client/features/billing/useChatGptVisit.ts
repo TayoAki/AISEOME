@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 // ChatGPT adds utm_source=chatgpt.com to the links it opens. The tab keeps the
 // flag, so pages the visitor moves to or reloads still count as the visit.
-const CHATGPT_VISIT_KEY = "aiseome:chatgpt-visit";
+const CHATGPT_VISIT_KEY = "yourbrand:chatgpt-visit";
 
 /** Whether this tab was opened from a link in ChatGPT. */
 export function useChatGptVisit() {

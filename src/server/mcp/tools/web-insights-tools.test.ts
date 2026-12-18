@@ -322,8 +322,8 @@ describe("company, people, styleguide, and web answer tools", () => {
     mocks.contextFetch.mockResolvedValue(
       contextResponse({
         partial: false,
-        json_content: { tools: [{ name: "AISEOME", price: "$10/mo" }] },
-        sources: ["https://aiseome.com/pricing"],
+        json_content: { tools: [{ name: "YourBrand", price: "$10/mo" }] },
+        sources: ["https://yourbrand.example/pricing"],
         key_metadata: { credits_consumed: 10 },
       }),
     );
@@ -331,9 +331,9 @@ describe("company, people, styleguide, and web answer tools", () => {
     const result = await researchWebTool.handler(
       {
         projectId: "project_1",
-        task: "Compare AISEOME pricing",
+        task: "Compare YourBrand pricing",
         jsonFormat: { tools: [{ name: "", price: "" }] },
-        sources: ["aiseome.com"],
+        sources: ["yourbrand.example"],
       },
       toolContext,
     );
@@ -345,15 +345,15 @@ describe("company, people, styleguide, and web answer tools", () => {
       }),
     );
     expect(sentBody()).toMatchObject({
-      task: "Compare AISEOME pricing",
+      task: "Compare YourBrand pricing",
       mode: "fast",
       json_format: { tools: [{ name: "", price: "" }] },
-      controls: { sources: ["aiseome.com"] },
+      controls: { sources: ["yourbrand.example"] },
       tags: ["org_123"],
     });
     expect(result.structuredContent).toMatchObject({
-      answer: { tools: [{ name: "AISEOME", price: "$10/mo" }] },
-      sources: ["https://aiseome.com/pricing"],
+      answer: { tools: [{ name: "YourBrand", price: "$10/mo" }] },
+      sources: ["https://yourbrand.example/pricing"],
     });
   });
 });
