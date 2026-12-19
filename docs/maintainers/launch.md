@@ -2,28 +2,34 @@
 
 The hosted service runs on Railway as one container, at `app.seo.hireshelby.com`, with `seo.hireshelby.com` redirecting to it until a website is served there. Sign-up is email and password; Google sign-in and the Search Console and Analytics connections stay off until Google has verified the app (step 8).
 
-Work through the steps in order. Each account gives you values to set as variables on the Railway service (**Railway → the project → `seo` service → Variables**). Saving variables redeploys the service; the container rebuilds the app on start, so allow two or three minutes.
+Work through the steps in order. Each account gives you values to set as variables on the Railway service (**Railway → `hireshelby` project → `seo` service → Variables**). Saving variables redeploys the service; the container rebuilds the app on start, so allow about five minutes.
 
 ## 1. The Railway service
 
-| Item                    | Value                                                                                                                                                                                                                                                                                            |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Railway                 | Service `seo`, deployed from the `main` branch of `TayoAki/AISEOME` with `deploy/docker/Dockerfile`, health check `/api/health`                                                                                                                                                                  |
-| Data                    | SQLite and app state on a volume mounted at `/app/.wrangler`. Turn on backups for the volume in its Railway settings if your plan offers them                                                                                                                                                    |
-| Variables set at deploy | `AUTH_MODE=hosted`, `CLOUDFLARE_INCLUDE_PROCESS_ENV=true` (passes Railway's variables to the app), `PORT=3001`, `BETTER_AUTH_URL=https://app.seo.hireshelby.com`, `BETTER_AUTH_SECRET`, `ALLOWED_HOST`, `REDIRECT_HOSTS=seo.hireshelby.com`, `VITE_SHOW_DEVTOOLS=false`, `CRAWLER_ACCESS_SECRET` |
+| Item                    | Value                                                                                                                                                                                                                                                                                                                                                                   |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Service                 | `seo` in the `hireshelby` project, deployed from the `main` branch of `TayoAki/AISEOME` with `deploy/docker/Dockerfile`. Every push to `main` redeploys it                                                                                                                                                                                                              |
+| Test address            | https://seo-production-36d884da.up.railway.app (sign-in works only on `app.seo.hireshelby.com`)                                                                                                                                                                                                                                                                         |
+| Health check            | `/api/health`, 15-minute timeout to cover the build on start                                                                                                                                                                                                                                                                                                            |
+| Data                    | SQLite and app state on the volume `seo-data`, mounted at `/app/.wrangler`. Turn on backups for it in its Railway settings if your plan offers them                                                                                                                                                                                                                     |
+| Variables set at deploy | `AUTH_MODE=hosted`, `CLOUDFLARE_INCLUDE_PROCESS_ENV=true` (passes Railway's variables to the app), `PORT=3001`, `BETTER_AUTH_URL=https://app.seo.hireshelby.com`, `BETTER_AUTH_SECRET`, `CRAWLER_ACCESS_SECRET`, `ALLOWED_HOST`, `REDIRECT_HOSTS=seo.hireshelby.com`, `VITE_SHOW_DEVTOOLS=false`, `VITE_HIRESHELBYSEO_LEGACY_DOCKER=false` (hides the self-host notice) |
 
-The app starts without the accounts below, but nobody can sign up until Turnstile and email (steps 3 and 4) are set, and research returns nothing until DataForSEO (step 2) is.
+`ALLOWED_HOST` must keep `healthcheck.railway.app`: Railway's health check uses that hostname, and without it the app refuses the check and the deploy never goes live.
+
+The app starts without the accounts below, but nobody can sign up until Turnstile and email (steps 3 and 4) are set, and research returns nothing until DataForSEO (step 5) is.
 
 ## 2. DNS at Squarespace
 
-In Squarespace: **Domains → hireshelby.com → DNS → Custom records**, add:
+In Squarespace: **Domains → hireshelby.com → DNS → Custom records**, add these four records:
 
-| Host      | Type  | Data                                                                                              |
-| --------- | ----- | ------------------------------------------------------------------------------------------------- |
-| `app.seo` | CNAME | the target Railway shows for `app.seo.hireshelby.com` (Railway → service → Settings → Networking) |
-| `seo`     | CNAME | the target Railway shows for `seo.hireshelby.com`                                                 |
+| Host                      | Type  | Data                                                                              |
+| ------------------------- | ----- | --------------------------------------------------------------------------------- |
+| `app.seo`                 | CNAME | `gqupqxdp.up.railway.app`                                                         |
+| `_railway-verify.app.seo` | TXT   | `railway-verify=c790cf5a7140e68fafd9d2f811aa350d5fce8ff59efac928e14deda1077e897b` |
+| `seo`                     | CNAME | `h2eudc0f.up.railway.app`                                                         |
+| `_railway-verify.seo`     | TXT   | `railway-verify=48dd029bc5617a4ce5d371772d98ccc88668f74f9d8fc0ebb3351704df69334a` |
 
-Railway issues the HTTPS certificates once the records resolve, usually within an hour. Your existing mail records (MX) are unaffected.
+Railway issues the HTTPS certificates once the records resolve, usually within an hour (Railway → `seo` → Settings → Networking shows the status). Your existing mail records (MX) are unaffected.
 
 ## 3. Cloudflare Turnstile (bot check on sign-up, required)
 
