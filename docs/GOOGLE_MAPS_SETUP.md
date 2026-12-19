@@ -1,6 +1,6 @@
 # Google Maps setup for Local SEO
 
-Local SEO uses Google's Map Tiles API for its basemap. HireSheblySEO gets
+Local SEO uses Google's Map Tiles API for its basemap. HireShelbySEO gets
 the ranking results from DataForSEO. Viewing the map requests Google tiles;
 running a ranking scan uses DataForSEO credits separately.
 
@@ -20,13 +20,13 @@ running a ranking scan uses DataForSEO credits separately.
    fits your usage. Use separate keys for development, previews, and production
    to keep their usage separate.
 
-HireSheblySEO's server requests Google sessions, tiles, and viewport copyright
-information. The browser loads tiles through an authenticated HireSheblySEO route;
+HireShelbySEO's server requests Google sessions, tiles, and viewport copyright
+information. The browser loads tiles through an authenticated HireShelbySEO route;
 the Google key and session tokens stay on the server. Follow Google's
 [API-key security guidance](https://developers.google.com/maps/api-security-best-practices)
 when setting restrictions. You only need Map Tiles API for the basemap.
 
-## Configure HireSheblySEO
+## Configure HireShelbySEO
 
 Add the key as `GOOGLE_MAPS_API_KEY` in the environment file for your app:
 
@@ -52,9 +52,9 @@ app Worker. Docker reads it from `.env` when the container starts. Restart
 or redeploy the server after changing the key; it does not need to be in the
 Vite build environment.
 
-On an Every App Gateway, `everyapp configure hiresheblyseo` offers the key as the
+On an Every App Gateway, `everyapp configure hireshelbyseo` offers the key as the
 optional **Google Maps** setting, or set it alone with
-`everyapp secret set GOOGLE_MAPS_API_KEY --app hiresheblyseo`.
+`everyapp secret set GOOGLE_MAPS_API_KEY --app hireshelbyseo`.
 
 Open a project's **Local SEO** screen and choose **Add Business** to select
 its Google Maps listing and coverage grid. Enter the search terms you want to
@@ -91,7 +91,7 @@ a drawing instead.
   project, then check server connectivity, key configuration, and quotas.
   Use the map's retry button after correcting the issue.
 
-The **Points** view remains available when maps cannot load. HireSheblySEO renews
+The **Points** view remains available when maps cannot load. HireShelbySEO renews
 Google's session tokens and displays Google's attribution for the current
 viewport. It streams tiles without storing them for offline use. Browser
 caching follows Google's response headers; the proxy does not create a

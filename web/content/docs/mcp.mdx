@@ -1,23 +1,23 @@
 ---
-title: "Set up HireSheblySEO MCP"
-description: "Connect HireSheblySEO MCP to ChatGPT, Claude, Codex, and other AI clients."
+title: "Set up HireShelbySEO MCP"
+description: "Connect HireShelbySEO MCP to ChatGPT, Claude, Codex, and other AI clients."
 ---
 
-HireSheblySEO MCP lets compatible AI clients call HireSheblySEO tools for keyword research, SERP inspection, local business research, competitive search intelligence, domain research, backlink overview, saved keywords, rank tracking, shared project context, and Google Search Console performance and URL inspection.
+HireShelbySEO MCP lets compatible AI clients call HireShelbySEO tools for keyword research, SERP inspection, local business research, competitive search intelligence, domain research, backlink overview, saved keywords, rank tracking, shared project context, and Google Search Console performance and URL inspection.
 
-In ChatGPT or Claude, add HireSheblySEO from their directories:
+In ChatGPT or Claude, add HireShelbySEO from their directories:
 
 <AddToAgentButtons />
 
 For other clients, the hosted MCP server URL is:
 
 ```txt
-https://app.hiresheblyseo.example/mcp
+https://app.seo.hireshelby.com/mcp
 ```
 
-The first connection sends you through HireSheblySEO login. After authorization, your MCP client can call HireSheblySEO tools with the project context and account scopes you approved. For headless environments and CI, [connect with an API key](#connect-with-an-api-key) instead.
+The first connection sends you through HireShelbySEO login. After authorization, your MCP client can call HireShelbySEO tools with the project context and account scopes you approved. For headless environments and CI, [connect with an API key](#connect-with-an-api-key) instead.
 
-For the most current setup UI and a copyable endpoint, open [Agent setup in HireSheblySEO](https://app.hiresheblyseo.example/ai).
+For the most current setup UI and a copyable endpoint, open [Agent setup in HireShelbySEO](https://app.seo.hireshelby.com/ai).
 
 For setup prompts, plugin commands, and skill updates, see [Agent setup](/docs/agent-setup).
 
@@ -27,7 +27,7 @@ No account yet? Try the [free SEO tools](/tools).
 
 | Client | How to connect |
 | --- | --- |
-| ChatGPT on the web or desktop | [ChatGPT guide](/docs/chatgpt): the HireSheblySEO plugin, or a custom connection |
+| ChatGPT on the web or desktop | [ChatGPT guide](/docs/chatgpt): the HireShelbySEO plugin, or a custom connection |
 | Claude on the web, desktop or mobile, Claude Code, Claude Cowork | [Claude guide](/docs/claude-code-plugin): the connector, the plugin, or a custom connector |
 | Codex in the ChatGPT desktop app or the CLI | [Codex guide](/docs/codex-plugin): the plugin, or MCP only |
 | Cursor | [Below](#cursor) |
@@ -43,25 +43,25 @@ No account yet? Try the [free SEO tools](/tools).
 ```json
 {
   "mcpServers": {
-    "hiresheblyseo": {
-      "url": "https://app.hiresheblyseo.example/mcp"
+    "hireshelbyseo": {
+      "url": "https://app.seo.hireshelby.com/mcp"
     }
   }
 }
 ```
 
-4. Approve the HireSheblySEO login when prompted.
+4. Approve the HireShelbySEO login when prompted.
 
 ## Connect with an API key
 
 Use an API key in headless environments, CI, or clients where OAuth is inconvenient. API keys are personal: anything an agent does with your key acts as you in the workspace that was active when you created it.
 
-In the [HireSheblySEO app](https://app.hiresheblyseo.example/settings), open **Settings -> API keys**, create a key, and copy it when it appears. It won't be shown again.
+In the [HireShelbySEO app](https://app.seo.hireshelby.com/settings), open **Settings -> API keys**, create a key, and copy it when it appears. It won't be shown again.
 
 For Claude Code, run:
 
 ```bash
-claude mcp add --transport http --scope user hiresheblyseo https://app.hiresheblyseo.example/mcp --header "Authorization: Bearer oseo_YOUR_KEY"
+claude mcp add --transport http --scope user hireshelbyseo https://app.seo.hireshelby.com/mcp --header "Authorization: Bearer oseo_YOUR_KEY"
 ```
 
 For Cursor, add `headers` to the server entry in `mcp.json`:
@@ -69,8 +69,8 @@ For Cursor, add `headers` to the server entry in `mcp.json`:
 ```json
 {
   "mcpServers": {
-    "hiresheblyseo": {
-      "url": "https://app.hiresheblyseo.example/mcp",
+    "hireshelbyseo": {
+      "url": "https://app.seo.hireshelby.com/mcp",
       "headers": {
         "Authorization": "Bearer oseo_YOUR_KEY"
       }
@@ -82,25 +82,25 @@ For Cursor, add `headers` to the server entry in `mcp.json`:
 For Codex CLI, put the key in an environment variable and reference it:
 
 ```bash
-export HIRESHEBLYSEO_API_KEY=oseo_YOUR_KEY
-codex mcp add hiresheblyseo --url https://app.hiresheblyseo.example/mcp --bearer-token-env-var HIRESHEBLYSEO_API_KEY
+export HIRESHELBYSEO_API_KEY=oseo_YOUR_KEY
+codex mcp add hireshelbyseo --url https://app.seo.hireshelby.com/mcp --bearer-token-env-var HIRESHELBYSEO_API_KEY
 ```
 
 Any other client that supports custom HTTP headers can send `Authorization: Bearer oseo_YOUR_KEY` or `x-api-key: oseo_YOUR_KEY`.
 
 ## Workspaces and revoking access
 
-An OAuth connection or API key is tied to the workspace that was active when you authorized or created it. To use HireSheblySEO in another workspace, connect again and pick that workspace on the authorization page, or switch to it in the app before creating a key. To disconnect an agent, open [Settings](https://app.hiresheblyseo.example/settings) and choose **Disconnect** under **Connected agents**. To revoke a key, choose **Revoke key** under **API keys**. A disconnected agent has to sign in again before it can call HireSheblySEO.
+An OAuth connection or API key is tied to the workspace that was active when you authorized or created it. To use HireShelbySEO in another workspace, connect again and pick that workspace on the authorization page, or switch to it in the app before creating a key. To disconnect an agent, open [Settings](https://app.seo.hireshelby.com/settings) and choose **Disconnect** under **Connected agents**. To revoke a key, choose **Revoke key** under **API keys**. A disconnected agent has to sign in again before it can call HireShelbySEO.
 
 ## Available tools
 
-See [HireSheblySEO MCP tools](/docs/mcp-tools) for everything your agent can do through HireSheblySEO MCP, and which tools use credits.
+See [HireShelbySEO MCP tools](/docs/mcp-tools) for everything your agent can do through HireShelbySEO MCP, and which tools use credits.
 
 ## What to do after setup
 
 See the [AI Visibility guide](/docs/ai-visibility) for supported engines, research coverage, and costs.
 
-Once HireSheblySEO MCP is connected, [set up HireSheblySEO Agent Skills](/docs/skills/setup). MCP gives your agent access to HireSheblySEO data. Skills are separate `SKILL.md` files that tell your agent how to use that data for specific SEO jobs.
+Once HireShelbySEO MCP is connected, [set up HireShelbySEO Agent Skills](/docs/skills/setup). MCP gives your agent access to HireShelbySEO data. Skills are separate `SKILL.md` files that tell your agent how to use that data for specific SEO jobs.
 
 Start with one focused workflow instead of asking your agent to "do SEO" broadly.
 
@@ -116,10 +116,10 @@ Start with one focused workflow instead of asking your agent to "do SEO" broadly
 
 ## Troubleshooting
 
-If your client cannot connect, check that the server URL is exactly `https://app.hiresheblyseo.example/mcp`.
+If your client cannot connect, check that the server URL is exactly `https://app.seo.hireshelby.com/mcp`.
 
-If authorization fails, disconnect the HireSheblySEO server in your client, add it again, and repeat the login flow.
+If authorization fails, disconnect the HireShelbySEO server in your client, add it again, and repeat the login flow.
 
-If your agent cannot find a project, ask it to list HireSheblySEO projects first and use the returned project ID in later tool calls.
+If your agent cannot find a project, ask it to list HireShelbySEO projects first and use the returned project ID in later tool calls.
 
 For client-specific errors, see the troubleshooting sections for [ChatGPT](/docs/chatgpt#troubleshooting), [Claude](/docs/claude-code-plugin#troubleshooting) and [Codex](/docs/codex-plugin#troubleshooting).

@@ -68,7 +68,7 @@ export function GoogleAccountRemovalDialog({
       title="Remove Google account?"
       description={
         <>
-          This removes the account’s {name} connection from HireSheblySEO. You
+          This removes the account’s {name} connection from HireShelbySEO. You
           can reconnect it anytime.
         </>
       }

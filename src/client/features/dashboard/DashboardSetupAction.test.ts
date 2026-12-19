@@ -94,9 +94,7 @@ describe("DashboardSetupAction skills step", () => {
       const href = openLink.attr("href") ?? "";
       expect(href.startsWith(urlPrefix)).toBe(true);
       const prompt = decodeURIComponent(href.slice(urlPrefix.length));
-      expect(prompt).toContain(
-        "https://hiresheblyseo.example/docs/skills/setup",
-      );
+      expect(prompt).toContain("https://seo.hireshelby.com/docs/skills/setup");
       expect(prompt).toContain("example.com");
 
       expect($.text()).not.toContain(otherLabel);
@@ -114,7 +112,7 @@ describe("DashboardSetupAction skills step", () => {
       expect($("a[target='_blank']")).toHaveLength(0);
       expect($.text()).toContain("Copy prompt");
       expect($("pre").text()).toContain(
-        "https://hiresheblyseo.example/docs/skills/setup",
+        "https://seo.hireshelby.com/docs/skills/setup",
       );
     },
   );

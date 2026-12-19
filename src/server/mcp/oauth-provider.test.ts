@@ -55,7 +55,7 @@ vi.mock("@cloudflare/workers-oauth-provider", async (importOriginal) => {
 });
 
 vi.mock("@/lib/auth", () => ({
-  getHostedBaseUrl: () => "https://app.hiresheblyseo.example",
+  getHostedBaseUrl: () => "https://app.seo.hireshelby.com",
 }));
 
 vi.mock("@/middleware/ensure-user/hosted", () => ({
@@ -97,7 +97,7 @@ function tokenExchangeOptions(requestedScope: string[]) {
     subjectClientId: "client-1",
     userId: "user-1",
     grantId: "grant-1",
-    resource: "https://app.hiresheblyseo.example/mcp",
+    resource: "https://app.seo.hireshelby.com/mcp",
     env: {},
     scope: ["offline_access", "mcp"],
     requestedScope,
@@ -106,7 +106,7 @@ function tokenExchangeOptions(requestedScope: string[]) {
         userId: "user-1",
         userEmail: "user@example.com",
         organizationId: "org-1",
-        baseUrl: "https://app.hiresheblyseo.example",
+        baseUrl: "https://app.seo.hireshelby.com",
         clientId: "client-1",
         scopes: ["offline_access", "mcp"],
       },
@@ -143,7 +143,7 @@ async function invokeDefaultHandler(
   return rawResponse;
 }
 
-describe("HireSheblySEO OAuth provider configuration", () => {
+describe("HireShelbySEO OAuth provider configuration", () => {
   beforeEach(() => {
     mocks.options.length = 0;
     mocks.requests.length = 0;
@@ -158,12 +158,12 @@ describe("HireSheblySEO OAuth provider configuration", () => {
 
     await dispatch(
       provider,
-      new Request("https://app.hiresheblyseo.example/health"),
+      new Request("https://app.seo.hireshelby.com/health"),
     );
 
     expect(mocks.options).toHaveLength(1);
     expect(mocks.options[0]?.resourceMetadata).toMatchObject({
-      resource: "https://app.hiresheblyseo.example/mcp",
+      resource: "https://app.seo.hireshelby.com/mcp",
     });
   });
 
@@ -172,7 +172,7 @@ describe("HireSheblySEO OAuth provider configuration", () => {
 
     await dispatch(
       provider,
-      new Request("https://app.hiresheblyseo.example/health"),
+      new Request("https://app.seo.hireshelby.com/health"),
     );
 
     const callback = mocks.options[0]?.tokenExchangeCallback;
@@ -186,7 +186,7 @@ describe("HireSheblySEO OAuth provider configuration", () => {
           userId: "user-1",
           userEmail: "user@example.com",
           organizationId: "org-1",
-          baseUrl: "https://app.hiresheblyseo.example",
+          baseUrl: "https://app.seo.hireshelby.com",
           clientId: "client-1",
           scopes: ["mcp"],
         },
@@ -196,14 +196,14 @@ describe("HireSheblySEO OAuth provider configuration", () => {
 
   it.each([
     { guestClaimToken: "retired" },
-    { userEmail: "former@guest.hiresheblyseo.invalid" },
+    { userEmail: "former@guest.hireshelbyseo.invalid" },
   ])(
     "rejects refresh of an otherwise valid former guest grant (%o)",
     async (legacy) => {
       const provider = createOpenSeoOAuthProvider(() => new Response("app"));
       await dispatch(
         provider,
-        new Request("https://app.hiresheblyseo.example/health"),
+        new Request("https://app.seo.hireshelby.com/health"),
       );
       const callback = mocks.options[0]?.tokenExchangeCallback;
       if (!callback) throw new Error("Missing token exchange callback");
@@ -222,17 +222,14 @@ describe("HireSheblySEO OAuth provider configuration", () => {
 
     await dispatch(
       provider,
-      new Request(
-        "https://app.hiresheblyseo.example/api/auth/oauth2/register",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            client_name: "Perplexity",
-            redirect_uris: ["https://www.perplexity.ai/api/mcp/oauth/callback"],
-          }),
-        },
-      ),
+      new Request("https://app.seo.hireshelby.com/api/auth/oauth2/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          client_name: "Perplexity",
+          redirect_uris: ["https://www.perplexity.ai/api/mcp/oauth/callback"],
+        }),
+      }),
     );
 
     await expect(mocks.requests[0]?.json()).resolves.toMatchObject({
@@ -244,15 +241,15 @@ describe("HireSheblySEO OAuth provider configuration", () => {
     const provider = createOpenSeoOAuthProvider(() => new Response("app"));
     await dispatch(
       provider,
-      new Request("https://app.hiresheblyseo.example/health"),
+      new Request("https://app.seo.hireshelby.com/health"),
     );
 
     const response = await invokeDefaultHandler(
-      new Request("https://app.hiresheblyseo.example/api/oauth/consent", {
+      new Request("https://app.seo.hireshelby.com/api/oauth/consent", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Origin: "https://app.hiresheblyseo.example",
+          Origin: "https://app.seo.hireshelby.com",
         },
         body: JSON.stringify({ accept: false, query: "state=state-1" }),
       }),
@@ -264,7 +261,7 @@ describe("HireSheblySEO OAuth provider configuration", () => {
               redirectUri: "https://client.example/callback",
               scope: ["mcp"],
               state: "state-1",
-              issuer: "https://app.hiresheblyseo.example",
+              issuer: "https://app.seo.hireshelby.com",
             }),
         },
       },
@@ -278,7 +275,7 @@ describe("HireSheblySEO OAuth provider configuration", () => {
     ).toMatchObject({
       error: "access_denied",
       state: "state-1",
-      iss: "https://app.hiresheblyseo.example",
+      iss: "https://app.seo.hireshelby.com",
     });
   });
 
@@ -286,13 +283,11 @@ describe("HireSheblySEO OAuth provider configuration", () => {
     const provider = createOpenSeoOAuthProvider(() => new Response("app"));
     await dispatch(
       provider,
-      new Request("https://app.hiresheblyseo.example/health"),
+      new Request("https://app.seo.hireshelby.com/health"),
     );
 
     const response = await invokeDefaultHandler(
-      new Request(
-        "https://app.hiresheblyseo.example/api/auth/oauth2/authorize",
-      ),
+      new Request("https://app.seo.hireshelby.com/api/auth/oauth2/authorize"),
       {
         OAUTH_PROVIDER: {
           parseAuthRequest: () =>
@@ -301,7 +296,7 @@ describe("HireSheblySEO OAuth provider configuration", () => {
                 description: "Unsupported scope",
                 redirectUri: "https://client.example/callback",
                 state: "state-1",
-                issuer: "https://app.hiresheblyseo.example",
+                issuer: "https://app.seo.hireshelby.com",
               }),
             ),
         },
@@ -315,15 +310,13 @@ describe("HireSheblySEO OAuth provider configuration", () => {
       error: "invalid_scope",
       error_description: "Unsupported scope",
       state: "state-1",
-      iss: "https://app.hiresheblyseo.example",
+      iss: "https://app.seo.hireshelby.com",
     });
 
     // Anything other than a provider AuthorizationError is not a client error.
     await expect(
       invokeDefaultHandler(
-        new Request(
-          "https://app.hiresheblyseo.example/api/auth/oauth2/authorize",
-        ),
+        new Request("https://app.seo.hireshelby.com/api/auth/oauth2/authorize"),
         {
           OAUTH_PROVIDER: {
             parseAuthRequest: () =>
@@ -340,10 +333,10 @@ describe("HireSheblySEO OAuth provider configuration", () => {
     );
     await dispatch(
       provider,
-      new Request("https://app.hiresheblyseo.example/health"),
+      new Request("https://app.seo.hireshelby.com/health"),
     );
     const response = await invokeDefaultHandler(
-      new Request("https://app.hiresheblyseo.example/api/oauth/guest", {
+      new Request("https://app.seo.hireshelby.com/api/oauth/guest", {
         method: "POST",
       }),
       {},
@@ -355,12 +348,12 @@ describe("HireSheblySEO OAuth provider configuration", () => {
     const provider = createOpenSeoOAuthProvider(() => new Response("app"));
     await dispatch(
       provider,
-      new Request("https://app.hiresheblyseo.example/health"),
+      new Request("https://app.seo.hireshelby.com/health"),
     );
     const authorize = async (query: string, clientId = "client-1") => {
       const response = await invokeDefaultHandler(
         new Request(
-          `https://app.hiresheblyseo.example/api/auth/oauth2/authorize${query}`,
+          `https://app.seo.hireshelby.com/api/auth/oauth2/authorize${query}`,
         ),
         {
           OAUTH_PROVIDER: {

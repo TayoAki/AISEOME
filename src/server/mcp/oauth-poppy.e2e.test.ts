@@ -4,7 +4,7 @@ import { z } from "zod";
 import { createKvFake } from "./oauth-kv-test-support";
 import { createOpenSeoOAuthProvider } from "./oauth-provider";
 
-const BASE = "https://app.hiresheblyseo.example";
+const BASE = "https://app.seo.hireshelby.com";
 const MCP_RESOURCE = `${BASE}/mcp`;
 const HOST = new URL(BASE).host;
 const SITE = BASE.replace("://app.", "://");
@@ -21,7 +21,7 @@ vi.mock("cloudflare:workers", () => ({
   env: {},
 }));
 vi.mock("@/lib/auth", () => ({
-  getHostedBaseUrl: () => "https://app.hiresheblyseo.example",
+  getHostedBaseUrl: () => "https://app.seo.hireshelby.com",
 }));
 vi.mock("@/middleware/ensure-user/hosted", () => ({
   resolveHostedContext: async () => ({
@@ -209,7 +209,7 @@ describe("Poppy 1.0 discovery and CIMD private_key_jwt flow (real workers-oauth-
     expect(poppyRes.status).toBe(200);
     expect(await poppyRes.json()).toMatchObject({
       protocol_version: "1.0",
-      organization: { name: "HireSheblySEO", domain: HOST },
+      organization: { name: "HireShelbySEO", domain: HOST },
       apis: [{ type: "mcp", url: MCP_RESOURCE }],
     });
     expect(await domainPrmRes.json()).toMatchObject({

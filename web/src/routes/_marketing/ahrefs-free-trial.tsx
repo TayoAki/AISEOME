@@ -25,7 +25,7 @@ const webPageLd = {
     name: "Ahrefs",
     url: "https://ahrefs.com/",
   },
-  publisher: { "@type": "Organization", name: "HireSheblySEO", url: SITE_URL },
+  publisher: { "@type": "Organization", name: "HireShelbySEO", url: SITE_URL },
 };
 
 export const Route = createFileRoute("/_marketing/ahrefs-free-trial")({
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/_marketing/ahrefs-free-trial")({
       title: "Ahrefs Free Trial: None, and What's Free Instead",
       description: frontmatter.description,
       path: PATH,
-      titleSuffix: "HireSheblySEO",
+      titleSuffix: "HireShelbySEO",
       ogType: "article",
     }),
   component: AhrefsFreeTrialPage,
@@ -66,7 +66,7 @@ function AhrefsFreeTrialPage() {
           Try an SEO tool before you pay for one
         </p>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--color-brand-muted)]">
-          HireSheblySEO starts with $0.50 of trial credits and no credit card, then
+          HireShelbySEO starts with $0.50 of trial credits and no credit card, then
           costs $10 a month with $10 of usage included. It covers keyword
           research, backlinks, competitor research, rank tracking, and site
           audits.{" "}
@@ -80,7 +80,7 @@ function AhrefsFreeTrialPage() {
         </p>
         <div className="mt-5">
           <a
-            href="https://app.hiresheblyseo.example/sign-up"
+            href="https://app.seo.hireshelby.com/sign-up"
             className="inline-flex h-10 items-center justify-center rounded-lg bg-neutral-950 px-5 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
           >
             Start free trial

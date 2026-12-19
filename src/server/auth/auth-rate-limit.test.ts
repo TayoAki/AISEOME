@@ -2,7 +2,7 @@ import { expect, it, vi } from "vitest";
 import { throttleAuthRequest } from "./auth-rate-limit";
 
 const post = (path: string, body: unknown) =>
-  new Request(`https://app.hiresheblyseo.example${path}`, {
+  new Request(`https://app.seo.hireshelby.com${path}`, {
     method: "POST",
     headers: { "cf-connecting-ip": "203.0.113.1" },
     body: JSON.stringify(body),

@@ -1,15 +1,15 @@
 ---
 title: Open source alternative to Semrush and Ahrefs
-description: HireSheblySEO is an MIT-licensed SEO platform. Self-host it with Docker or Cloudflare, or use it hosted from $10 a month. You pay for search data by usage.
+description: HireShelbySEO is an MIT-licensed SEO platform. Self-host it with Docker or Cloudflare, or use it hosted from $10 a month. You pay for search data by usage.
 ---
 
-HireSheblySEO does keyword research, rank tracking, backlink checks, site audits, competitor research and AI visibility tracking. It has an [MCP server](/features/mcp), so an AI agent like Claude or ChatGPT can work with the same data. The code is [on GitHub](https://github.com/TayoAki/AISEOME) under the MIT license.
+HireShelbySEO does keyword research, rank tracking, backlink checks, site audits, competitor research and AI visibility tracking. It has an [MCP server](/features/mcp), so an AI agent like Claude or ChatGPT can work with the same data. The code is [on GitHub](https://github.com/TayoAki/AISEOME) under the MIT license.
 
 ## What costs money
 
-HireSheblySEO's software costs nothing. You pay for search data, such as search volumes, rankings and backlinks, which come from [DataForSEO](https://dataforseo.com/) and are charged per lookup. You either pay DataForSEO yourself or pay us to do it for you.
+HireShelbySEO's software costs nothing. You pay for search data, such as search volumes, rankings and backlinks, which come from [DataForSEO](https://dataforseo.com/) and are charged per lookup. You either pay DataForSEO yourself or pay us to do it for you.
 
-|                                   | Self-hosted                                                                                  | Hosted at app.hiresheblyseo.example                     |
+|                                   | Self-hosted                                                                                  | Hosted at app.seo.hireshelby.com                     |
 | --------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------- |
 | Software                          | $0                                                                                           | From $10 a month, with $10 of usage included |
 | Search data                       | DataForSEO's prices, paid to them. New accounts get $1 of credit. The minimum top-up is $50. | DataForSEO's price plus 28%                  |
@@ -28,7 +28,7 @@ Self-hosted, the same lookups cost about a fifth less, because you skip the 28% 
 
 ## How to self-host
 
-There are two ways to run HireSheblySEO yourself:
+There are two ways to run HireShelbySEO yourself:
 
 - [Docker](/docs/self-hosting/docker), on your own server or computer. The image is prebuilt and starts with Docker Compose.
 - [Cloudflare](/docs/self-hosting/cloudflare), with no server to run. One command deploys it to your own Cloudflare account, and it works on Cloudflare's free plan with smaller site audits.
@@ -39,27 +39,27 @@ Both need a DataForSEO API key. The [self-hosting guide](/docs/self-hosting) cov
 
 ### Is there an open source alternative to Semrush or Ahrefs?
 
-Yes. HireSheblySEO is MIT-licensed and covers the work most people use those tools for: keyword research, rank tracking, backlinks, site audits and competitor research. Semrush and Ahrefs run their own crawlers and have bigger keyword and backlink databases. HireSheblySEO buys its data from DataForSEO and charges by usage. See the full comparisons with [Semrush](/semrush-alternative) and [Ahrefs](/ahrefs-alternative).
+Yes. HireShelbySEO is MIT-licensed and covers the work most people use those tools for: keyword research, rank tracking, backlinks, site audits and competitor research. Semrush and Ahrefs run their own crawlers and have bigger keyword and backlink databases. HireShelbySEO buys its data from DataForSEO and charges by usage. See the full comparisons with [Semrush](/semrush-alternative) and [Ahrefs](/ahrefs-alternative).
 
 ### Is there an SEO tool I can self-host?
 
-Yes. HireSheblySEO runs on your own server with [Docker](/docs/self-hosting/docker), or on your own [Cloudflare](/docs/self-hosting/cloudflare) account. The first person to open it creates the admin account, and teammates join from invitation links. You bring a DataForSEO API key for the search data.
+Yes. HireShelbySEO runs on your own server with [Docker](/docs/self-hosting/docker), or on your own [Cloudflare](/docs/self-hosting/cloudflare) account. The first person to open it creates the admin account, and teammates join from invitation links. You bring a DataForSEO API key for the search data.
 
 ### Is there an open source keyword research tool?
 
-Yes. HireSheblySEO's [keyword research](/features/keyword-research) returns up to 500 ideas per search with volume, difficulty, CPC and search intent. It covers 211 countries. 94 of them have every metric, and the rest have volume and CPC only. A search costs about 5¢ on the hosted app. To try it without an account, the [free keyword generator](/keyword-generator) returns up to 20 ideas.
+Yes. HireShelbySEO's [keyword research](/features/keyword-research) returns up to 500 ideas per search with volume, difficulty, CPC and search intent. It covers 211 countries. 94 of them have every metric, and the rest have volume and CPC only. A search costs about 5¢ on the hosted app. To try it without an account, the [free keyword generator](/keyword-generator) returns up to 20 ideas.
 
 ### Are open source SEO tools free?
 
-Open source SEO software costs nothing to use. Tools that only crawl your own site, like site auditors, also cost nothing to run. Tools that show search volumes, rankings or backlinks need a paid data source, and that is true of HireSheblySEO too:
+Open source SEO software costs nothing to use. Tools that only crawl your own site, like site auditors, also cost nothing to run. Tools that show search volumes, rankings or backlinks need a paid data source, and that is true of HireShelbySEO too:
 
-- Self-hosted HireSheblySEO costs $0 for the software. DataForSEO gives new accounts $1 of credit, and its minimum top-up is $50.
-- Hosted HireSheblySEO starts at $10 a month with $10 of usage included. New accounts get $0.50 of credits to try it, with no card.
+- Self-hosted HireShelbySEO costs $0 for the software. DataForSEO gives new accounts $1 of credit, and its minimum top-up is $50.
+- Hosted HireShelbySEO starts at $10 a month with $10 of usage included. New accounts get $0.50 of credits to try it, with no card.
 
-## Why HireSheblySEO is open source
+## Why HireShelbySEO is open source
 
-Open source puts the power in the hands of the users. Anyone can self-host HireSheblySEO and use it at cost, and another company could offer the same service for less. That is a check on us: we cannot keep raising prices, so the hosted app has to stay worth paying for.
+Open source puts the power in the hands of the users. Anyone can self-host HireShelbySEO and use it at cost, and another company could offer the same service for less. That is a check on us: we cannot keep raising prices, so the hosted app has to stay worth paying for.
 
-It also means you can build on it. If you are thinking of building your own SEO tool with an AI coding agent, start from HireSheblySEO's keyword research, backlinks and rank tracking instead of rebuilding them.
+It also means you can build on it. If you are thinking of building your own SEO tool with an AI coding agent, start from HireShelbySEO's keyword research, backlinks and rank tracking instead of rebuilding them.
 
 Open source is our mission.

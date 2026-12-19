@@ -79,7 +79,7 @@ export function WrappedDeck({
   const site = (deck.project.domain ?? deck.project.name)
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-");
-  const filename = `hiresheblyseo-wrapped-${site}-${index + 1}-${kind}.png`;
+  const filename = `hireshelbyseo-wrapped-${site}-${index + 1}-${kind}.png`;
 
   const go = useCallback(
     (step: -1 | 1) =>

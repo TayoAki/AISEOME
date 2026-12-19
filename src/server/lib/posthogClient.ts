@@ -109,7 +109,7 @@ export function createPosthogClient(input: {
         queryResponseSchema,
         await request(`/api/projects/${encodeURIComponent(projectId)}/query/`, {
           query: { kind: "HogQLQuery", query: hogql },
-          name: "hiresheblyseo",
+          name: "hireshelbyseo",
         }),
       );
       return body.results.map((row) =>

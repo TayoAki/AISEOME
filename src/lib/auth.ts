@@ -507,10 +507,10 @@ function getTrustedOrigins(baseUrl: string) {
 
   if (process.env.NODE_ENV !== "production") {
     trustedOrigins.push(
-      "http://hiresheblyseo.localhost:1355",
-      "http://*.hiresheblyseo.localhost:1355",
-      "https://hiresheblyseo.localhost:1355",
-      "https://*.hiresheblyseo.localhost:1355",
+      "http://hireshelbyseo.localhost:1355",
+      "http://*.hireshelbyseo.localhost:1355",
+      "https://hireshelbyseo.localhost:1355",
+      "https://*.hireshelbyseo.localhost:1355",
     );
   }
 
@@ -550,13 +550,22 @@ function getSocialProviders() {
   // Analytics grants use (googleOAuth.ts) — so it must NOT require the
   // social-login config here, otherwise getAuth() construction would be coupled
   // to Google creds rather than just BETTER_AUTH_SECRET.
-  if (!isHostedAuthMode(env.AUTH_MODE)) {
+  // In hosted mode it is optional too: without GOOGLE_CLIENT_ID and
+  // GOOGLE_CLIENT_SECRET people sign up with email and password only.
+  if (!isHostedAuthMode(env.AUTH_MODE) || !hasGoogleSignInConfig()) {
     return {};
   }
 
   return {
     google: getGoogleSocialProviderConfig(),
   };
+}
+
+/** Whether hosted mode offers "Continue with Google". */
+export function hasGoogleSignInConfig() {
+  return Boolean(
+    env.GOOGLE_CLIENT_ID?.trim() && env.GOOGLE_CLIENT_SECRET?.trim(),
+  );
 }
 
 function getGoogleSocialProviderConfig() {
@@ -594,14 +603,13 @@ function hasHostedAuthEmailConfig() {
 }
 
 // Whether this deployment can serve its own accounts. Standalone needs only
-// the URL and the secret; hosted also needs Google sign-in, Turnstile, and
+// the URL and the secret; hosted also needs Turnstile and
 // (unless bypassed) the transactional email templates.
 export function hasBetterAuthConfig() {
   try {
     getHostedBaseUrl();
     getHostedSecret();
     if (getAuthMode(env.AUTH_MODE) === "password") return true;
-    getGoogleSocialProviderConfig();
     return (
       hasHostedTurnstileConfig(env) &&
       (Reflect.get(env, "BYPASS_EMAIL_VERIFICATION") === "true" ||

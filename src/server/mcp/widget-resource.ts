@@ -8,15 +8,15 @@ export function registerWidgetResource(server: McpServer) {
       csp: { connectDomains: [], resourceDomains: [] },
     },
     "openai/widgetDescription":
-      "HireSheblySEO Search Console performance and Google search results. Users can connect Search Console in HireSheblySEO, inspect results, and send a selection back to the conversation.",
+      "HireShelbySEO Search Console performance and Google search results. Users can connect Search Console in HireShelbySEO, inspect results, and send a selection back to the conversation.",
   };
   server.registerResource(
-    "HireSheblySEO research",
+    "HireShelbySEO research",
     MCP_WIDGET_URI,
     { mimeType: "text/html;profile=mcp-app", _meta: meta },
     async () => {
       const { default: html } =
-        await import("virtual:hiresheblyseo-mcp-widget");
+        await import("virtual:hireshelbyseo-mcp-widget");
       return {
         contents: [
           {

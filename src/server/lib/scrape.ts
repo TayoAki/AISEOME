@@ -14,8 +14,7 @@ const FETCH_TIMEOUT_MS = 10_000;
 // Covers chains like https://apex -> http://www -> https://www.
 const MAX_REDIRECTS = 3;
 const MAX_RESPONSE_BYTES = 2_000_000;
-const USER_AGENT =
-  "HireSheblySEO-Onboarding/1.0 (+https://hiresheblyseo.example)";
+const USER_AGENT = "HireShelbySEO-Onboarding/1.0 (+https://seo.hireshelby.com)";
 
 type ScrapedPage = {
   url: string;

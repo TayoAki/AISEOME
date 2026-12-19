@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hireshelbyseo": {
+      "type": "http",
+      "url": "https://app.seo.hireshelby.com/mcp"
+    }
+  }
+}

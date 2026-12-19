@@ -41,7 +41,7 @@ export async function getCodeVerifier(input: {
   const key = await crypto.subtle.importKey(
     "raw",
     new TextEncoder().encode(
-      `hiresheblyseo:${input.provider}:pkce:${input.clientSecret}`,
+      `hireshelbyseo:${input.provider}:pkce:${input.clientSecret}`,
     ),
     { name: "HMAC", hash: "SHA-256" },
     false,

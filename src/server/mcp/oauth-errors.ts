@@ -6,7 +6,7 @@ const DEAD_GRANT_REASONS = new Set([
   "refresh_token_mismatch",
 ]);
 const REAUTHORIZE_DESCRIPTION =
-  "Your HireSheblySEO sign-in has expired or was revoked. Reconnect HireSheblySEO in your agent and approve the sign-in again: https://hiresheblyseo.example/docs/agent-setup";
+  "Your HireShelbySEO sign-in has expired or was revoked. Reconnect HireShelbySEO in your agent and approve the sign-in again: https://seo.hireshelby.com/docs/agent-setup";
 
 export function handleOAuthError(error: {
   code: string;

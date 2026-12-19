@@ -4,8 +4,8 @@ import { runSelfhostChecks } from "./selfhost-preflight";
 const EVERY_APP = {
   AUTH_MODE: "everyapp",
   EVERYAPP_IDENTITY_PUBLIC_KEYS: "[]",
-  EVERYAPP_APP_ID: "hiresheblyseo",
-  EVERYAPP_AUDIENCE: "every-everyapp-hiresheblyseo",
+  EVERYAPP_APP_ID: "hireshelbyseo",
+  EVERYAPP_AUDIENCE: "every-everyapp-hireshelbyseo",
 };
 
 function check(env: Record<string, string>, key: string) {

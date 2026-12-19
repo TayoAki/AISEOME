@@ -4,10 +4,10 @@
 // OpenAI has no API or CLI for plugins: upload the zip by hand at
 // platform.openai.com/plugins, then publish once the automated scans pass.
 // ChatGPT reads only the Codex manifest, so the zip holds the contents of
-// plugins/hiresheblyseo without the Claude and Cursor manifests or the README.
+// plugins/hireshelbyseo without the Claude and Cursor manifests or the README.
 //
 // Usage: pnpm chatgpt:zip
-// Writes dist/hiresheblyseo-chatgpt-plugin-<version>.zip, named with the Codex
+// Writes dist/hireshelbyseo-chatgpt-plugin-<version>.zip, named with the Codex
 // manifest's version, and prints its absolute path.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 import { zipSync } from "fflate";
 
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
-const pluginDir = join(repoRoot, "plugins/hiresheblyseo");
+const pluginDir = join(repoRoot, "plugins/hireshelbyseo");
 const leaveOut = [".claude-plugin/", ".cursor-plugin/", "README.md"];
 
 // Files git tracks, so a Finder .DS_Store or an editor backup never ships.
@@ -49,14 +49,14 @@ if (prompts.length > 3) {
 }
 if (missing.length > 0) {
   fail(
-    `plugin.json points at ${missing.join(", ")}, which git doesn't track in plugins/hiresheblyseo.`,
+    `plugin.json points at ${missing.join(", ")}, which git doesn't track in plugins/hireshelbyseo.`,
   );
 }
 
 const zipPath = join(
   repoRoot,
   "dist",
-  `hiresheblyseo-chatgpt-plugin-${version}.zip`,
+  `hireshelbyseo-chatgpt-plugin-${version}.zip`,
 );
 const entries = Object.fromEntries(
   files.map((file) => [file, readFileSync(join(pluginDir, file))]),

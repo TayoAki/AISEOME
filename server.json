@@ -1,10 +1,10 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.tayoaki/hiresheblyseo",
-  "title": "HireSheblySEO",
+  "name": "io.github.tayoaki/hireshelbyseo",
+  "title": "HireShelbySEO",
   "description": "Keyword research, site audits, rank tracking and AI visibility for your AI agent.",
   "version": "0.1.27",
-  "websiteUrl": "https://hiresheblyseo.example",
+  "websiteUrl": "https://seo.hireshelby.com",
   "repository": {
     "url": "https://github.com/TayoAki/AISEOME",
     "source": "github"
@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://app.hiresheblyseo.example/mcp"
+      "url": "https://app.seo.hireshelby.com/mcp"
     }
   ]
 }

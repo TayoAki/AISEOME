@@ -71,7 +71,7 @@ describe("published MCP output schemas", () => {
         userId: "user_test",
         userEmail: "test@example.com",
         organizationId: "org_test",
-        baseUrl: "https://hiresheblyseo.test",
+        baseUrl: "https://hireshelbyseo.test",
         clientId: "client_test",
         scopes: ["mcp"],
       }),

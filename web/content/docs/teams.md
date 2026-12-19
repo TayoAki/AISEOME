@@ -1,9 +1,9 @@
 ---
 title: "Teams"
-description: "Invite teammates to your HireSheblySEO organization, limit them to specific projects, and what owners, admins and members can do."
+description: "Invite teammates to your HireShelbySEO organization, limit them to specific projects, and what owners, admins and members can do."
 ---
 
-Your HireSheblySEO account comes with an organization. Everyone you invite to it spends from the same credits, and opens every project or only the ones you pick. There's no per-seat fee.
+Your HireShelbySEO account comes with an organization. Everyone you invite to it spends from the same credits, and opens every project or only the ones you pick. There's no per-seat fee.
 
 ## What your team shares
 
@@ -56,7 +56,7 @@ There's no button to leave an organization. Ask the owner or an admin to remove 
 
 ## Switch organizations
 
-If you belong to more than one organization, click your email at the bottom of the sidebar and pick one under **Organization**. HireSheblySEO remembers your choice the next time you sign in. You can't create extra organizations; you join them by invitation.
+If you belong to more than one organization, click your email at the bottom of the sidebar and pick one under **Organization**. HireShelbySEO remembers your choice the next time you sign in. You can't create extra organizations; you join them by invitation.
 
 ## Agents in an organization
 
@@ -68,5 +68,5 @@ You can't delete your account while you own an organization that has other membe
 
 ## Self-hosting
 
-- **Password sign-in** (the default for Docker and Cloudflare): invitations work, but no email is sent. HireSheblySEO copies the invitation link so you can send it yourself. People can't sign up without one.
+- **Password sign-in** (the default for Docker and Cloudflare): invitations work, but no email is sent. HireShelbySEO copies the invitation link so you can send it yourself. People can't sign up without one.
 - **Cloudflare Access:** everyone shares one organization, and there's no Organization tab. To add someone, add their email to `ACCESS_ALLOWED_EMAILS` and redeploy. See [Cloudflare](/docs/self-hosting/cloudflare).

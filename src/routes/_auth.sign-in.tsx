@@ -46,6 +46,8 @@ function SignInPage() {
     isHostedMode,
     isBetterAuthMode,
     chatGptEnabled,
+    googleEnabled,
+    hostedEmailOnly,
   } = useAuthPageState(search.redirect);
   const [showEmailForm, setShowEmailForm] = useState(false);
   // The standalone Docker edition has accounts but no Google sign-in and no
@@ -53,7 +55,7 @@ function SignInPage() {
   // invitations, and a fresh installation has nobody to sign in, so its first
   // visitor is sent to create the admin account instead.
   const emailOnly = isBetterAuthMode && !isHostedMode;
-  const emailFormVisible = showEmailForm || emailOnly;
+  const emailFormVisible = showEmailForm || emailOnly || hostedEmailOnly;
   const google = useSocialAuth("google", { redirectTo });
   const chatGpt = useSocialAuth("chatgpt", { redirectTo });
   // Someone who chose "Continue with ChatGPT" in ChatGPT's connect window has
@@ -181,7 +183,7 @@ function SignInPage() {
             ) : (
               // Mirrors sign-up's "Already have an account? Sign in".
               <span>
-                New to HireSheblySEO?{" "}
+                New to HireShelbySEO?{" "}
                 <Link
                   to="/sign-up"
                   search={getSignInSearch(redirectTo)}
@@ -200,7 +202,7 @@ function SignInPage() {
           <AuthMethodChooser
             googleLabel="Continue with Google"
             disabled={!isHostedMode}
-            google={google}
+            google={googleEnabled ? google : undefined}
             chatGpt={chatGptEnabled ? chatGpt : undefined}
             onContinueWithEmail={() => {
               setShowEmailForm(true);
@@ -210,11 +212,12 @@ function SignInPage() {
           />
           {isHostedMode ? (
             <TermsAgreementNotice
-              action={
-                chatGptEnabled
-                  ? "By continuing with Google or ChatGPT"
-                  : "By continuing with Google"
-              }
+              action={`By continuing with ${[
+                googleEnabled && "Google",
+                chatGptEnabled && "ChatGPT",
+              ]
+                .filter(Boolean)
+                .join(" or ")}`}
             />
           ) : null}
           {(google.error ?? chatGpt.error) ? (

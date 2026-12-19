@@ -276,7 +276,7 @@ function mapTrailingFeatures(result: CloroGoogleResult): SerpLiveItem[] {
 }
 
 /**
- * Maps a Cloro Google Search result into HireSheblySEO's flat SerpLiveItem list.
+ * Maps a Cloro Google Search result into HireShelbySEO's flat SerpLiveItem list.
  * Organic results preserve Google's 1..N `position` order and bottom ads
  * follow organic results; Cloro returns other SERP features as separate
  * top-level blocks without cross-block page coordinates, so non-organic

@@ -1,5 +1,5 @@
 {
-  "name": "hiresheblyseo",
+  "name": "hireshelbyseo",
   "private": true,
   "sideEffects": [
     "./src/standalone-server.ts"
@@ -20,7 +20,7 @@
     "lint": "oxlint . --type-aware --report-unused-disable-directives-severity=error",
     "lint:fix": "pnpm lint --fix",
     "preview": "npm run build && vite preview --port 3001",
-    "deploy": "npm run db:migrate:prod && npm run build && wrangler deploy -c dist/hiresheblyseo_audit/wrangler.json && wrangler deploy",
+    "deploy": "npm run db:migrate:prod && npm run build && wrangler deploy -c dist/hireshelbyseo_audit/wrangler.json && wrangler deploy",
     "deploy:selfhost": "node scripts/selfhost-deploy-preflight.mjs && pnpm build:report-widgets && vite build --mode selfhost && tsc --noEmit && pnpm alchemy deploy deploy/alchemy/alchemy.run.ts --env-file .env.selfhost --stage selfhost",
     "deploy:prod": "gh workflow run deploy-production.yml --repo TayoAki/AISEOME --ref main",
     "deploy:web": "gh workflow run deploy-website.yml --repo TayoAki/AISEOME --ref main",

@@ -17,9 +17,9 @@ export const Route = createFileRoute("/_marketing/library/ai-visibility/")({
     buildPageSeo({
       title: "AI Visibility and AEO: The Strategy Library",
       description:
-        "Strategies for getting your brand named, cited and recommended by ChatGPT, Claude, Gemini, Perplexity and Google's AI answers, each with a workflow and a HireSheblySEO MCP prompt.",
+        "Strategies for getting your brand named, cited and recommended by ChatGPT, Claude, Gemini, Perplexity and Google's AI answers, each with a workflow and a HireShelbySEO MCP prompt.",
       path: PATH,
-      titleSuffix: "HireSheblySEO",
+      titleSuffix: "HireShelbySEO",
     }),
   component: AiVisibilityLibraryPage,
 });
@@ -46,7 +46,7 @@ function AiVisibilityLibraryPage() {
         <p className="mt-5 text-lg leading-8 text-[var(--color-brand-muted)]">
           How to get your brand named, cited and recommended when buyers ask AI
           what to choose. Each strategy includes a workflow and a copy-paste
-          HireSheblySEO MCP prompt.
+          HireShelbySEO MCP prompt.
         </p>
       </header>
 
@@ -83,10 +83,10 @@ function AiVisibilityLibraryPage() {
 
       <section className="mt-12">
         <h2 className="text-2xl font-semibold tracking-tight text-neutral-950">
-          What HireSheblySEO tracks
+          What HireShelbySEO tracks
         </h2>
         <p className="mt-3 max-w-3xl text-sm leading-6 text-neutral-700">
-          HireSheblySEO asks your buyers&rsquo; questions on ChatGPT, Claude, Gemini,
+          HireShelbySEO asks your buyers&rsquo; questions on ChatGPT, Claude, Gemini,
           Perplexity, Google AI Overviews and Google AI Mode, and records which
           brands each answer names and which pages it cites. Prompt Research
           finds the questions, Prompt Explorer shows one answer and the searches
@@ -98,7 +98,7 @@ function AiVisibilityLibraryPage() {
           </a>{" "}
           for the app, or run it from your assistant through the{" "}
           <a href="/docs/mcp" className={linkClass}>
-            HireSheblySEO MCP
+            HireShelbySEO MCP
           </a>{" "}
           and the{" "}
           <a href="/docs/skills/ai-visibility-audit" className={linkClass}>
@@ -114,15 +114,15 @@ function AiVisibilityLibraryPage() {
             Check what AI says about you
           </h2>
           <p className="mt-2 max-w-xl text-sm leading-6 text-[var(--color-brand-muted)]">
-            HireSheblySEO is open source. Self-host it, or use the hosted app for
+            HireShelbySEO is open source. Self-host it, or use the hosted app for
             $10/month.
           </p>
         </div>
         <a
-          href="https://app.hiresheblyseo.example/sign-up"
+          href="https://app.seo.hireshelby.com/sign-up"
           className="inline-flex h-11 shrink-0 items-center justify-center rounded-lg bg-neutral-950 px-5 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
         >
-          Start with HireSheblySEO
+          Start with HireShelbySEO
           <span aria-hidden="true" className="ml-2">
             &rarr;
           </span>

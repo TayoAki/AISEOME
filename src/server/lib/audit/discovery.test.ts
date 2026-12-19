@@ -249,10 +249,10 @@ describe("discoverUrls", () => {
 });
 
 describe("parseRobotsTxt", () => {
-  it("applies a HireSheblySEO-Audit group over the wildcard group", () => {
+  it("applies a HireShelbySEO-Audit group over the wildcard group", () => {
     const robots = parseRobotsTxt(
       "https://example.com",
-      "User-agent: *\nAllow: /\n\nUser-agent: HireSheblySEO-Audit\nDisallow: /private/",
+      "User-agent: *\nAllow: /\n\nUser-agent: HireShelbySEO-Audit\nDisallow: /private/",
     );
 
     expect(robots.isAllowed("https://example.com/private/page")).toBe(false);

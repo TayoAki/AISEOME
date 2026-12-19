@@ -19,7 +19,7 @@ vi.mock("@/lib/auth", () => ({
       createOrganization: vi.fn(),
     },
   }),
-  getHostedBaseUrl: () => "https://app.hiresheblyseo.example",
+  getHostedBaseUrl: () => "https://app.seo.hireshelby.com",
 }));
 
 vi.mock("@/server/auth/repositories/AuthRepository", () => ({
@@ -48,7 +48,7 @@ const ctx: ExecutionContext = {
 };
 
 function request(headers?: HeadersInit, method = "POST") {
-  return new Request("https://app.hiresheblyseo.example/mcp", {
+  return new Request("https://app.seo.hireshelby.com/mcp", {
     method,
     headers,
   });
@@ -110,7 +110,7 @@ describe("handleMcpApiKeyRequest", () => {
           role: "owner",
           scopes: [...MCP_OAUTH_SCOPES],
           clientId: "api_key",
-          baseUrl: "https://app.hiresheblyseo.example",
+          baseUrl: "https://app.seo.hireshelby.com",
         },
       });
     },
@@ -198,11 +198,11 @@ describe("handleMcpApiKeyRequest", () => {
 
   it.each([
     [
-      "non-HireSheblySEO bearer tokens",
+      "non-HireShelbySEO bearer tokens",
       request({ Authorization: "Bearer oauth-access-token" }),
     ],
     [
-      "non-HireSheblySEO x-api-key values",
+      "non-HireShelbySEO x-api-key values",
       request({
         "x-api-key": "some-foreign-key",
         Authorization: "Bearer oauth-access-token",

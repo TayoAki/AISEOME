@@ -51,7 +51,7 @@ const startHandler = createStartHandler(defaultStreamHandler);
 // The Content-Security-Policy goes on HTML documents that carry no policy of
 // their own, so a route that sets its own stricter CSP keeps it (two CSP
 // headers intersect, so adding a second could only confuse things). What is
-// enforced is ENFORCED_CSP. HireSheblySEO Cloud also sends the full policy
+// enforced is ENFORCED_CSP. HireShelbySEO Cloud also sends the full policy
 // report-only (csp.ts); the nonce it names reaches the document's inline
 // scripts through the router (router.tsx).
 async function appFetch(request: Request): Promise<Response> {
@@ -105,7 +105,7 @@ function fetch(
   );
 }
 
-// AUTH_MODE=everyapp: HireSheblySEO is private behind an Every App gateway, which
+// AUTH_MODE=everyapp: HireShelbySEO is private behind an Every App gateway, which
 // signs the person's identity onto every request it forwards. Fail closed on
 // anything else before routing, then resolve users per request as the other
 // modes do. Gateway calls made while serving the request forward its
@@ -139,6 +139,35 @@ function handleFetch(
   return handleAppRequest(request, env, ctx);
 }
 
+// Hostnames in REDIRECT_HOSTS (comma-separated) answer with a permanent
+// redirect to the same path on BETTER_AUTH_URL: for a product domain that
+// points at the app until a website is served there.
+function redirectListedHost(request: Request, env: Env): Response | null {
+  const listed: unknown = Reflect.get(env, "REDIRECT_HOSTS");
+  const target: unknown = Reflect.get(env, "BETTER_AUTH_URL");
+  if (typeof listed !== "string" || typeof target !== "string") return null;
+  const url = new URL(request.url);
+  // Behind a proxy or the Docker runtime the URL can carry an internal host;
+  // the host the visitor asked for is in these headers. A spoofed header only
+  // sends that client to BETTER_AUTH_URL.
+  const requested = (
+    request.headers.get("x-forwarded-host")?.split(",")[0] ??
+    request.headers.get("host") ??
+    url.host
+  )
+    .trim()
+    .toLowerCase()
+    .replace(/:\d+$/, "");
+  const hosts = listed
+    .split(",")
+    .map((host) => host.trim().toLowerCase())
+    .filter(Boolean);
+  if (!hosts.includes(requested)) return null;
+  const destination = new URL(`${url.pathname}${url.search}`, target.trim());
+  if (destination.hostname === requested) return null;
+  return Response.redirect(destination.toString(), 308);
+}
+
 async function handleAppRequest(
   request: Request,
   env: Env,
@@ -146,6 +175,8 @@ async function handleAppRequest(
 ): Promise<Response> {
   const authMode = getAuthMode(env.AUTH_MODE);
   setRuntimeAuthMode(env.AUTH_MODE);
+  const hostRedirect = redirectListedHost(request, env);
+  if (hostRedirect) return hostRedirect;
   const publicRequest = requestWithPublicOrigin(request);
   const pathname = new URL(publicRequest.url).pathname;
   ctx.waitUntil(maybeSendSelfHostHeartbeat(pathname));
@@ -208,7 +239,7 @@ async function handleAppRequest(
 }
 
 // Export Workflow classes as named exports. SiteAuditWorkflow and the
-// AuditScratchpad DO live in the hiresheblyseo-audit aux worker
+// AuditScratchpad DO live in the hireshelbyseo-audit aux worker
 // (src/audit-worker.ts); this worker reaches them via cross-script bindings.
 export { RankCheckWorkflow } from "./server/workflows/RankCheckWorkflow";
 export { AiVisibilityWorkflow } from "./server/workflows/AiVisibilityWorkflow";

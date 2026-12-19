@@ -49,7 +49,7 @@ describe("withMcpProjectAuth", () => {
           clientId: "client_123",
           scopes: ["mcp"],
         },
-        baseUrl: "https://hiresheblyseo.test",
+        baseUrl: "https://hireshelbyseo.test",
         billing: {
           userId: "user_123",
           userEmail: "alice@example.com",

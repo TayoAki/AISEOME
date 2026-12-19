@@ -217,7 +217,7 @@ describe("Analytics MCP tools on a Google Analytics project", () => {
       error: {
         code: "ga4_reconnect_required",
         actionUrl:
-          "https://hiresheblyseo.test/p/project_1/settings/integrations#analytics",
+          "https://hireshelbyseo.test/p/project_1/settings/integrations#analytics",
       },
     });
   });
@@ -619,7 +619,7 @@ describe("Analytics MCP tools on a PostHog project", () => {
       error: {
         code: "analytics_not_connected",
         actionUrl:
-          "https://hiresheblyseo.test/p/project_1/settings/integrations#analytics",
+          "https://hireshelbyseo.test/p/project_1/settings/integrations#analytics",
       },
     });
   });

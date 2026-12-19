@@ -3,7 +3,7 @@ import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
 export function baseOptions(): BaseLayoutProps {
   return {
     nav: {
-      title: <span className="font-semibold">HireSheblySEO</span>,
+      title: <span className="font-semibold">HireShelbySEO</span>,
     },
     searchToggle: {
       enabled: false,
@@ -15,12 +15,12 @@ export function baseOptions(): BaseLayoutProps {
         items: [
           {
             text: "MCP",
-            description: "Connect HireSheblySEO to AI clients.",
+            description: "Connect HireShelbySEO to AI clients.",
             url: "/docs/mcp",
           },
           {
             text: "Skills",
-            description: "Focused HireSheblySEO workflows.",
+            description: "Focused HireShelbySEO workflows.",
             url: "/docs/skills",
           },
         ],

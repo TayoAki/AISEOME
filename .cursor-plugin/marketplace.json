@@ -1,16 +1,16 @@
 {
-  "name": "hiresheblyseo",
+  "name": "hireshelbyseo",
   "owner": {
-    "name": "HireSheblySEO",
-    "email": "support@hiresheblyseo.example"
+    "name": "HireShelbySEO",
+    "email": "support@hireshelby.com"
   },
   "metadata": {
-    "description": "HireSheblySEO's official plugin marketplace for Grok Bot and Cursor."
+    "description": "HireShelbySEO's official plugin marketplace for Grok Bot and Cursor."
   },
   "plugins": [
     {
-      "name": "hiresheblyseo",
-      "source": "plugins/hiresheblyseo",
+      "name": "hireshelbyseo",
+      "source": "plugins/hireshelbyseo",
       "description": "SEO made simple. Research keywords and competitors, audit sites, track rankings, and use Search Console data from your agent."
     }
   ]

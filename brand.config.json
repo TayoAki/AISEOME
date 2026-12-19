@@ -1,8 +1,9 @@
 {
-  "name": "HireSheblySEO",
-  "slug": "hiresheblyseo",
-  "domain": "hiresheblyseo.example",
+  "name": "HireShelbySEO",
+  "slug": "hireshelbyseo",
+  "domain": "seo.hireshelby.com",
+  "emailDomain": "hireshelby.com",
   "githubRepo": "TayoAki/AISEOME",
   "containerImage": "ghcr.io/tayoaki/aiseome",
-  "mcpRegistryName": "io.github.tayoaki/hiresheblyseo"
+  "mcpRegistryName": "io.github.tayoaki/hireshelbyseo"
 }

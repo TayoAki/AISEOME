@@ -72,7 +72,7 @@ binding authorization failed".
 | Variable                                  | Value                                                |
 | ----------------------------------------- | ---------------------------------------------------- |
 | `CLOUDFLARE_ACCOUNT_ID`                   | Production account ID                                |
-| `HYPERDRIVE_ID`                           | Existing `hiresheblyseo` Hyperdrive configuration ID |
+| `HYPERDRIVE_ID`                           | Existing `hireshelbyseo` Hyperdrive configuration ID |
 | `GOOGLE_CLIENT_ID`                        | Existing Google OAuth client ID                      |
 | `TURNSTILE_SITE_KEY`                      | Existing public Turnstile site key                   |
 | `OPENAI_SIWC_CLIENT_ID`                   | OpenAI client ID for Sign in with ChatGPT; optional  |
@@ -88,7 +88,7 @@ binding authorization failed".
 | `POSTHOG_PUBLIC_KEY`                      | Existing analytics key; optional                     |
 | `POSTHOG_HOST`                            | Existing analytics ingestion host                    |
 | `OPENROUTER_MODEL`                        | Optional model override                              |
-| `HIRESHEBLYSEO_TELEMETRY_DISABLED`        | Optional telemetry setting                           |
+| `HIRESHELBYSEO_TELEMETRY_DISABLED`        | Optional telemetry setting                           |
 | `TRUSTPILOT_BUSINESS_UNIT_ID`             | Trustpilot business unit; optional                   |
 | `TRUSTPILOT_BUSINESS_USER_ID`             | Trustpilot business user; optional                   |
 | `TRUSTPILOT_TEMPLATE_ID`                  | Trustpilot invitation template; optional             |
@@ -97,7 +97,7 @@ How to create the account deletion keys is in
 [account-deletion.md](account-deletion.md#setting-it-up-in-github).
 
 The workflow fixes `AUTH_MODE=hosted`, `DATABASE_PROVIDER=postgres`,
-`BETTER_AUTH_URL=https://app.hiresheblyseo.example`, and email verification enabled.
+`BETTER_AUTH_URL=https://app.seo.hireshelby.com`, and email verification enabled.
 
 ### Sign in with ChatGPT
 
@@ -108,12 +108,12 @@ the button also stays hidden, and the server refuses ChatGPT sign-ins, until
 the `chatgpt-sign-in` feature flag is on
 (Cloudflare dashboard, no deploy): leave it off until OpenAI approves the app,
 because before that OpenAI turns away everyone but the app's developers. Register
-`https://app.hiresheblyseo.example/api/auth/oauth2/callback/chatgpt` with OpenAI as the
+`https://app.seo.hireshelby.com/api/auth/oauth2/callback/chatgpt` with OpenAI as the
 redirect URI. Set `OPENAI_SIWC_CLIENT_SECRET` only when OpenAI registered the
 client as confidential (`client_secret_basic`); a public client has no secret.
 
 ChatGPT's own connect window can offer "Continue with ChatGPT" next to "Sign in
-with HireSheblySEO". OpenAI's partnerships team turns that on; there is no dashboard
+with HireShelbySEO". OpenAI's partnerships team turns that on; there is no dashboard
 setting. ChatGPT then adds `target_flow=chatgpt_siwc` to the connector's
 authorize request, and the sign-in page starts the ChatGPT sign-in without
 another click.
@@ -123,7 +123,7 @@ implemented, so leave "Automatic logout" off in OpenAI Platform.
 
 ### Hyperdrive
 
-Keep the existing `hiresheblyseo` Hyperdrive configuration and copy its ID into
+Keep the existing `hireshelbyseo` Hyperdrive configuration and copy its ID into
 `HYPERDRIVE_ID`. Alchemy binds it to both Workers by ID rather than managing it,
 so origin credentials, caching (keep it disabled), and the origin connection
 limit (30) are changed in the Cloudflare dashboard, not in a deploy. The stack previously declared this
@@ -153,8 +153,8 @@ data-encryption migration plan, as does `CRAWLER_ACCESS_SECRET`.
 Pick the fastest option that fits. Migrations are never rolled back; keep them
 backward compatible so any of these is safe.
 
-1. **Bad code, config unchanged.** Cloudflare dashboard > Workers > `hiresheblyseo`
-   > Deployments > roll back to the previous version. Same for `hiresheblyseo-audit`
+1. **Bad code, config unchanged.** Cloudflare dashboard > Workers > `hireshelbyseo`
+   > Deployments > roll back to the previous version. Same for `hireshelbyseo-audit`
    > if it changed. Takes seconds. Alchemy state does not know about the
    > rollback, so the next workflow run redeploys whatever `main` is at.
 2. **Bad commit.** `git revert` it on `main`, merge, then dispatch the workflow
@@ -170,9 +170,9 @@ backward compatible so any of these is safe.
 
    The stack is identical, so this and the workflow can be used interchangeably.
 
-## Website (hiresheblyseo.example)
+## Website (seo.hireshelby.com)
 
-The marketing site in `web/` is a separate worker, `hiresheblyseo-landing`, deployed
+The marketing site in `web/` is a separate worker, `hireshelbyseo-landing`, deployed
 by the `Deploy website` workflow with wrangler rather than Alchemy. It runs
 automatically when a merge to `main` changes `web/**`, and can be dispatched by
 hand:
@@ -183,12 +183,12 @@ pnpm deploy:web
 
 It uses the same `production` environment and Cloudflare token. The only extra
 value is the variable `WEBSITE_TURNSTILE_SITE_KEY`, the public site key of the
-"HireSheblySEO - Marketing Site" Turnstile widget; `vite build` inlines it and refuses
+"HireShelbySEO - Marketing Site" Turnstile widget; `vite build` inlines it and refuses
 to build without a real one. The worker's runtime secrets
 (`TURNSTILE_SECRET_KEY`, `DATAFORSEO_API_KEY`, `LOOPS_API_KEY`,
 `LOOPS_PRODUCT_UPDATES_LIST_ID`, `META_PIXEL_ID`, `META_CONVERSIONS_API_TOKEN`)
 are not part of the workflow: wrangler keeps a worker's existing secrets across
 deploys, so set or rotate them from `web/` with `wrangler secret put <NAME>`.
 
-To roll back, use Cloudflare dashboard > Workers > `hiresheblyseo-landing` >
+To roll back, use Cloudflare dashboard > Workers > `hireshelbyseo-landing` >
 Deployments, or revert the commit on `main` (the revert redeploys on merge).

@@ -14,7 +14,7 @@ export function SiteFooter({ className }: { className?: string }) {
   return (
     <div className={className}>
       <Link to="/" className="text-sm font-semibold text-neutral-900">
-        HireSheblySEO
+        HireShelbySEO
       </Link>
 
       <div className="mt-6 grid grid-cols-2 gap-8 md:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]">
@@ -34,7 +34,7 @@ export function SiteFooter({ className }: { className?: string }) {
           <div>
             <p className="font-semibold text-neutral-900">AI agents</p>
             <div className="mt-2 flex flex-col gap-1.5">
-              <Link to="/features/mcp">HireSheblySEO MCP</Link>
+              <Link to="/features/mcp">HireShelbySEO MCP</Link>
               <Link to="/google-search-console-mcp">
                 Google Search Console MCP
               </Link>
@@ -45,7 +45,7 @@ export function SiteFooter({ className }: { className?: string }) {
           <div>
             <p className="font-semibold text-neutral-900">Compare</p>
             <div className="mt-2 flex flex-col gap-1.5">
-              <Link to="/hiresheblyseo-vs-dataforseo">HireSheblySEO vs DataForSEO</Link>
+              <Link to="/hireshelbyseo-vs-dataforseo">HireShelbySEO vs DataForSEO</Link>
               <Link to="/semrush-alternative">Semrush alternative</Link>
               <Link to="/semrush-pricing">Semrush pricing</Link>
               <Link to="/ahrefs-alternative">Ahrefs alternative</Link>
@@ -84,7 +84,7 @@ export function SiteFooter({ className }: { className?: string }) {
         <div>
           <p className="font-semibold text-neutral-900">Company</p>
           <div className="mt-2 flex flex-col gap-1.5">
-            <Link to="/why-hiresheblyseo">Why HireSheblySEO</Link>
+            <Link to="/why-hireshelbyseo">Why HireShelbySEO</Link>
             <Link to="/support">Support</Link>
             <Link to="/pricing">Pricing</Link>
             <a

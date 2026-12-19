@@ -3,7 +3,7 @@ title: "Embed in another dashboard"
 description: "Show a project's live rankings and Search Console data inside GoHighLevel or any dashboard that can embed a web page."
 ---
 
-An embed link shows a page of your project, live and read-only, on another site, such as a client's GoHighLevel sub-account. Viewers don't need a HireSheblySEO account, and they can't change the project or spend credits.
+An embed link shows a page of your project, live and read-only, on another site, such as a client's GoHighLevel sub-account. Viewers don't need a HireShelbySEO account, and they can't change the project or spend credits.
 
 ## Get an embed link
 
@@ -31,4 +31,4 @@ Each project has its own links, so give each client their own project.
 
 ## Self-hosting
 
-Embed links need accounts, so they work on HireSheblySEO Cloud and on self-hosted installs with their own sign-in.
+Embed links need accounts, so they work on HireShelbySEO Cloud and on self-hosted installs with their own sign-in.

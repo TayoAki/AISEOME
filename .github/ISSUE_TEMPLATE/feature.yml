@@ -37,6 +37,6 @@ body:
     id: context
     attributes:
       label: Extra context
-      description: Optional. Reproduction steps, error text, screenshots, links, HireSheblySEO version, and whether you use app.hiresheblyseo.example, Docker or Cloudflare self-hosting.
+      description: Optional. Reproduction steps, error text, screenshots, links, HireShelbySEO version, and whether you use app.seo.hireshelby.com, Docker or Cloudflare self-hosting.
     validations:
       required: false

@@ -23,7 +23,7 @@ export function StatusScreen({
   footer,
   size = "md",
 }: {
-  /** Show the HireSheblySEO logo, for screens outside the app shell. */
+  /** Show the HireShelbySEO logo, for screens outside the app shell. */
   logo?: boolean;
   title?: ReactNode;
   description?: ReactNode;

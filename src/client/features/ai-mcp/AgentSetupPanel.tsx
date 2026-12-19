@@ -9,10 +9,10 @@ import {
 import { captureClientEvent } from "@/client/lib/posthog";
 
 export const AGENT_SETUP_DOCS_URL =
-  "https://hiresheblyseo.example/docs/agent-setup";
+  "https://seo.hireshelby.com/docs/agent-setup";
 
 export const AGENT_SETUP_DESCRIPTION =
-  "Copy the setup prompt and paste it into your agent. It configures HireSheblySEO for you.";
+  "Copy the setup prompt and paste it into your agent. It configures HireShelbySEO for you.";
 
 export function AgentSetupPanel({ prompt }: { prompt: string }) {
   return (

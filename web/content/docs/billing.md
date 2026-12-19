@@ -1,9 +1,9 @@
 ---
 title: "Plans, credits and billing"
-description: "What each plan includes, what uses credits, and how to manage top-ups, plan changes and invoices on hosted HireSheblySEO."
+description: "What each plan includes, what uses credits, and how to manage top-ups, plan changes and invoices on hosted HireShelbySEO."
 ---
 
-Hosted HireSheblySEO has a monthly plan that includes credits. Looking up new SEO data spends those credits. The app shows credits in dollars, so $1 of credits buys $1 of usage. For current prices and a usage estimator, see [Pricing](/pricing).
+Hosted HireShelbySEO has a monthly plan that includes credits. Looking up new SEO data spends those credits. The app shows credits in dollars, so $1 of credits buys $1 of usage. For current prices and a usage estimator, see [Pricing](/pricing).
 
 ## Plans
 
@@ -21,11 +21,11 @@ Signing up needs no card. A paid plan adds:
 - Site audits of up to 10,000 pages, instead of 50.
 - Buying extra credits and auto-reload.
 
-Yearly plans cost the same as 10 months. Choose Yearly when you subscribe. To move a monthly plan to yearly, write to [support@hiresheblyseo.example](mailto:support@hiresheblyseo.example).
+Yearly plans cost the same as 10 months. Choose Yearly when you subscribe. To move a monthly plan to yearly, write to [support@hireshelby.com](mailto:support@hireshelby.com).
 
 ## What uses credits
 
-Credits pay for new data you look up. Each lookup costs what the data costs HireSheblySEO plus 28%.
+Credits pay for new data you look up. Each lookup costs what the data costs HireShelbySEO plus 28%.
 
 **Uses credits:**
 
@@ -65,21 +65,21 @@ Open **Billing** from the menu under your email at the bottom of the sidebar. On
 - **Upgrade:** click **Change plan**, then **Upgrade** on the plan you want. You pay the new plan's full price today, and your billing cycle starts over. Credits you haven't used carry over until the new plan renews.
 - **Downgrade:** choose **Email us to switch** on the cheaper plan.
 - **Cancel or change your card:** click **Manage subscription** to open the Stripe billing portal. After you cancel, your plan stays active until the end of the period you paid for.
-- **Failed payment:** HireSheblySEO emails you a link to a **Fix your payment** page. Nothing is turned off straight away. Click **Open billing portal** to update your card.
+- **Failed payment:** HireShelbySEO emails you a link to a **Fix your payment** page. Nothing is turned off straight away. Click **Open billing portal** to update your card.
 
 ## Usage and invoices
 
 - **Usage** shows what your organization spent in the last 30 days, by day, by feature and by project.
 - **Invoices** lists your last 12 invoices with a **PDF** download for each. Older invoices are in **Manage subscription**. New organizations get email receipts by default. Use **Email me a receipt for each invoice** to choose whether Stripe sends a receipt to your billing email after each payment.
 
-Checkout asks for your company name, tax ID and billing address so they appear on invoices. To correct them on an invoice, email [support@hiresheblyseo.example](mailto:support@hiresheblyseo.example).
+Checkout asks for your company name, tax ID and billing address so they appear on invoices. To correct them on an invoice, email [support@hireshelby.com](mailto:support@hireshelby.com).
 
 ## Refunds
 
-Subscriptions have a 30-day money-back guarantee: email [support@hiresheblyseo.example](mailto:support@hiresheblyseo.example) within 30 days of the charge. The guarantee doesn't cover bought credits.
+Subscriptions have a 30-day money-back guarantee: email [support@hireshelby.com](mailto:support@hireshelby.com) within 30 days of the charge. The guarantee doesn't cover bought credits.
 
 If a check or audit failed and still used credits, email support with the project, what you ran and when it ran.
 
 ## Self-hosting
 
-Self-hosted HireSheblySEO has no plan, no credits and no Billing page. You pay DataForSEO directly for SEO data, and OpenRouter for AI features if you use them. See [Self-hosting](/docs/self-hosting).
+Self-hosted HireShelbySEO has no plan, no credits and no Billing page. You pay DataForSEO directly for SEO data, and OpenRouter for AI features if you use them. See [Self-hosting](/docs/self-hosting).

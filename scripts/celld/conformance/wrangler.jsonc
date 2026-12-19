@@ -1,4 +1,4 @@
-// A Worker that exercises the parts of the Workers runtime contract HireSheblySEO
+// A Worker that exercises the parts of the Workers runtime contract HireShelbySEO
 // relies on. conformance.sh runs it on the standalone image's celld.
 {
   "name": "conformance",

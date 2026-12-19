@@ -35,7 +35,7 @@ export const stripeProjectsGrants = sqliteTable(
   ],
 );
 
-// A provisioned `hiresheblyseo/api` resource: one MCP API key in the organization.
+// A provisioned `hireshelbyseo/api` resource: one MCP API key in the organization.
 // Removing the resource deletes the row.
 export const stripeProjectsResources = sqliteTable(
   "stripe_projects_resource",

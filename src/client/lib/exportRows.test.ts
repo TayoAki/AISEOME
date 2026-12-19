@@ -44,12 +44,12 @@ describe("exportRows", () => {
       feature: "domain_overview",
       headers: ["Keyword"],
       rows: [["seo audit"]],
-      filename: "hiresheblyseo.example-keywords",
+      filename: "seo.hireshelby.com-keywords",
     });
 
     expect(downloadFile).toHaveBeenCalledWith(
       '"Keyword"\n"seo audit"',
-      "hiresheblyseo.example-keywords.xls",
+      "seo.hireshelby.com-keywords.xls",
       "text/csv",
     );
     expect(captureClientEvent).toHaveBeenCalledWith("data:export", {

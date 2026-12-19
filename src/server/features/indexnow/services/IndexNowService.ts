@@ -85,7 +85,7 @@ async function checkKeyFile(host: string, key: string): Promise<KeyFileStatus> {
     response = await publicFetch(await normalizeAndValidateStartUrl(url), {
       headers: {
         "user-agent":
-          "HireSheblySEO-IndexNow/1.0 (+https://hiresheblyseo.example)",
+          "HireShelbySEO-IndexNow/1.0 (+https://seo.hireshelby.com)",
       },
       redirect: "manual",
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),

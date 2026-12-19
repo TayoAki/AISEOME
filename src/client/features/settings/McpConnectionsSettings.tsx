@@ -91,7 +91,7 @@ export function McpConnectionsSettings() {
     <Section
       title="Connected agents"
       count={connectionsQuery.data?.length || undefined}
-      description="AI clients signed in to HireSheblySEO with OAuth or added through Stripe Projects."
+      description="AI clients signed in to HireShelbySEO with OAuth or added through Stripe Projects."
       flush
     >
       {connectionsQuery.isPending ? (
@@ -141,8 +141,8 @@ export function McpConnectionsSettings() {
           onConfirm={() => disconnectMutation.mutate(disconnecting)}
         >
           {disconnecting.kind === "oauth"
-            ? "It will have to sign in to HireSheblySEO again."
-            : "Stripe can't create new keys, and the keys it created stop working. Run stripe projects add hiresheblyseo/api to connect again."}
+            ? "It will have to sign in to HireShelbySEO again."
+            : "Stripe can't create new keys, and the keys it created stop working. Run stripe projects add hireshelbyseo/api to connect again."}
         </ConfirmAction>
       ) : null}
     </Section>

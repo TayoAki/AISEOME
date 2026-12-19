@@ -41,7 +41,7 @@ test("a late failure keeps useful rows and retries only when asked", async ({
   expect(
     await page.evaluate(
       async () =>
-        (await (await caches.open("hiresheblyseo-keyword-results")).keys())
+        (await (await caches.open("hireshelbyseo-keyword-results")).keys())
           .length,
     ),
   ).toBe(0);

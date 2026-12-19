@@ -1,18 +1,18 @@
 {
   "$schema": "https://stripe.com/stripe-app.schema.json",
-  "id": "so.hiresheblyseo.provider",
-  "name": "HireSheblySEO",
+  "id": "so.hireshelbyseo.provider",
+  "name": "HireShelbySEO",
   "version": "0.2.0",
   "icon": "./icon.png",
   "extensions": null,
   "permissions": [
     {
       "permission": "secret_write",
-      "purpose": "Store the OAuth client secret Stripe presents at HireSheblySEO's token endpoint."
+      "purpose": "Store the OAuth client secret Stripe presents at HireShelbySEO's token endpoint."
     },
     {
       "permission": "provisioning_account_request_write",
-      "purpose": "Create and sign in to HireSheblySEO accounts for Stripe Projects."
+      "purpose": "Create and sign in to HireShelbySEO accounts for Stripe Projects."
     }
   ],
   "allowed_redirect_uris": [
@@ -22,12 +22,12 @@
   "stripe_api_access_type": "oauth",
   "sandbox_install_compatible": true,
   "provisioning": {
-    "base_url": "https://app.hiresheblyseo.example/api/stripe-projects",
+    "base_url": "https://app.seo.hireshelby.com/api/stripe-projects",
     "oauth_scopes": [
       "mcp"
     ],
-    "oauth_token_endpoint": "https://app.hiresheblyseo.example/api/stripe-projects/oauth/token",
-    "oauth_client_id": "hiresheblyseo-stripe-projects",
+    "oauth_token_endpoint": "https://app.seo.hireshelby.com/api/stripe-projects/oauth/token",
+    "oauth_client_id": "hireshelbyseo-stripe-projects",
     "oauth_client_secret_secret_store_key": "oauth_client_secret",
     "capabilities": [
       "resources:deprovision"
@@ -35,6 +35,6 @@
     "deep_link_purposes": [
       "dashboard"
     ],
-    "llm_context": "https://hiresheblyseo.example/stripe-projects/llm-context.md"
+    "llm_context": "https://seo.hireshelby.com/stripe-projects/llm-context.md"
   }
 }

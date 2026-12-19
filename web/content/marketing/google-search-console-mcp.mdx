@@ -10,7 +10,7 @@ There are several, all from other developers. As of December 2026, Google does n
 A GSC MCP server lets an AI assistant such as Claude or ChatGPT read your Search Console data, so you can ask about clicks, impressions, rankings and indexing in plain English. You have two kinds of option:
 
 - An open-source server you run yourself. These are free. You create a Google Cloud project, enable the Search Console API, make your own credentials, and keep the server running on your computer.
-- A hosted server. The provider handles the Google connection, and you sign in with Google. HireSheblySEO is one of these.
+- A hosted server. The provider handles the Google connection, and you sign in with Google. HireShelbySEO is one of these.
 
 ### The open-source servers
 
@@ -21,35 +21,35 @@ These are the two that come up most often when people compare:
 
 Both are good if you are comfortable in the Google Cloud console and only need Search Console data. Both need a Google Cloud project.
 
-### Where HireSheblySEO fits
+### Where HireShelbySEO fits
 
-HireSheblySEO's Search Console MCP is hosted, so there is no Google Cloud project to create. You sign up, connect your property, and start asking. It is read-only: your agent can read performance data and inspect URLs, and it can't change anything in your account. The same connection also gives your agent keyword research, rank tracking and backlink data, which Search Console doesn't have. It costs $10 a month, and the Search Console tools use no credits. HireSheblySEO is open source too, so you can [self-host it](/docs/self-hosting) with your own Google OAuth client.
+HireShelbySEO's Search Console MCP is hosted, so there is no Google Cloud project to create. You sign up, connect your property, and start asking. It is read-only: your agent can read performance data and inspect URLs, and it can't change anything in your account. The same connection also gives your agent keyword research, rank tracking and backlink data, which Search Console doesn't have. It costs $10 a month, and the Search Console tools use no credits. HireShelbySEO is open source too, so you can [self-host it](/docs/self-hosting) with your own Google OAuth client.
 
 ## Set up in three steps
 
-1. Sign up for HireSheblySEO ($10/month).
+1. Sign up for HireShelbySEO ($10/month).
 2. Go through the onboarding. When prompted, click **Connect Search Console** and pick your property.
-3. Add the HireSheblySEO MCP endpoint to your client (steps below) and approve the HireSheblySEO login when prompted.
+3. Add the HireShelbySEO MCP endpoint to your client (steps below) and approve the HireShelbySEO login when prompted.
 
-In ChatGPT or Claude, add HireSheblySEO from their directories:
+In ChatGPT or Claude, add HireShelbySEO from their directories:
 
 <AddToAgentButtons />
 
 For other clients, the hosted MCP server URL is:
 
 ```txt
-https://app.hiresheblyseo.example/mcp
+https://app.seo.hireshelby.com/mcp
 ```
 
 ### Claude Code
 
 ```bash
-claude mcp add --transport http --scope user hiresheblyseo https://app.hiresheblyseo.example/mcp
+claude mcp add --transport http --scope user hireshelbyseo https://app.seo.hireshelby.com/mcp
 ```
 
 ### Claude
 
-Add the [HireSheblySEO connector](https://hiresheblyseo.example/docs/claude-code-plugin#custom-connector) from Claude's directory and sign in. It works in Claude on the web, desktop and mobile. You can also open **Customize → Connectors** in Claude, search for HireSheblySEO, and select **Connect to Claude**.
+Add the [HireShelbySEO connector](https://seo.hireshelby.com/docs/claude-code-plugin#custom-connector) from Claude's directory and sign in. It works in Claude on the web, desktop and mobile. You can also open **Customize → Connectors** in Claude, search for HireShelbySEO, and select **Connect to Claude**.
 
 ### Cursor
 
@@ -59,8 +59,8 @@ Add the [HireSheblySEO connector](https://hiresheblyseo.example/docs/claude-code
 ```json
 {
   "mcpServers": {
-    "hiresheblyseo": {
-      "url": "https://app.hiresheblyseo.example/mcp"
+    "hireshelbyseo": {
+      "url": "https://app.seo.hireshelby.com/mcp"
     }
   }
 }
@@ -69,10 +69,10 @@ Add the [HireSheblySEO connector](https://hiresheblyseo.example/docs/claude-code
 ### Codex CLI
 
 ```bash
-codex mcp add hiresheblyseo --url https://app.hiresheblyseo.example/mcp
+codex mcp add hireshelbyseo --url https://app.seo.hireshelby.com/mcp
 ```
 
-For ChatGPT web or desktop, follow the [ChatGPT setup steps and plan requirements](/docs/chatgpt). For other remote MCP clients, add `https://app.hiresheblyseo.example/mcp` and sign in. Full setup and troubleshooting live in the [MCP docs](/docs/mcp).
+For ChatGPT web or desktop, follow the [ChatGPT setup steps and plan requirements](/docs/chatgpt). For other remote MCP clients, add `https://app.seo.hireshelby.com/mcp` and sign in. Full setup and troubleshooting live in the [MCP docs](/docs/mcp).
 
 ### The DIY way (open-source GSC MCP servers)
 
@@ -103,7 +103,7 @@ The agent can read and inspect. It cannot change anything in your account.
 
 ## What it costs
 
-The Search Console tools use zero credits — Google doesn't charge you to read your own data, so reading it through HireSheblySEO never burns usage. They're included with the HireSheblySEO plan ($10/month, which includes monthly usage credits for the research tools), alongside the credit-based tools (keyword research, rank tracking, backlinks) that run through the same MCP endpoint. HireSheblySEO is also open source, so you can self-host it instead. See the FAQ below.
+The Search Console tools use zero credits — Google doesn't charge you to read your own data, so reading it through HireShelbySEO never burns usage. They're included with the HireShelbySEO plan ($10/month, which includes monthly usage credits for the research tools), alongside the credit-based tools (keyword research, rank tracking, backlinks) that run through the same MCP endpoint. HireShelbySEO is also open source, so you can self-host it instead. See the FAQ below.
 
 ## The best Google Search Console MCP servers compared
 
@@ -113,19 +113,19 @@ The Search Console tools use zero credits — Google doesn't charge you to read 
 
 ### What does it cost?
 
-The Search Console MCP tools are included with the $10/month HireSheblySEO plan (which comes with a 30-day money-back guarantee) and use zero credits. HireSheblySEO's other tools (keyword research, rank tracking, backlinks) use the usage credits included with the plan, through the same endpoint. If you self-host, the software costs nothing and the Search Console tools use no paid data.
+The Search Console MCP tools are included with the $10/month HireShelbySEO plan (which comes with a 30-day money-back guarantee) and use zero credits. HireShelbySEO's other tools (keyword research, rank tracking, backlinks) use the usage credits included with the plan, through the same endpoint. If you self-host, the software costs nothing and the Search Console tools use no paid data.
 
 ### Is it open source?
 
-Yes. HireSheblySEO is open source under the MIT license, so you can [self-host](/docs/self-hosting) the whole thing, including the Search Console MCP. The software is free and Google doesn't charge for Search Console data. The keyword, rank and backlink tools need your own DataForSEO account, where the minimum top-up is $50. The one-click connection here uses HireSheblySEO's hosted Google app. If you self-host, you bring your own Google OAuth client, the same Cloud-console step the hosted version saves you.
+Yes. HireShelbySEO is open source under the MIT license, so you can [self-host](/docs/self-hosting) the whole thing, including the Search Console MCP. The software is free and Google doesn't charge for Search Console data. The keyword, rank and backlink tools need your own DataForSEO account, where the minimum top-up is $50. The one-click connection here uses HireShelbySEO's hosted Google app. If you self-host, you bring your own Google OAuth client, the same Cloud-console step the hosted version saves you.
 
 ### Is it read-only?
 
-Yes. HireSheblySEO requests read-only access (`webmasters.readonly`). Your agent can read performance data and inspect URLs, but it can't change your account.
+Yes. HireShelbySEO requests read-only access (`webmasters.readonly`). Your agent can read performance data and inspect URLs, but it can't change your account.
 
 ### Which AI clients work?
 
-Any MCP client, including Claude Code, Claude Desktop, Cursor, Codex, and OpenClaw. Add the HireSheblySEO MCP endpoint and sign in.
+Any MCP client, including Claude Code, Claude Desktop, Cursor, Codex, and OpenClaw. Add the HireShelbySEO MCP endpoint and sign in.
 
 ### How fresh is the data?
 

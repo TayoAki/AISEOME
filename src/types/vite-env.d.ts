@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-declare module "virtual:hiresheblyseo-mcp-widget" {
+declare module "virtual:hireshelbyseo-mcp-widget" {
   const html: string;
   export default html;
 }

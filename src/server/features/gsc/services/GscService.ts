@@ -182,7 +182,7 @@ async function setSite(input: {
   if (!grants.some((grant) => grant.accountId === input.accountId)) {
     throw new AppError(
       "NOT_FOUND",
-      "That Google account isn't connected to your HireSheblySEO account.",
+      "That Google account isn't connected to your HireShelbySEO account.",
     );
   }
 

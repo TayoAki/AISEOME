@@ -78,7 +78,7 @@ it("obeys robots.txt, for this crawler's name and for everyone", async () => {
     "https://example.com/robots.txt",
     () =>
       new Response(
-        "User-agent: *\nDisallow: /private\n\nUser-agent: hiresheblyseo-reports\nDisallow: /pricing",
+        "User-agent: *\nDisallow: /private\n\nUser-agent: hireshelbyseo-reports\nDisallow: /pricing",
       ),
   );
   pages.set("https://example.com/private", () => html("open to us"));

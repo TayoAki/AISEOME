@@ -3,11 +3,11 @@ name: keyword-research
 description: "Discover keyword opportunities, evaluate metrics and SERPs, and save/tag promising terms."
 ---
 
-# HireSheblySEO Keyword Research
+# HireShelbySEO Keyword Research
 
 ## Goal
 
-Turn seed topics into a prioritized keyword opportunity set using HireSheblySEO MCP data. The output should help the user decide what to target, what to save, and what to research next.
+Turn seed topics into a prioritized keyword opportunity set using HireShelbySEO MCP data. The output should help the user decide what to target, what to save, and what to research next.
 
 ## Required inputs
 
@@ -30,7 +30,7 @@ The project-context tools are free and shared with the app and other agents.
 
 Deliver through the `seo-report` skill, saving with `skill: "keyword-research"`. If that skill is not available, say so and stop before writing HTML.
 
-## HireSheblySEO MCP tools
+## HireShelbySEO MCP tools
 
 - `research_keywords`: primary discovery tool. Use 1-5 seeds per call and prefer 150 results unless the user asks for exhaustive research. For demand in one city, county, or region, call `search_serp_locations` and pass the returned `locationName` on the seed: volume, CPC, and competition become local; keyword ideas, KD, and intent stay national.
 - `get_keyword_metrics`: hydrate up to 700 known keywords with volume, keyword difficulty (KD), search intent, CPC, and monthly trends in one call. Use it to score candidate or known terms — including the Search Console striking-distance queries from step 1.
@@ -76,12 +76,12 @@ Use the report shape from `get_report_format`: the verdict, "What to do", the mo
    - No table. The page's other keywords are rows in the keyword list.
 3. **The keyword list**: one table of every keyword worth keeping, grouped by the page each belongs to: Keyword | Est. searches a month | KD | Page. The lead keywords are the `pick` rows. Leave CPC out unless it decided something. Open with one line saying how to use it: the marked rows are the plan, the rest are for the same pages or for later. Add a bar chart only when it compares demand between the pages.
 4. **Left out**: only when the reader would expect a term that is missing. One line, then a closed `<details>` holding one table: Keyword | Why not.
-5. **How this report was made**: opens with the skill link line from the report format, pointing at `https://hiresheblyseo.example/docs/skills/keyword-research` ("HireSheblySEO Keyword Research skill"), then which tools returned what. Metrics HireSheblySEO did not return and close-variant volumes that are one bucket go under Not established.
+5. **How this report was made**: opens with the skill link line from the report format, pointing at `https://seo.hireshelby.com/docs/skills/keyword-research` ("HireShelbySEO Keyword Research skill"), then which tools returned what. Metrics HireShelbySEO did not return and close-variant volumes that are one bucket go under Not established.
 
 Ask whether to save the chosen keywords, or to run keyword clustering on the list, in chat after the link. The report does not carry questions.
 
 ## Guardrails
 
-- Do not invent metrics. If HireSheblySEO does not return a value, write `unknown`.
+- Do not invent metrics. If HireShelbySEO does not return a value, write `unknown`.
 - Do not call `save_keywords` without explicit confirmation.
 - Prefer business-fit and intent-fit over chasing the largest volume term.

@@ -72,8 +72,9 @@ export const Route = createFileRoute("/_auth/sign-up")({
 function SignUpPage() {
   const search = Route.useSearch();
   const navigate = useNavigate();
-  const { redirectTo, isHostedMode, isBetterAuthMode, chatGptEnabled } =
-    useAuthPageState(search.redirect);
+  const authPage = useAuthPageState(search.redirect);
+  const { redirectTo, isHostedMode, isBetterAuthMode, googleEnabled } =
+    authPage;
   // Google or ChatGPT signing in to an account that already exists goes here;
   // a new account goes to postSignupRedirect.
   const existingAccountRedirect = getExistingAccountRedirect(
@@ -107,7 +108,7 @@ function SignUpPage() {
   // instead of opening Google again.
   const startedGoogle = useRef(false);
   useEffect(() => {
-    if (search.method !== "google" || !isHostedMode || startedGoogle.current) {
+    if (search.method !== "google" || !googleEnabled || startedGoogle.current) {
       return;
     }
     startedGoogle.current = true;
@@ -117,7 +118,7 @@ function SignUpPage() {
       replace: true,
     });
     void google.start();
-  }, [google, isHostedMode, navigate, search]);
+  }, [google, googleEnabled, navigate, search]);
   // The standalone Docker edition: no Google, no email verification, and the
   // server accepts a sign-up only for the first account or an invited address
   // (src/server/standalone/sign-up.ts).
@@ -128,7 +129,8 @@ function SignUpPage() {
     enabled: standalone,
   });
   const firstAccount = signUpStatus.data?.firstAccount === true;
-  const emailFormVisible = showEmailForm || standalone;
+  const emailFormVisible =
+    showEmailForm || standalone || authPage.hostedEmailOnly;
 
   // Turnstile is active only in hosted mode with a configured site key.
   const isTurnstileEnabled = isHostedMode && Boolean(TURNSTILE_SITE_KEY);
@@ -165,7 +167,7 @@ function SignUpPage() {
           );
         }
         const result = await authClient.signUp.email({
-          name: email.split("@")[0] || "HireSheblySEO User",
+          name: email.split("@")[0] || "HireShelbySEO User",
           email,
           password: value.password,
           callbackURL: verificationCallbackURL.toString(),
@@ -312,8 +314,8 @@ function SignUpPage() {
           <AuthMethodChooser
             googleLabel="Continue with Google"
             disabled={!isHostedMode}
-            google={google}
-            chatGpt={chatGptEnabled ? chatGpt : undefined}
+            google={googleEnabled ? google : undefined}
+            chatGpt={authPage.chatGptEnabled ? chatGpt : undefined}
             onContinueWithEmail={() => {
               setShowEmailForm(true);
               google.clearError();

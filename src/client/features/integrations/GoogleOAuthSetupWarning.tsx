@@ -14,7 +14,7 @@ export function GoogleOAuthSetupWarning({
 }) {
   if (isEveryAppClientAuthMode()) {
     // Google connects through the gateway, which holds the Google client;
-    // HireSheblySEO holds none here (server/features/google/googleAccess.ts).
+    // HireShelbySEO holds none here (server/features/google/googleAccess.ts).
     return (
       <div className="o-ws-note">
         <InfoIcon aria-hidden />
@@ -50,7 +50,7 @@ export function GoogleOAuthSetupWarning({
       <div className="o-ws-note-text">
         <p>
           <b>Google OAuth client not configured.</b> Add your Google client ID
-          and secret to this HireSheblySEO deployment before connecting{" "}
+          and secret to this HireShelbySEO deployment before connecting{" "}
           {integrationName}.
         </p>
         <p>

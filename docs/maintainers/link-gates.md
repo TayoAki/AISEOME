@@ -1,6 +1,6 @@
 # Link gates
 
-`hiresheblyseo.example/r/<slug>` is a link we put in an X post. The page asks the visitor
+`seo.hireshelby.com/r/<slug>` is a link we put in an X post. The page asks the visitor
 to copy that post's link (Share, then Copy link) and paste it in. If the pasted
 link is one of the gate's accepted posts, the page sends them to the gate's
 destination. The destination is only sent to the browser after a match.
@@ -12,7 +12,7 @@ keyed by its slug (lowercase letters, digits and dashes):
 {
   "title": "The AEO playbook",
   "description": "How to get recommended by ChatGPT, Claude, Gemini and Google AI.",
-  "destination": "https://hiresheblyseo.example/...",
+  "destination": "https://seo.hireshelby.com/...",
   "posts": ["2130000000000000000"]
 }
 ```

@@ -69,12 +69,18 @@ export function readBrand(file) {
       throw new Error(`${file}: "${field}" must be a non-empty string`);
     }
   }
+  if ("emailDomain" in brand && typeof brand.emailDomain !== "string") {
+    throw new Error(`${file}: "emailDomain" must be a string`);
+  }
   if (!/^[a-z][a-z0-9-]*$/.test(brand.slug)) {
     throw new Error(`${file}: "slug" must be lowercase letters, digits, -`);
   }
   return brand;
 }
 
+// Addresses such as support@ use `emailDomain` when it is set: the product
+// can live on a subdomain while mail goes to the company's own domain.
+const emailDomain = (b) => b.emailDomain?.trim() || b.domain;
 const envPrefix = (b) => b.slug.toUpperCase().replaceAll("-", "_");
 const underscoreSlug = (b) => b.slug.replaceAll("-", "_");
 const escapeDots = (s) => s.replaceAll(".", "\\.");
@@ -115,6 +121,7 @@ function upstreamRules(b) {
     // Upstream's DataForSEO affiliate code.
     ["?aff=255379", ""],
     ["&aff=255379", ""],
+    ["@openseo.so", `@${emailDomain(b)}`],
     ["openseo\\.so", escapeDots(b.domain)],
     ["openseo.so", b.domain],
     ["OpenSEO", b.name],
@@ -132,6 +139,7 @@ function upstreamRules(b) {
 function renameRules(prev, b) {
   if (!prev) return [];
   const pairs = [
+    [`@${emailDomain(prev)}`, `@${emailDomain(b)}`],
     [escapeDots(prev.domain), escapeDots(b.domain)],
     [prev.domain, b.domain],
     [`${envPrefix(prev)}_`, `${envPrefix(b)}_`],

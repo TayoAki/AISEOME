@@ -6,7 +6,7 @@ const mocks = vi.hoisted(() => ({
   connectUrl: vi.fn(),
   env: {} as Record<string, unknown>,
   /** What `gatewayCallFor()` answers: the served request. */
-  served: new Request("https://hiresheblyseo.example.com/"),
+  served: new Request("https://seo.hireshelby.com.com/"),
 }));
 
 vi.mock("@every-app/sdk/server", () => ({
@@ -57,7 +57,7 @@ describe("Google through the Every App gateway", () => {
 
     const status = await getGatewayGoogleStatus();
 
-    // The member's own connection to HireSheblySEO: there is no organization
+    // The member's own connection to HireShelbySEO: there is no organization
     // connection any more.
     expect(mocks.integrationStatus).toHaveBeenCalledWith({
       env: mocks.env,
@@ -144,17 +144,17 @@ describe("Google through the Every App gateway", () => {
 
   it("sends a Connect click to the gateway's connect page and back", async () => {
     mocks.connectUrl.mockReturnValue(
-      "https://apps.example.com/connect/google-workspace?return=https%3A%2F%2Fhiresheblyseo.example.com%2Fintegrations",
+      "https://apps.example.com/connect/google-workspace?return=https%3A%2F%2Fseo.hireshelby.com.com%2Fintegrations",
     );
 
     const url = await getGatewayGoogleConnectUrl(
-      "https://hiresheblyseo.example.com/integrations",
+      "https://seo.hireshelby.com.com/integrations",
     );
 
     expect(mocks.connectUrl).toHaveBeenCalledWith({
       env: mocks.env,
       provider: GATEWAY_GOOGLE_PROVIDER,
-      returnTo: "https://hiresheblyseo.example.com/integrations",
+      returnTo: "https://seo.hireshelby.com.com/integrations",
     });
     expect(url).toContain("/connect/google-workspace");
   });

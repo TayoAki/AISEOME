@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { LandingPage } from "@/components/landing-page";
 import { buildPageSeo } from "@/lib/seo";
 
-const homeTitle = "HireSheblySEO - Open Source SEO Platform";
+const homeTitle = "HireShelbySEO - Open Source SEO Platform";
 const homeDescription =
-  "HireSheblySEO is the open source alternative to Ahrefs and Semrush. Keyword research, backlinks, rank tracking, and site audits, billed by usage instead of a $100-plus monthly subscription. Self-host the software for free, or connect it to your AI agents over MCP.";
+  "HireShelbySEO is the open source alternative to Ahrefs and Semrush. Keyword research, backlinks, rank tracking, and site audits, billed by usage instead of a $100-plus monthly subscription. Self-host the software for free, or connect it to your AI agents over MCP.";
 
 export const Route = createFileRoute("/_marketing/")({
   head: () => {
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/_marketing/")({
       title: homeTitle,
       description: homeDescription,
       path: "/",
-      imageAlt: "HireSheblySEO keyword research dashboard preview",
+      imageAlt: "HireShelbySEO keyword research dashboard preview",
     });
 
     return {

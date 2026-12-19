@@ -88,7 +88,7 @@ describe("saved keyword MCP tools", () => {
   it.each([
     {
       clientId: "client_123",
-      line: "Saved to your HireSheblySEO project: https://hiresheblyseo.test/p/project_1/saved?utm_content=saved_result",
+      line: "Saved to your HireShelbySEO project: https://hireshelbyseo.test/p/project_1/saved?utm_content=saved_result",
     },
     { clientId: null, line: null },
   ])(
@@ -102,7 +102,7 @@ describe("saved keyword MCP tools", () => {
       const lastLine = textContent(result).split("\n").at(-1);
       if (line) expect(lastLine).toBe(line);
       else
-        expect(lastLine).not.toContain("Saved to your HireSheblySEO project");
+        expect(lastLine).not.toContain("Saved to your HireShelbySEO project");
     },
   );
 

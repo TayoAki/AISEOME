@@ -35,21 +35,21 @@ vi.mock("@/middleware/ensure-user/delegated", () => ({
 }));
 
 vi.mock("@/lib/auth", () => ({
-  getHostedBaseUrl: () => "https://hiresheblyseo.test",
+  getHostedBaseUrl: () => "https://hireshelbyseo.test",
 }));
 
 vi.mock("@/server/mcp/server", () => ({
   createOpenSeoMcpServer: (props?: unknown) => {
     selfHostedAuthMocks.createOpenSeoMcpServer(props);
     return new McpServer({
-      name: "HireSheblySEO MCP",
-      title: "HireSheblySEO",
+      name: "HireShelbySEO MCP",
+      title: "HireShelbySEO",
       version: "0.0.11",
       description: "SEO research tools for AI agents",
-      websiteUrl: "https://hiresheblyseo.example",
+      websiteUrl: "https://seo.hireshelby.com",
       icons: [
         {
-          src: "https://hiresheblyseo.example/android-chrome-512x512.png",
+          src: "https://seo.hireshelby.com/android-chrome-512x512.png",
           mimeType: "image/png",
           sizes: ["512x512"],
         },
@@ -75,7 +75,7 @@ const ctx: ExecutionContext = {
 };
 
 function createMcpRequest(headers?: Record<string, string>) {
-  return new Request("https://hiresheblyseo.test/mcp", {
+  return new Request("https://hireshelbyseo.test/mcp", {
     method: "POST",
     headers: {
       Accept: "application/json, text/event-stream",
@@ -93,7 +93,7 @@ function createMcpRequest(headers?: Record<string, string>) {
 // The modern (2026-07-28) era is selected by the per-request `_meta` envelope
 // claim; without it every POST classifies as legacy traffic.
 function createModernMcpRequest(headers?: Record<string, string>) {
-  return new Request("https://hiresheblyseo.test/mcp", {
+  return new Request("https://hireshelbyseo.test/mcp", {
     method: "POST",
     headers: {
       Accept: "application/json, text/event-stream",
@@ -119,7 +119,7 @@ function hostedProps(scopes: string[] = ["mcp"]) {
     userId: "user-1",
     userEmail: "user@example.com",
     organizationId: "org-1",
-    baseUrl: "https://hiresheblyseo.test",
+    baseUrl: "https://hireshelbyseo.test",
     clientId: "client-1",
     scopes,
   });
@@ -177,7 +177,7 @@ describe("handleSelfHostedOpenSeoMcpRequest", () => {
       expect(selfHostedAuthMocks.createOpenSeoMcpServer).toHaveBeenCalledWith({
         [MCP_AUTH_CONTEXT_PROP]: {
           ...identity,
-          baseUrl: "https://hiresheblyseo.test",
+          baseUrl: "https://hireshelbyseo.test",
         },
       });
       // Self-hosted must not pin Origins to the request's own Host — the
@@ -193,7 +193,7 @@ describe("handleSelfHostedOpenSeoMcpRequest", () => {
 
   it("answers OPTIONS preflight without resolving an auth context", async () => {
     const response = await handleSelfHostedOpenSeoMcpRequest(
-      new Request("https://hiresheblyseo.test/mcp", { method: "OPTIONS" }),
+      new Request("https://hireshelbyseo.test/mcp", { method: "OPTIONS" }),
       "cloudflare_access",
       {},
       ctx,
@@ -229,7 +229,7 @@ describe("handleAuthenticatedOpenSeoMcpRequest", () => {
     expect(selfHostedAuthMocks.createMcpHandler).toHaveBeenCalledWith(
       expect.objectContaining({
         allowedOriginHostnames: [
-          "hiresheblyseo.test",
+          "hireshelbyseo.test",
           "pghallcbnfabbgfijhbcldaapmgidnaa",
         ],
         legacy: "reject",
@@ -295,7 +295,7 @@ describe("handleAuthenticatedOpenSeoMcpRequest", () => {
       userId: "user-1",
       userEmail: "user@example.com",
       organizationId: "org-1",
-      baseUrl: "https://hiresheblyseo.test",
+      baseUrl: "https://hireshelbyseo.test",
     });
 
     const response = await handleAuthenticatedOpenSeoMcpRequest(
@@ -331,7 +331,7 @@ describe("handleAuthenticatedOpenSeoMcpRequest", () => {
 
   it.each([
     { guestClaimToken: "retired" },
-    { userEmail: "former@GUEST.hiresheblyseo.invalid" },
+    { userEmail: "former@GUEST.hireshelbyseo.invalid" },
   ])(
     "rejects a retired grant despite a live membership (%o)",
     async (legacy) => {

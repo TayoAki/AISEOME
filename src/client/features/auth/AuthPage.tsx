@@ -41,13 +41,21 @@ export function useAuthPageState(redirect: string | undefined) {
   const chatGptConfigured = isHostedMode && Boolean(CHATGPT_CLIENT_ID);
   const signUpStatus = useQuery({
     ...signUpStatusQueryOptions(),
-    enabled: chatGptConfigured,
+    enabled: isHostedMode,
   });
   const chatGptEnabled =
     chatGptConfigured && signUpStatus.data?.chatGptSignIn === true;
+  const googleEnabled =
+    isHostedMode && signUpStatus.data?.googleSignIn === true;
+  // Hosted without Google or ChatGPT sign-in: only email and password, so the
+  // pages open the email form instead of a chooser with one button.
+  const hostedEmailOnly =
+    isHostedMode && signUpStatus.isFetched && !googleEnabled && !chatGptEnabled;
 
   return {
     chatGptEnabled,
+    googleEnabled,
+    hostedEmailOnly,
     redirectTo,
     oauthQuery,
     isHostedMode,
@@ -96,36 +104,39 @@ export function AuthMethodChooser({
   googleLabel: string;
   emailLabel?: string;
   disabled?: boolean;
-  google: SocialAuth;
+  /** Set where Google sign-in is configured; otherwise no button. */
+  google?: SocialAuth;
   /** Set where Sign in with ChatGPT is configured; otherwise no button. */
   chatGpt?: SocialAuth;
   onContinueWithEmail: () => void;
 }) {
-  const anyBusy = google.isStarting || chatGpt?.isStarting;
+  const anyBusy = google?.isStarting || chatGpt?.isStarting;
   // Google's button is white and ChatGPT's black in both themes, so the two
   // read as different providers at a glance. Both are formats their owners
   // approve.
   return (
     <div className="flex flex-col gap-3">
-      <Btn
-        size="lg"
-        className="o-auth-google w-full"
-        onClick={() => {
-          chatGpt?.clearError();
-          void google.start();
-        }}
-        disabled={disabled || anyBusy}
-        icon={<GoogleLogo />}
-      >
-        {google.isStarting ? "Opening Google..." : googleLabel}
-      </Btn>
+      {google ? (
+        <Btn
+          size="lg"
+          className="o-auth-google w-full"
+          onClick={() => {
+            chatGpt?.clearError();
+            void google.start();
+          }}
+          disabled={disabled || anyBusy}
+          icon={<GoogleLogo />}
+        >
+          {google.isStarting ? "Opening Google..." : googleLabel}
+        </Btn>
+      ) : null}
 
       {chatGpt ? (
         <Btn
           size="lg"
           className="o-auth-chatgpt w-full"
           onClick={() => {
-            google.clearError();
+            google?.clearError();
             void chatGpt.start();
           }}
           disabled={disabled || anyBusy}
@@ -189,7 +200,7 @@ function ChatGptLogo() {
   );
 }
 
-/** The HireSheblySEO mark and name, the same on every page outside the app. */
+/** The HireShelbySEO mark and name, the same on every page outside the app. */
 export function BrandLockup() {
   return (
     <div className="o-brand">

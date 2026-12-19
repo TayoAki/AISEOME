@@ -1,6 +1,6 @@
-# Running HireSheblySEO on Postgres locally
+# Running HireShelbySEO on Postgres locally
 
-HireSheblySEO runs on **Cloudflare D1 (SQLite) by default**. Postgres is an opt-in
+HireShelbySEO runs on **Cloudflare D1 (SQLite) by default**. Postgres is an opt-in
 backend for installs that outgrow D1's storage ceiling. The application code is
 written once against a provider-aware `db` layer (see `src/db/`), so the only
 difference at runtime is the `DATABASE_PROVIDER` flag and a connection string.
@@ -20,10 +20,10 @@ Port `5433` is used on the host to avoid clashing with a system Postgres on the
 default `5432`.
 
 ```sh
-docker run --name hiresheblyseo-postgres \
-  -e POSTGRES_USER=hiresheblyseo \
-  -e POSTGRES_PASSWORD=hiresheblyseo \
-  -e POSTGRES_DB=hiresheblyseo \
+docker run --name hireshelbyseo-postgres \
+  -e POSTGRES_USER=hireshelbyseo \
+  -e POSTGRES_PASSWORD=hireshelbyseo \
+  -e POSTGRES_DB=hireshelbyseo \
   -p 5433:5432 \
   -d postgres:16
 ```
@@ -31,13 +31,13 @@ docker run --name hiresheblyseo-postgres \
 Wait until it accepts connections:
 
 ```sh
-docker exec hiresheblyseo-postgres pg_isready -U hiresheblyseo -d hiresheblyseo
+docker exec hireshelbyseo-postgres pg_isready -U hireshelbyseo -d hireshelbyseo
 ```
 
 The connection string is:
 
 ```
-postgres://hiresheblyseo:hiresheblyseo@localhost:5433/hiresheblyseo
+postgres://hireshelbyseo:hireshelbyseo@localhost:5433/hireshelbyseo
 ```
 
 ## 2. Apply the Postgres migrations
@@ -48,7 +48,7 @@ them with `POSTGRES_DATABASE_URL` set — `drizzle-kit` reads it from the shell
 environment:
 
 ```sh
-POSTGRES_DATABASE_URL=postgres://hiresheblyseo:hiresheblyseo@localhost:5433/hiresheblyseo \
+POSTGRES_DATABASE_URL=postgres://hireshelbyseo:hireshelbyseo@localhost:5433/hireshelbyseo \
   pnpm db:migrate:pg
 ```
 
@@ -90,10 +90,10 @@ restart.
 
 ```sh
 # Tables created by the migrations
-docker exec hiresheblyseo-postgres psql -U hiresheblyseo -d hiresheblyseo -c "\dt"
+docker exec hireshelbyseo-postgres psql -U hireshelbyseo -d hireshelbyseo -c "\dt"
 
 # Inspect rows the app writes (e.g. after creating a project / saving keywords)
-docker exec hiresheblyseo-postgres psql -U hiresheblyseo -d hiresheblyseo -c "select count(*) from projects;"
+docker exec hireshelbyseo-postgres psql -U hireshelbyseo -d hireshelbyseo -c "select count(*) from projects;"
 ```
 
 ## Schema changes
@@ -115,7 +115,7 @@ Run the migrations locally as well to check how the SQL affects existing rows.
 ## Teardown
 
 ```sh
-docker rm -f hiresheblyseo-postgres
+docker rm -f hireshelbyseo-postgres
 ```
 
 This deletes the container and all its data. Re-run from step 1 for a clean slate.

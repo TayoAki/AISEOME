@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 const [number, reopenedAt] = process.argv.slice(2);
 if (!/^[1-9][0-9]*$/.test(number)) throw new Error("Invalid PR number");
 const stage = `pr-${number}`;
-const deployed = `**Preview deployed** (stage \`${stage}\`): https://hiresheblyseo-${stage}.`;
+const deployed = `**Preview deployed** (stage \`${stage}\`): https://hireshelbyseo-${stage}.`;
 const destroyed = `**Preview destroyed** (stage \`${stage}\`).`;
 const suffix =
   /^[a-z0-9-]+\.workers\.dev\n_Updated for [a-f0-9]{40}\. Torn down automatically when this PR closes\._$/;

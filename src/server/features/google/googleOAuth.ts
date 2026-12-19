@@ -432,7 +432,7 @@ export async function handleGoogleOAuthCallbackRequest(
   request: Request,
   integration: GoogleOAuthIntegration,
 ) {
-  // Behind an Every App gateway the gateway holds Google, so HireSheblySEO's own
+  // Behind an Every App gateway the gateway holds Google, so HireShelbySEO's own
   // callback doesn't exist there (googleAccess.ts).
   if (await ownGoogleCallbackDisabled()) {
     return new Response("Not found", { status: 404 });

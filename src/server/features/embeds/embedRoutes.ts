@@ -25,7 +25,7 @@ import {
 // the data endpoint the page calls, which runs the same MCP tools as the
 // link's creator, for the link's project only.
 
-const DEAD_LINK_BODY = "This HireSheblySEO embed link isn't active.";
+const DEAD_LINK_BODY = "This HireShelbySEO embed link isn't active.";
 
 /**
  * Framable by any site: the page and its data are read-only, so there is no
@@ -77,7 +77,7 @@ export async function renderEmbedPage(
     !(await EmbedService.resolveToken(token, getPublicOrigin(request)))
   )
     return deadLink();
-  const { default: html } = await import("virtual:hiresheblyseo-mcp-widget");
+  const { default: html } = await import("virtual:hireshelbyseo-mcp-widget");
   const nonce = crypto.randomUUID();
   const page: EmbedPage = { token, widgets };
   // JSON in a data block: `<` is escaped so no value can close the tag.

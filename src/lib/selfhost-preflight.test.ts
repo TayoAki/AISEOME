@@ -33,7 +33,7 @@ describe("runSelfhostPreflight", () => {
     [{}, ["TEAM_DOMAIN and POLICY_AUD", "AUTH_MODE is unset"]],
     [
       { AUTH_MODE: "hosted", BETTER_AUTH_SECRET: "x".repeat(40) },
-      ["BETTER_AUTH_URL", "GOOGLE_CLIENT_ID"],
+      ["BETTER_AUTH_URL"],
     ],
     [
       { AUTH_MODE: "password", BETTER_AUTH_SECRET: "x".repeat(40) },
@@ -46,6 +46,16 @@ describe("runSelfhostPreflight", () => {
     const message = itemFor(result, "AUTH_MODE")?.message;
     for (const mention of mentions) expect(message).toContain(mention);
     expect(message).not.toContain("BETTER_AUTH_SECRET,");
+  });
+
+  it("runs hosted mode without Google sign-in", () => {
+    const result = runSelfhostPreflight({
+      AUTH_MODE: "hosted",
+      BETTER_AUTH_URL: "https://app.example.com",
+      BETTER_AUTH_SECRET: "x".repeat(40),
+    });
+
+    expect(itemFor(result, "AUTH_MODE")?.level).toBe("ok");
   });
 
   it("warns that GSC stays disabled on a short BETTER_AUTH_SECRET", () => {

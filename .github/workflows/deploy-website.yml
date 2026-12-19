@@ -1,6 +1,6 @@
 name: Deploy website
 
-# Deploys web/ (the hiresheblyseo.example marketing site, worker `hiresheblyseo-landing`).
+# Deploys web/ (the seo.hireshelby.com marketing site, worker `hireshelbyseo-landing`).
 # Maintainer setup: docs/maintainers/production-deployment.md
 on:
   push:
@@ -34,7 +34,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: production
-      url: https://hiresheblyseo.example
+      url: https://seo.hireshelby.com
     defaults:
       run:
         working-directory: web

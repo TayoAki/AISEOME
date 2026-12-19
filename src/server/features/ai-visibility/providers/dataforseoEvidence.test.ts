@@ -7,10 +7,10 @@ describe("DataForSEO answer evidence", () => {
       {
         datetime: "2026-09-30 18:41:09 +00:00",
         markdown:
-          "- **HireSheblySEO** is open source. [hiresheblyseo.example](https://hiresheblyseo.example/blog?utm_source=chatgpt.com) See [SerpBear on GitHub](https://github.com/towfiqi/serpbear).",
+          "- **HireShelbySEO** is open source. [seo.hireshelby.com](https://seo.hireshelby.com/blog?utm_source=chatgpt.com) See [SerpBear on GitHub](https://github.com/towfiqi/serpbear).",
         sources: [
           {
-            url: "https://hiresheblyseo.example/blog?utm_source=chatgpt.com",
+            url: "https://seo.hireshelby.com/blog?utm_source=chatgpt.com",
             title: "Blog",
           },
           { url: "javascript:alert(1)" },
@@ -20,11 +20,11 @@ describe("DataForSEO answer evidence", () => {
       "chatgpt",
     );
     expect(result).toMatchObject({
-      answerText: "HireSheblySEO is open source.  See SerpBear on GitHub.",
+      answerText: "HireShelbySEO is open source.  See SerpBear on GitHub.",
       citations: [
         {
-          url: "https://hiresheblyseo.example/blog",
-          domain: "hiresheblyseo.example",
+          url: "https://seo.hireshelby.com/blog",
+          domain: "seo.hireshelby.com",
           title: "Blog",
           position: 1,
         },
@@ -38,7 +38,7 @@ describe("DataForSEO answer evidence", () => {
       {
         markdown: "Rank\0Tracker",
         sources: [
-          { url: "https://hiresheblyseo.example/", title: "Rank\0Tracker" },
+          { url: "https://seo.hireshelby.com/", title: "Rank\0Tracker" },
         ],
       },
       "chatgpt",
@@ -132,7 +132,7 @@ describe("DataForSEO answer evidence", () => {
   it("treats a results page without an AI Overview as no answer", () => {
     expect(
       parseDataforseoAnswer(
-        { items: [{ type: "organic", url: "https://hiresheblyseo.example/" }] },
+        { items: [{ type: "organic", url: "https://seo.hireshelby.com/" }] },
         "google_ai_overview",
       ),
     ).toMatchObject({ answerMarkdown: null, citations: [] });

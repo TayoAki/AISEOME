@@ -9,8 +9,8 @@ const entrySchema = z.object({
   scope: z.string().regex(/^keyword-browser:[0-9a-f]{64}$/),
   savedAt: z.number(),
 });
-const CACHE_NAME = "hiresheblyseo-keyword-results";
-const SERP_CACHE_NAME = "hiresheblyseo-keyword-rankings";
+const CACHE_NAME = "hireshelbyseo-keyword-results";
+const SERP_CACHE_NAME = "hireshelbyseo-keyword-rankings";
 export async function clearKeywordResultCache() {
   try {
     await Promise.all([

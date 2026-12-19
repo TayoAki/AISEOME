@@ -169,7 +169,7 @@ describe("run_site_audit page budget", () => {
       "Free plan audits are limited to 50 pages",
     );
     expect(textContent(result)).toContain(
-      "https://hiresheblyseo.example/pricing?utm_content=audit_cap",
+      "https://seo.hireshelby.com/pricing?utm_content=audit_cap",
     );
     expect(captureEventMock.mock.calls[0][0].properties).toMatchObject({
       max_pages: 50,
@@ -351,7 +351,7 @@ describe("an audit the site refused", () => {
     const text = await statusText({});
 
     expect(text).toContain("The site rate limited the crawler");
-    expect(text).toContain("https://hiresheblyseo.example/docs/crawler");
+    expect(text).toContain("https://seo.hireshelby.com/docs/crawler");
     expect(text).not.toContain("run_site_audit");
   });
 

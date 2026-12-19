@@ -217,11 +217,11 @@ describe("buildStrikingDistanceRows", () => {
   });
 
   it("drops a query whose top page already ranks above the band", () => {
-    // hiresheblyseo: homepage ranks #2, a secondary page ranks #6. The site already
+    // hireshelbyseo: homepage ranks #2, a secondary page ranks #6. The site already
     // ranks near the top, so the query is not a striking-distance opportunity.
     const { rows } = buildStrikingDistanceRows([
-      pageRow("hiresheblyseo", "https://x.com/home", 2, 900),
-      pageRow("hiresheblyseo", "https://x.com/mcp", 6, 300),
+      pageRow("hireshelbyseo", "https://x.com/home", 2, 900),
+      pageRow("hireshelbyseo", "https://x.com/mcp", 6, 300),
     ]);
     expect(rows).toHaveLength(0);
   });

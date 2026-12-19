@@ -4,12 +4,12 @@ import { PostDate } from "@/components/post-date";
 import { getBlogPosts } from "@/lib/content.functions";
 import { buildPageSeo } from "@/lib/seo";
 
-const blogIndexDescription = "SEO articles and guides from HireSheblySEO.";
+const blogIndexDescription = "SEO articles and guides from HireShelbySEO.";
 
 export const Route = createFileRoute("/blogs/")({
   head: () =>
     buildPageSeo({
-      title: "HireSheblySEO Blog",
+      title: "HireShelbySEO Blog",
       description: blogIndexDescription,
       path: "/blogs",
     }),

@@ -1,12 +1,14 @@
-# HireSheblySEO
+# HireShelbySEO
 
 SEO research for you and your AI agent: keyword research, rank tracking, competitor insights, backlinks, site audits and AI visibility, in a web app and an MCP server that Claude, ChatGPT, Codex and Cursor can use.
 
-HireSheblySEO is built on [OpenSEO](https://github.com/every-app/open-seo), which is open source under the MIT License. See [CREDITS.md](./CREDITS.md). <!-- rebrand:keep -->
+HireShelbySEO is built on [OpenSEO](https://github.com/every-app/open-seo), which is open source under the MIT License. See [CREDITS.md](./CREDITS.md). <!-- rebrand:keep -->
 
 ## Before launch
 
 The name, domain and logos are placeholders until the real brand is set in `brand.config.json`. [docs/maintainers/rebrand.md](./docs/maintainers/rebrand.md) is the checklist: the name and trademark search, artwork, accounts and keys, and what still needs a decision (legal pages, pricing and promises, agent directory listings, screenshots).
+
+To launch the hosted service on Railway (accounts, DNS, legal), follow [docs/maintainers/launch.md](./docs/maintainers/launch.md).
 
 ## Development
 

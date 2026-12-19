@@ -1,22 +1,22 @@
 ---
-title: "Self-Hosting HireSheblySEO"
-description: "Run HireSheblySEO yourself with Docker or Cloudflare, bring your own DataForSEO API key, and pay only for what you use."
+title: "Self-Hosting HireShelbySEO"
+description: "Run HireShelbySEO yourself with Docker or Cloudflare, bring your own DataForSEO API key, and pay only for what you use."
 ---
 
-HireSheblySEO is free and open source. Self-hosting means the app costs $0. You bring your own DataForSEO API key and pay DataForSEO directly for API usage.
+HireShelbySEO is free and open source. Self-hosting means the app costs $0. You bring your own DataForSEO API key and pay DataForSEO directly for API usage.
 
 There are two self-hosting paths. Both use email and password accounts: the first visitor creates the admin account and teammates join from invitation links.
 
 - **[Docker](/docs/self-hosting/docker)**, on your own server or computer. A prebuilt image that is ready in seconds, and works with Compose-based platforms such as Coolify, Portainer and Dokploy.
-- **[Cloudflare](/docs/self-hosting/cloudflare)**, with no server to run. One deploy command puts HireSheblySEO on your own Cloudflare account, with automatic database backups, and it works on Cloudflare's free plan.
+- **[Cloudflare](/docs/self-hosting/cloudflare)**, with no server to run. One deploy command puts HireShelbySEO on your own Cloudflare account, with automatic database backups, and it works on Cloudflare's free plan.
 
-HireSheblySEO also runs on [EveryApp](https://everyapp.com), which installs it on your own Cloudflare account with sign-in, team access and your DataForSEO key handled for you. To move an install you already run, open Settings and click **Move to Every App**. This copies your projects, tracking history and reports. Chat history stays on the original install.
+HireShelbySEO also runs on [EveryApp](https://everyapp.com), which installs it on your own Cloudflare account with sign-in, team access and your DataForSEO key handled for you. To move an install you already run, open Settings and click **Move to Every App**. This copies your projects, tracking history and reports. Chat history stays on the original install.
 
 For security-conscious setups, you can replace the accounts with your own network controls: Cloudflare Access in front of the Cloudflare deploy, or Docker without sign-in behind Tailscale or a private network.
 
 ## DataForSEO API key setup
 
-HireSheblySEO uses [DataForSEO](https://dataforseo.com/) to fetch SEO data. DataForSEO is a paid third-party service unaffiliated with HireSheblySEO. You need an API key to connect HireSheblySEO to it.
+HireShelbySEO uses [DataForSEO](https://dataforseo.com/) to fetch SEO data. DataForSEO is a paid third-party service unaffiliated with HireShelbySEO. You need an API key to connect HireShelbySEO to it.
 
 1. Go to [DataForSEO API Access](https://app.dataforseo.com/api-access).
 2. Copy the API credential labelled "Base64" from the API Access page.

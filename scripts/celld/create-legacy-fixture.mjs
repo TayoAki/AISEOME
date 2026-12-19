@@ -8,17 +8,17 @@ const { Miniflare, convertV4MiniflareOptions } = require(
   }),
 );
 const directory = resolve(
-  process.argv[2] ?? "/tmp/hiresheblyseo-legacy-fixture",
+  process.argv[2] ?? "/tmp/hireshelbyseo-legacy-fixture",
 );
 await mkdir(directory, { mode: 0o700 });
 const mf = new Miniflare(
   convertV4MiniflareOptions({
-    name: "hiresheblyseo",
+    name: "hireshelbyseo",
     modules: true,
     compatibilityDate: "2025-09-02",
     script: "export default { fetch() { return new Response('fixture'); } };",
     d1Databases: { DB: "37bee90a-e1aa-404f-b01e-b0d1d479bda1" },
-    r2Buckets: { R2: "hiresheblyseo" },
+    r2Buckets: { R2: "hireshelbyseo" },
     resourcePersistencePath: directory,
   }),
 );

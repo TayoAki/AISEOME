@@ -57,7 +57,7 @@ function WidgetBody({ host }: { host: WidgetHost }) {
       {!snapshot && !host.error ? (
         <div role="status" aria-busy="true" className="space-y-3">
           <span className="text-sm text-muted-foreground">
-            Loading HireSheblySEO results…
+            Loading HireShelbySEO results…
           </span>
           <Skeleton className="h-10" />
           <Skeleton className="h-24" />
@@ -71,7 +71,7 @@ function WidgetBody({ host }: { host: WidgetHost }) {
       ) : snapshot ? (
         <p role="alert">
           {host.conversation
-            ? "Could not read these results. Ask your assistant to run the HireSheblySEO tool again."
+            ? "Could not read these results. Ask your assistant to run the HireShelbySEO tool again."
             : "Could not read these results. Refresh to try again."}
         </p>
       ) : null}
@@ -92,14 +92,14 @@ function McpWidget() {
   return (
     <main className="space-y-4 p-4">
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
-        <span className="font-medium">HireSheblySEO</span>
+        <span className="font-medium">HireShelbySEO</span>
         {appUrl && (
           <Button
             variant="ghost"
             disabled={!host.isConnected || host.busy}
             onClick={() => host.open(appUrl)}
           >
-            Open in HireSheblySEO
+            Open in HireShelbySEO
             <ArrowSquareOutIcon />
           </Button>
         )}
@@ -129,7 +129,7 @@ function EmbedWidgets({ page }: { page: EmbedPage }) {
   return (
     <main className="space-y-8 p-4">
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
-        <span className="font-medium">HireSheblySEO</span>
+        <span className="font-medium">HireShelbySEO</span>
         <Button variant="ghost" onClick={() => window.location.reload()}>
           <ArrowClockwiseIcon />
           Refresh

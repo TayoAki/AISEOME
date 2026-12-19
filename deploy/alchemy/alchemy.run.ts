@@ -17,7 +17,7 @@ import {
   workerName,
 } from "./alchemy.access.ts";
 
-// Preview hostnames are `hiresheblyseo-<stage>.<WORKERS_SUBDOMAIN>` — the naming
+// Preview hostnames are `hireshelbyseo-<stage>.<WORKERS_SUBDOMAIN>` — the naming
 // lives in alchemy.access.ts, shared with the Access wildcard the security
 // boundary depends on.
 
@@ -28,7 +28,7 @@ import {
 // - Any stage except "hosted-prod": fresh stage-suffixed resources. Previews
 //   deploy via `pnpm deploy:preview --stage <name>`; self-hosters via
 //   `pnpm deploy:selfhost` (stage "selfhost", no flag to pass).
-// - Stage "hosted-prod": names the EXISTING hiresheblyseo.example production resources
+// - Stage "hosted-prod": names the EXISTING seo.hireshelby.com production resources
 //   so `--adopt` imports them. Deployed only by the manual GitHub workflow
 //   (.github/workflows/deploy-production.yml), which supplies secrets from
 //   the GitHub `production` environment.
@@ -63,7 +63,7 @@ const wrangler = z
         binding: z.string(),
         name: z.string(),
         class_name: z.string(),
-        // Set when the workflow class lives in the hiresheblyseo-audit aux
+        // Set when the workflow class lives in the hireshelbyseo-audit aux
         // worker; alchemy substitutes the stage-suffixed worker name below.
         script_name: z.string().optional(),
       }),
@@ -74,8 +74,8 @@ const wrangler = z
 // Physical names of the wrangler-era production resources (see git history of
 // wrangler.jsonc). Adoption matches on these exact names/titles.
 const PROD_NAMES = {
-  d1: "hiresheblyseo",
-  r2: "hiresheblyseo",
+  d1: "hireshelbyseo",
+  r2: "hireshelbyseo",
   kv: "every-super-seo",
   oauthKv: "OAUTH_KV",
 } as const;
@@ -92,7 +92,7 @@ const makeResources = (stage: string, usesD1: boolean) => {
     ...(usesD1
       ? {
           DB: Cloudflare.D1.Database("DB", {
-            name: prod ? PROD_NAMES.d1 : `hiresheblyseo-db-${stage}`,
+            name: prod ? PROD_NAMES.d1 : `hireshelbyseo-db-${stage}`,
             // drizzle-generated SQL migrations; tracked in the same
             // wrangler-compatible table prod already uses.
             migrationsDir: "drizzle/sqlite",
@@ -101,7 +101,7 @@ const makeResources = (stage: string, usesD1: boolean) => {
         }
       : {}),
     R2: Cloudflare.R2.Bucket("R2", {
-      name: prod ? PROD_NAMES.r2 : `hiresheblyseo-r2-${stage}`,
+      name: prod ? PROD_NAMES.r2 : `hireshelbyseo-r2-${stage}`,
       // Expire cached DataForSEO responses. Prod's lifecycle rules are
       // dashboard-managed; its props stay omitted so alchemy leaves them be.
       ...(prod
@@ -119,10 +119,10 @@ const makeResources = (stage: string, usesD1: boolean) => {
           }),
     }).pipe(keep),
     KV: Cloudflare.KV.Namespace("KV", {
-      title: prod ? PROD_NAMES.kv : `hiresheblyseo-kv-${stage}`,
+      title: prod ? PROD_NAMES.kv : `hireshelbyseo-kv-${stage}`,
     }).pipe(keep),
     OAUTH_KV: Cloudflare.KV.Namespace("OAUTH_KV", {
-      title: prod ? PROD_NAMES.oauthKv : `hiresheblyseo-oauth-kv-${stage}`,
+      title: prod ? PROD_NAMES.oauthKv : `hireshelbyseo-oauth-kv-${stage}`,
     }).pipe(keep),
     // Feature flags (src/server/lib/featureFlags.ts), app worker and prod
     // only: every other stage, and every self-host, reads them all as off.
@@ -280,8 +280,8 @@ const resolveSelfHostAccess = (
       const application = yield* emailAccessGate({
         policyId: "SelfHostAllowUsers",
         applicationId: "SelfHostAccess",
-        policyName: `hiresheblyseo ${stage} self-host users`,
-        applicationName: `hiresheblyseo ${stage}`,
+        policyName: `hireshelbyseo ${stage} self-host users`,
+        applicationName: `hireshelbyseo ${stage}`,
         domain: `${workerName(stage)}.${subdomain}`,
         extraDomain: customDomain || undefined,
         emails: allowedEmails,
@@ -365,7 +365,7 @@ const resolveWorkerLimits = (stage: string, selfHost: boolean) =>
 // the production workflow exports them as job/step env instead.
 const dataEnv = {
   // AUTH_MODE, DATABASE_PROVIDER, BETTER_AUTH_URL, TEAM_DOMAIN, POLICY_AUD,
-  // and HIRESHEBLYSEO_OPERATOR_SECRET are stage-dependent and set in the stack body
+  // and HIRESHELBYSEO_OPERATOR_SECRET are stage-dependent and set in the stack body
   // below, which also replaces an unset BETTER_AUTH_SECRET in password mode.
   DATAFORSEO_API_KEY: optionalSecret("DATAFORSEO_API_KEY"),
   TREG_API_TOKEN: optionalSecret("TREG_API_TOKEN"),
@@ -428,8 +428,8 @@ const dataEnv = {
   // Alchemy reconciles worker vars and secrets on every deploy, so every value
   // must come from the env file / GitHub environment — a dashboard-set one
   // would be wiped.
-  HIRESHEBLYSEO_TELEMETRY_DISABLED: optionalVar(
-    "HIRESHEBLYSEO_TELEMETRY_DISABLED",
+  HIRESHELBYSEO_TELEMETRY_DISABLED: optionalVar(
+    "HIRESHELBYSEO_TELEMETRY_DISABLED",
   ),
 };
 
@@ -452,7 +452,7 @@ const requireDataForSeoCredentials = (prod: boolean) =>
   });
 
 export default Alchemy.Stack(
-  "hiresheblyseo",
+  "hireshelbyseo",
   {
     providers: Cloudflare.providers(),
     // Durable state in the Cloudflare state store (an `alchemy-state-store`
@@ -491,7 +491,7 @@ export default Alchemy.Stack(
       if (!authUrl) {
         return yield* Effect.die(
           new Error(
-            "Set BETTER_AUTH_URL (https://app.hiresheblyseo.example) in the production workflow.",
+            "Set BETTER_AUTH_URL (https://app.seo.hireshelby.com) in the production workflow.",
           ),
         );
       }
@@ -536,7 +536,7 @@ export default Alchemy.Stack(
     // accounts outside the invitation flow) stay off until the self-hoster
     // sets a secret for them.
     const operatorSecret = yield* optionalSecret(
-      "HIRESHEBLYSEO_OPERATOR_SECRET",
+      "HIRESHELBYSEO_OPERATOR_SECRET",
     );
 
     const workerLimits = yield* resolveWorkerLimits(
@@ -555,9 +555,9 @@ export default Alchemy.Stack(
     // batches) OOMed the app worker's near-limit baseline heap. Deployed
     // BEFORE the app worker so the app's cross-script workflow/DO bindings
     // always have a target. Takes no direct traffic (url off).
-    const auditWorker = yield* Cloudflare.Worker("hiresheblyseo-audit", {
+    const auditWorker = yield* Cloudflare.Worker("hireshelbyseo-audit", {
       name: `${workerName(stage)}-audit`,
-      main: "./dist/hiresheblyseo_audit/index.js",
+      main: "./dist/hireshelbyseo_audit/index.js",
       bundle: false,
       url: false,
       compatibility: {
@@ -612,11 +612,11 @@ export default Alchemy.Stack(
       yield* auditWorker.bind("hyperdrive", hyperdriveBinding(hyperdriveId));
     }
 
-    const app = yield* Cloudflare.Worker("hiresheblyseo", {
+    const app = yield* Cloudflare.Worker("hireshelbyseo", {
       name: workerName(stage),
       // Prod serves the real domains; the zone is inferred from the hostname.
       domain: prod
-        ? ["app.hiresheblyseo.example", "www.app.hiresheblyseo.example"]
+        ? ["app.seo.hireshelby.com", "www.app.seo.hireshelby.com"]
         : customDomain || undefined,
       // Prebuilt worker from `vite build` (@cloudflare/vite-plugin). The entry
       // exports the DO + WorkflowEntrypoint classes (re-exported by
@@ -657,7 +657,7 @@ export default Alchemy.Stack(
         BETTER_AUTH_URL: authUrl,
         BETTER_AUTH_SECRET: betterAuthSecret,
         ...(authMode === "password" && Redacted.value(operatorSecret)
-          ? { HIRESHEBLYSEO_OPERATOR_SECRET: operatorSecret }
+          ? { HIRESHELBYSEO_OPERATOR_SECRET: operatorSecret }
           : {}),
         // The audit worker above always binds BROWSER; the app worker checks
         // this before it offers "Render JavaScript".
@@ -712,7 +712,7 @@ export default Alchemy.Stack(
         }),
 
         // Preserve the legacy transcript binding for erasure. The audit
-        // scratchpad lives privately in the hiresheblyseo-audit worker.
+        // scratchpad lives privately in the hireshelbyseo-audit worker.
         ...Object.fromEntries(
           wrangler.durable_objects.bindings.map((binding) => [
             binding.name,
@@ -745,7 +745,7 @@ export default Alchemy.Stack(
         ),
       },
     }).pipe(
-      // Prod adopts the live worker serving app.hiresheblyseo.example; never delete it
+      // Prod adopts the live worker serving app.seo.hireshelby.com; never delete it
       // on destroy. (Workflow registrations aren't individually retainable —
       // they're created inside the worker provider — but re-registering them
       // is a lossless upsert, unlike deleting the data-bearing resources.)

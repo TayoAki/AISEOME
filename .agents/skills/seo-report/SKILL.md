@@ -1,15 +1,15 @@
 ---
 name: seo-report
-description: "Write and save a HireSheblySEO report as one self-contained HTML page. Use when a skill has finished its research, and whenever the user asks for a report, check-in, or summary, or names a report template."
+description: "Write and save a HireShelbySEO report as one self-contained HTML page. Use when a skill has finished its research, and whenever the user asks for a report, check-in, or summary, or names a report template."
 ---
 
-# HireSheblySEO Report
+# HireShelbySEO Report
 
 ## Goal
 
 Turn finished research into one self-contained HTML page, saved to the project with `save_report`, so anyone on the team can open it in the app, read it on a phone, and print it to PDF.
 
-Every HireSheblySEO skill that produces a recommendation delivers through this skill. Chat gets the link, the verdict, and the leading recommendation with its expected benefit, if there is one. The report gets everything else.
+Every HireShelbySEO skill that produces a recommendation delivers through this skill. Chat gets the link, the verdict, and the leading recommendation with its expected benefit, if there is one. The report gets everything else.
 
 ## Before you write
 
@@ -21,7 +21,7 @@ Send `get_report_format` in the same turn as your last research calls; it depend
 
 ### When `get_report_format` is missing
 
-If `get_report_format` is not among your HireSheblySEO tools, the server or this connection predates it (usually an older self-hosted install). Write a plain self-contained page: the title as `h1`, one verdict sentence naming the first action and the number that decides it, a "What to do" numbered list of one to three actions, a section per action with its steps (the exact words to use when the change is words) and two or three reasons, then "How this report was made". Inline all CSS, no scripts, no external requests, no backticks, and end with `</html>`. After saving, tell the user in one line that updating their HireSheblySEO server, or refreshing this connection, brings the full report format.
+If `get_report_format` is not among your HireShelbySEO tools, the server or this connection predates it (usually an older self-hosted install). Write a plain self-contained page: the title as `h1`, one verdict sentence naming the first action and the number that decides it, a "What to do" numbered list of one to three actions, a section per action with its steps (the exact words to use when the change is words) and two or three reasons, then "How this report was made". Inline all CSS, no scripts, no external requests, no backticks, and end with `</html>`. After saving, tell the user in one line that updating their HireShelbySEO server, or refreshing this connection, brings the full report format.
 
 ## Public sharing
 
@@ -31,7 +31,7 @@ Only publish when the user explicitly requests public sharing in their prompt or
 
 After saving, call `set_report_sharing` with the same `projectId`, the returned `reportId`, and `public: true` if publication was requested. Return its `shareUrl` as the report link and say that anyone with the link can read it without an account. To retrieve an existing public link, call `get_report`; `report.shareUrl` is null when private or sharing is unavailable. To make a report private on request, call `set_report_sharing` with `public: false`. Re-enabling later creates a new link.
 
-Public sharing is available only on hosted HireSheblySEO. If the tool is unavailable or sharing fails, keep the saved app `url`, explain that public sharing was not completed, and point to the report's Share control when available. Never present the app URL as a public link.
+Public sharing is available only on hosted HireShelbySEO. If the tool is unavailable or sharing fails, keep the saved app `url`, explain that public sharing was not completed, and point to the report's Share control when available. Never present the app URL as a public link.
 
 ## Guardrails
 

@@ -51,7 +51,7 @@
     "eslint/max-depth": ["error", 4],
     "eslint/max-params": ["error", 5],
     "import/no-cycle": "error",
-    "hiresheblyseo/database-imports": "error"
+    "hireshelbyseo/database-imports": "error"
   },
   "overrides": [
     {
@@ -64,7 +64,7 @@
         "src/types/**/*.ts",
         "src/types/**/*.tsx"
       ],
-      "rules": { "hiresheblyseo/client-imports": "error" }
+      "rules": { "hireshelbyseo/client-imports": "error" }
     },
     {
       "files": [
@@ -74,7 +74,7 @@
         "src/routes/**/*.tsx"
       ],
       "rules": {
-        "hiresheblyseo/project-query-key": "error",
+        "hireshelbyseo/project-query-key": "error",
         "react/jsx-no-target-blank": "error",
         "react/rules-of-hooks": "error"
       }
@@ -82,11 +82,11 @@
     {
       "files": ["src/**/*.ts", "src/**/*.tsx"],
       "rules": {
-        "hiresheblyseo/billing-imports": "error",
-        "hiresheblyseo/no-direct-batch": "error",
-        "hiresheblyseo/batch-transaction": "error",
-        "hiresheblyseo/server-context": "error",
-        "hiresheblyseo/no-raw-registration": "error"
+        "hireshelbyseo/billing-imports": "error",
+        "hireshelbyseo/no-direct-batch": "error",
+        "hireshelbyseo/batch-transaction": "error",
+        "hireshelbyseo/server-context": "error",
+        "hireshelbyseo/no-raw-registration": "error"
       }
     },
     {
@@ -95,17 +95,17 @@
         "src/server/lib/provider-access.ts",
         "src/server/billing/autumn.ts"
       ],
-      "rules": { "hiresheblyseo/billing-imports": "off" }
+      "rules": { "hireshelbyseo/billing-imports": "off" }
     },
     {
       "files": ["src/db/runBatch.ts"],
-      "rules": { "hiresheblyseo/no-direct-batch": "off" }
+      "rules": { "hireshelbyseo/no-direct-batch": "off" }
     },
     {
       "files": ["src/server/workflows/**/*.ts"],
       "rules": {
-        "hiresheblyseo/no-raw-step": "error",
-        "hiresheblyseo/yielding-step": "error"
+        "hireshelbyseo/no-raw-step": "error",
+        "hireshelbyseo/yielding-step": "error"
       }
     },
     {
@@ -113,21 +113,21 @@
         "src/server/workflows/pgStep.ts",
         "src/server/workflows/yieldingStep.ts"
       ],
-      "rules": { "hiresheblyseo/no-raw-step": "off" }
+      "rules": { "hireshelbyseo/no-raw-step": "off" }
     },
     {
       "files": ["src/**/*.test.ts", "src/**/*.test.tsx"],
       "plugins": ["typescript", "import", "react", "unicorn", "oxc", "vitest"],
       "rules": {
-        "hiresheblyseo/client-imports": "off",
-        "hiresheblyseo/billing-imports": "off",
-        "hiresheblyseo/no-direct-batch": "off",
-        "hiresheblyseo/batch-transaction": "off",
-        "hiresheblyseo/no-raw-step": "off",
-        "hiresheblyseo/no-raw-registration": "off",
-        "hiresheblyseo/project-query-key": "off",
-        "hiresheblyseo/server-context": "off",
-        "hiresheblyseo/yielding-step": "off",
+        "hireshelbyseo/client-imports": "off",
+        "hireshelbyseo/billing-imports": "off",
+        "hireshelbyseo/no-direct-batch": "off",
+        "hireshelbyseo/batch-transaction": "off",
+        "hireshelbyseo/no-raw-step": "off",
+        "hireshelbyseo/no-raw-registration": "off",
+        "hireshelbyseo/project-query-key": "off",
+        "hireshelbyseo/server-context": "off",
+        "hireshelbyseo/yielding-step": "off",
         "vitest/no-focused-tests": "error",
         "vitest/no-disabled-tests": "error",
         "vitest/no-identical-title": "error",
@@ -140,7 +140,7 @@
     {
       "files": ["src/db/**", "src/lib/auth.ts", "scripts/check-db-schema.ts"],
       "rules": {
-        "hiresheblyseo/database-imports": "off"
+        "hireshelbyseo/database-imports": "off"
       }
     }
   ]

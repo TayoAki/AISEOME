@@ -72,8 +72,8 @@ export function SeoReportTool({ initialSite }: { initialSite?: string }) {
         <p role="status" className={`${PANEL} font-medium text-neutral-950`}>
           {SEO_REPORT_MESSAGES[answer]}
         </p>
-        <UpsellCard tool={TOOL} cta="Try HireSheblySEO">
-          The report names the keywords worth going after. HireSheblySEO tracks where
+        <UpsellCard tool={TOOL} cta="Try HireShelbySEO">
+          The report names the keywords worth going after. HireShelbySEO tracks where
           you rank for them.
         </UpsellCard>
       </div>

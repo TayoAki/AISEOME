@@ -42,7 +42,7 @@ export function stripeCaller(
       headers.set("authorization", `Bearer ${options.bearer}`);
     return handler()(
       new Request(
-        `https://app.hiresheblyseo.example/api/stripe-projects/${path}`,
+        `https://app.seo.hireshelby.com/api/stripe-projects/${path}`,
         {
           method,
           headers,

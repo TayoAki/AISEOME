@@ -24,7 +24,7 @@ describe("auditRequestHeaders", () => {
     const url = "https://example.com/page";
     const headers = await auditRequestHeaders(url, null);
     const directoryRequest = new Request(
-      "https://app.hiresheblyseo.example/.well-known/http-message-signatures-directory",
+      "https://app.seo.hireshelby.com/.well-known/http-message-signatures-directory",
     );
     const directory = await webBotAuthDirectoryResponse(directoryRequest);
     const { keys } = await directory.json<{ keys: JsonWebKey[] }>();
@@ -34,7 +34,7 @@ describe("auditRequestHeaders", () => {
     await expect(
       verify(new Request(url, { headers }), { resolver: () => verifier }),
     ).resolves.toMatchObject({
-      signatureAgent: { uri: "https://app.hiresheblyseo.example" },
+      signatureAgent: { uri: "https://app.seo.hireshelby.com" },
     });
     // The directory itself is signed the way Cloudflare's verifier expects.
     await expect(
@@ -72,7 +72,7 @@ describe("auditRequestHeaders", () => {
     });
 
     expect(headers).toEqual({
-      "User-Agent": "HireSheblySEO-Audit/1.0",
+      "User-Agent": "HireShelbySEO-Audit/1.0",
       ...shopify,
     });
   });

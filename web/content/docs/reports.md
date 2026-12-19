@@ -21,7 +21,7 @@ Reports start private: only members of your workspace can open them.
 2. Turn on **Public link**.
 3. Click **Copy link** and send it.
 
-Anyone with the link can read the report without a HireSheblySEO account. The link always shows the latest saved version, and search engines don't index it. The page has a header with the report's title, "Made with HireSheblySEO" and a **Try HireSheblySEO** button.
+Anyone with the link can read the report without a HireShelbySEO account. The link always shows the latest saved version, and search engines don't index it. The page has a header with the report's title, "Made with HireShelbySEO" and a **Try HireShelbySEO** button.
 
 To stop sharing, turn **Public link** off. People who already have the page open can keep loading it for up to a minute. Turning it on again makes a new link, so the old one stays dead. Deleting a report also turns off its link.
 
@@ -55,7 +55,7 @@ Saving, reading, sharing, and exporting reports use no credits. The research tha
 
 ## Self-hosting
 
-Public links work on self-hosted instances that use HireSheblySEO accounts (password sign-in, the default). Behind Cloudflare Access or with sign-in turned off, there's no **Share** button, and **Export** is the main action. The live map in a Local SEO rank grid needs `GOOGLE_MAPS_API_KEY`; without it, the grid shows as a static drawing.
+Public links work on self-hosted instances that use HireShelbySEO accounts (password sign-in, the default). Behind Cloudflare Access or with sign-in turned off, there's no **Share** button, and **Export** is the main action. The live map in a Local SEO rank grid needs `GOOGLE_MAPS_API_KEY`; without it, the grid shows as a static drawing.
 
 ## Related
 

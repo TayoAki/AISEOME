@@ -92,7 +92,7 @@ describe("Google connection MCP tools", () => {
               permissionLevel: "siteOwner",
               platformProperty: {
                 platform: "youtube",
-                handle: "@hiresheblyseo",
+                handle: "@hireshelbyseo",
               },
             },
           ],
@@ -108,8 +108,8 @@ describe("Google connection MCP tools", () => {
 
     expect(
       result.structuredContent.accounts[0]?.sites[0]?.platformProperty,
-    ).toEqual({ platform: "youtube", handle: "@hiresheblyseo" });
-    expect(textContent(result)).toContain("(YouTube · @hiresheblyseo)");
+    ).toEqual({ platform: "youtube", handle: "@hireshelbyseo" });
+    expect(textContent(result)).toContain("(YouTube · @hireshelbyseo)");
   });
 
   it("gives the agent a connect link when no Google account is connected", async () => {
@@ -123,7 +123,7 @@ describe("Google connection MCP tools", () => {
     );
 
     expect(textContent(result)).toContain(
-      "https://hiresheblyseo.test/p/project_1/search-performance",
+      "https://hireshelbyseo.test/p/project_1/search-performance",
     );
   });
 

@@ -84,7 +84,7 @@ function registerOpenSeoTool<
     schemas.outputZod,
     tool.handler,
   );
-  // oxlint-disable-next-line hiresheblyseo/no-raw-registration -- the SDK entry point for the instrumented handler above
+  // oxlint-disable-next-line hireshelbyseo/no-raw-registration -- the SDK entry point for the instrumented handler above
   server.registerTool(
     tool.name,
     {
@@ -122,15 +122,15 @@ export function createOpenSeoMcpServer(
 ) {
   const server = new McpServer(
     {
-      name: "HireSheblySEO MCP",
-      title: "HireSheblySEO",
+      name: "HireShelbySEO MCP",
+      title: "HireShelbySEO",
       version: "0.0.12",
       description:
         "SEO research tools for AI agents: keyword research and metrics, SERP and local SERP results, domain and backlink analysis, rank tracking, and Google Search Console performance.",
-      websiteUrl: "https://hiresheblyseo.example",
+      websiteUrl: "https://seo.hireshelby.com",
       icons: [
         {
-          src: "https://hiresheblyseo.example/android-chrome-512x512.png",
+          src: "https://seo.hireshelby.com/android-chrome-512x512.png",
           mimeType: "image/png",
           sizes: ["512x512"],
         },
@@ -149,7 +149,7 @@ export function createOpenSeoMcpServer(
       // instructions until a change passes, and this is the approved text.
       // Edit it only alongside a planned review.
       instructions:
-        "HireSheblySEO research tools use credits. Proceed with normal focused research, but ask the user for confirmation before planned batches over 2,000 credits. HireSheblySEO cannot purchase credits or charge cards. Explain unsupported purchase requests without promoting subscriptions, upgrades or credit purchases, or directing users to checkout.",
+        "HireShelbySEO research tools use credits. Proceed with normal focused research, but ask the user for confirmation before planned batches over 2,000 credits. HireShelbySEO cannot purchase credits or charge cards. Explain unsupported purchase requests without promoting subscriptions, upgrades or credit purchases, or directing users to checkout.",
     },
   );
 

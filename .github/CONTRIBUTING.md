@@ -1,8 +1,8 @@
-# Contributing to HireSheblySEO
+# Contributing to HireShelbySEO
 
-Thank you for your interest in contributing to HireSheblySEO!
+Thank you for your interest in contributing to HireShelbySEO!
 
-We deeply appreciate the time and enthusiasm that people bring to the project. One of my favorite things is seeing the forks that people make building off of HireSheblySEO.
+We deeply appreciate the time and enthusiasm that people bring to the project. One of my favorite things is seeing the forks that people make building off of HireShelbySEO.
 
 ## Why aren't we accepting PRs?
 
@@ -10,7 +10,7 @@ Short Answer: AI & Security
 
 I love using AI to write code as much as anyone. But, it makes it very challenging to assess how much thought and effort went into external pull requests. As a result, I spend a lot of time reviewing, testing and iterating on many external PRs and it ends up slowing down overall development.
 
-Additionally, as HireSheblySEO becomes more popular, I'm concerned about malicious contributors attempting to sneak in code that slips through review.
+Additionally, as HireShelbySEO becomes more popular, I'm concerned about malicious contributors attempting to sneak in code that slips through review.
 
 ## Issues: The best way to contribute
 
@@ -34,7 +34,7 @@ Install it with:
 npx skills add TayoAki/AISEOME --skill simple-issue-description
 ```
 
-See [Set up HireSheblySEO Agent Skills](https://hiresheblyseo.example/docs/skills/setup) for other install options.
+See [Set up HireShelbySEO Agent Skills](https://seo.hireshelby.com/docs/skills/setup) for other install options.
 
 Here is what we're aiming for with `/simple-issue-description`:
 
@@ -47,7 +47,7 @@ Here is what we're aiming for with `/simple-issue-description`:
 
 ### Our Roadmap
 
-Here is a link to our Roadmap: http://hiresheblyseo.example/roadmap
+Here is a link to our Roadmap: http://seo.hireshelby.com/roadmap
 
 These are planned features and improvements. If you'd like to create an issue and give your thoughts on what would make these features great, I'm all ears!
 

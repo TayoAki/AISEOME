@@ -22,17 +22,17 @@ if (password.length < 8 || password.length > 128)
 // Inside the Docker runtime container the secret sits in the config volume
 // and the app listens on 8080. A Cloudflare self-hoster runs this script from
 // the repository (`pnpm selfhost:admin`) with the secret from .env.selfhost
-// and the deployed URL in HIRESHEBLYSEO_URL.
+// and the deployed URL in HIRESHELBYSEO_URL.
 const operatorSecret =
-  process.env.HIRESHEBLYSEO_OPERATOR_SECRET ||
+  process.env.HIRESHELBYSEO_OPERATOR_SECRET ||
   JSON.parse(await readFile("/config/secrets.json", "utf8"))
-    .HIRESHEBLYSEO_OPERATOR_SECRET;
-const baseUrl = process.env.HIRESHEBLYSEO_URL || "http://127.0.0.1:8080";
+    .HIRESHELBYSEO_OPERATOR_SECRET;
+const baseUrl = process.env.HIRESHELBYSEO_URL || "http://127.0.0.1:8080";
 const response = await fetch(`${baseUrl}/api/standalone/admin`, {
   method: "POST",
   headers: {
     "content-type": "application/json",
-    "x-hiresheblyseo-operator-secret": operatorSecret,
+    "x-hireshelbyseo-operator-secret": operatorSecret,
   },
   body: JSON.stringify({
     command,
@@ -54,7 +54,7 @@ const result = (() => {
 if (!response.ok) {
   console.error(
     result.error ??
-      `${response.status} ${text.trim()} — is HIRESHEBLYSEO_OPERATOR_SECRET set on this deployment?`,
+      `${response.status} ${text.trim()} — is HIRESHELBYSEO_OPERATOR_SECRET set on this deployment?`,
   );
   process.exit(1);
 }

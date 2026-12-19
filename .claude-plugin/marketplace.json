@@ -1,14 +1,14 @@
 {
-  "name": "hiresheblyseo",
+  "name": "hireshelbyseo",
   "owner": {
-    "name": "HireSheblySEO",
-    "url": "https://hiresheblyseo.example"
+    "name": "HireShelbySEO",
+    "url": "https://seo.hireshelby.com"
   },
-  "description": "HireSheblySEO's official Claude Code plugin marketplace.",
+  "description": "HireShelbySEO's official Claude Code plugin marketplace.",
   "plugins": [
     {
-      "name": "hiresheblyseo",
-      "source": "./plugins/hiresheblyseo",
+      "name": "hireshelbyseo",
+      "source": "./plugins/hireshelbyseo",
       "description": "Without good data, your agent gives generic advice. Keyword research, competitor research, backlinks, and site audits. All for $10/month.",
       "category": "SEO"
     }

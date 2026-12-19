@@ -25,13 +25,13 @@ export const Route = createFileRoute("/blogs/$")({
           ogImage?: string;
         }
       | undefined;
-    const title = data?.title ?? "HireSheblySEO Blog";
+    const title = data?.title ?? "HireShelbySEO Blog";
     const description = data?.description;
     return buildPageSeo({
       title,
       description,
       path: data?.url ?? "/blogs",
-      titleSuffix: "HireSheblySEO Blog",
+      titleSuffix: "HireShelbySEO Blog",
       ogType: "article",
       imagePath: data?.ogImage,
     });

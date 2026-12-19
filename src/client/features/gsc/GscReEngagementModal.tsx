@@ -123,7 +123,7 @@ export function GscReEngagementModal({
             </DialogTitle>
             <DialogDescription className="o-dialog-body">
               Bring your real clicks, impressions, and rankings into
-              HireSheblySEO and query them from Claude or Codex over MCP. It
+              HireShelbySEO and query them from Claude or Codex over MCP. It
               never uses credits.
             </DialogDescription>
           </div>

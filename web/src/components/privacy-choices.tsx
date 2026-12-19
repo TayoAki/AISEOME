@@ -10,7 +10,7 @@ import {
 } from "../../../src/shared/privacy-choices";
 
 // The footer's "Your privacy choices" link dispatches this to open the dialog.
-const OPEN_PRIVACY_CHOICES_EVENT = "hiresheblyseo:open-privacy-choices";
+const OPEN_PRIVACY_CHOICES_EVENT = "hireshelbyseo:open-privacy-choices";
 const PLAUSIBLE_IGNORE = "plausible_ignore";
 
 // Plausible counts visits without cookies for everyone (the dialog offers an
@@ -98,9 +98,9 @@ export function PrivacyChoices() {
     // A loaded script can't be unloaded; a reload stops it.
     const stopScripts =
       (!next.referrals &&
-        document.querySelector("script[data-hiresheblyseo-dub]") !== null) ||
+        document.querySelector("script[data-hireshelbyseo-dub]") !== null) ||
       (!next.advertising &&
-        document.querySelector("script[data-hiresheblyseo-meta]") !== null);
+        document.querySelector("script[data-hireshelbyseo-meta]") !== null);
     savePrivacyChoices(next);
     setSaved(next);
     setView("none");
@@ -332,13 +332,13 @@ async function fetchOptIn(): Promise<boolean> {
 }
 
 // The Meta Pixel, served first-party by routes/js/meta[.]js.ts. Its `_fbp` and
-// `_fbc` cookies on `.hiresheblyseo.example` let the app attribute a signup to an ad.
+// `_fbc` cookies on `.seo.hireshelby.com` let the app attribute a signup to an ad.
 function loadMetaPixel() {
-  if (document.querySelector("script[data-hiresheblyseo-meta]")) return;
+  if (document.querySelector("script[data-hireshelbyseo-meta]")) return;
   const script = document.createElement("script");
   script.async = true;
   script.src = "/js/meta.js";
-  script.dataset.hiresheblyseoMeta = "";
+  script.dataset.hireshelbyseoMeta = "";
   // The route serves an empty script where the pixel isn't allowed. Dropping
   // that tag keeps a save from reloading the page to stop a pixel that never
   // ran, and lets an Allow on this page request the pixel again.
@@ -350,15 +350,15 @@ function loadMetaPixel() {
 }
 
 // Dub partner links land here with ?dub_id= (and ?via=). Dub's script stores
-// the click id as a `dub_id` cookie on `.hiresheblyseo.example` so the app at
-// app.hiresheblyseo.example can attribute the signup. Only those visits need it.
+// the click id as a `dub_id` cookie on `.seo.hireshelby.com` so the app at
+// app.seo.hireshelby.com can attribute the signup. Only those visits need it.
 function loadReferralAttribution() {
   if (!isPartnerVisit()) return;
-  if (document.querySelector("script[data-hiresheblyseo-dub]")) return;
+  if (document.querySelector("script[data-hireshelbyseo-dub]")) return;
   const script = document.createElement("script");
   script.src = "https://www.dubcdn.com/analytics/script.js";
-  script.dataset.hiresheblyseoDub = "";
-  script.dataset.domains = JSON.stringify({ refer: "links.hiresheblyseo.example" });
-  script.dataset.cookieOptions = JSON.stringify({ domain: ".hiresheblyseo.example" });
+  script.dataset.hireshelbyseoDub = "";
+  script.dataset.domains = JSON.stringify({ refer: "links.seo.hireshelby.com" });
+  script.dataset.cookieOptions = JSON.stringify({ domain: ".seo.hireshelby.com" });
   document.head.appendChild(script);
 }

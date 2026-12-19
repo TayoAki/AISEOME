@@ -282,7 +282,7 @@ function agentFacingError(error: unknown, appError: AppError | null): unknown {
   // balance, a spent auto-reload budget) clear without new credits.
   return new AppError(
     "INSUFFICIENT_CREDITS",
-    `${detail || "This HireSheblySEO account doesn't have enough credits for this request. Retrying won't help until this account has more credits. "}Plans and what they include: ${buildPlansUrl(PlansLinkSource.CreditsRefused)}`,
+    `${detail || "This HireShelbySEO account doesn't have enough credits for this request. Retrying won't help until this account has more credits. "}Plans and what they include: ${buildPlansUrl(PlansLinkSource.CreditsRefused)}`,
   );
 }
 

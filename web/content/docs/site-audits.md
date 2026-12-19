@@ -26,7 +26,7 @@ The crawler starts at your URL, reads `robots.txt` and your sitemaps, and follow
 
 If your site has more pages than **Max pages**, the audit keeps room for every page in your sitemap. Pages it only finds through links, such as tag archives, fill what's left.
 
-The crawler identifies itself as `HireSheblySEO-Audit`. If a firewall or bot protection blocks it, see [HireSheblySEO-Audit crawler](/docs/crawler) for how to allow it.
+The crawler identifies itself as `HireShelbySEO-Audit`. If a firewall or bot protection blocks it, see [HireShelbySEO-Audit crawler](/docs/crawler) for how to allow it.
 
 While an audit runs, the page shows its progress and the pages crawled so far. There's no cancel button; deleting a running audit stops it.
 
@@ -63,7 +63,7 @@ Past audits are listed under **Previous Audits**. Click **View** to open one. To
 ## When an audit looks wrong
 
 - **"No issues found."** Before you trust it, open **Pages** and set **Crawl result** to **Failed** or **Blocked**. If many pages show up, the crawler couldn't read them, so there was nothing to check.
-- **"This site's bot protection blocked our crawler."** Your firewall or a service like Cloudflare stopped the crawl. Allow the crawler using the steps in [HireSheblySEO-Audit crawler](/docs/crawler). For a Shopify store, create a signature in Shopify admin under Online Store > Preferences > Crawler access. Then open **Project settings**, choose the **Integrations** tab, click **Connect** on the **Shopify** card, and paste it.
+- **"This site's bot protection blocked our crawler."** Your firewall or a service like Cloudflare stopped the crawl. Allow the crawler using the steps in [HireShelbySEO-Audit crawler](/docs/crawler). For a Shopify store, create a signature in Shopify admin under Online Store > Preferences > Crawler access. Then open **Project settings**, choose the **Integrations** tab, click **Connect** on the **Shopify** card, and paste it.
 - **"Shopify refused our crawler."** Shopify answered the crawler with HTTP 429 (Too Many Requests). Click **Re-run with Render JavaScript** to run the audit again in a browser, which usually gets through. The cost is shown beside the button. An audit that couldn't reach any pages is marked **Blocked** in the list.
 - **"The crawl stopped early because of the site's rate limit."** Your server kept answering with HTTP 429 (Too Many Requests). Allow the crawler, or run a smaller audit.
 - **"This audit stopped early after N pages."** The results cover the pages it read before stopping.
@@ -89,7 +89,7 @@ The dashboard's **Scan my website** turns both on, so it uses a few cents of cre
 
 ## Use your assistant
 
-Ask your agent to run an audit with [HireSheblySEO MCP](/docs/mcp). It can start one with `run_site_audit`, check progress, and read the issues, pages and Lighthouse results. From an agent, Lighthouse is off unless you ask for it, and a request over your plan's page limit runs at the limit. It can also pass `excludePaths` to leave sections out.
+Ask your agent to run an audit with [HireShelbySEO MCP](/docs/mcp). It can start one with `run_site_audit`, check progress, and read the issues, pages and Lighthouse results. From an agent, Lighthouse is off unless you ask for it, and a request over your plan's page limit runs at the limit. It can also pass `excludePaths` to leave sections out.
 
 The [SEO Audit](/docs/skills/seo-audit) skill runs the audit, reads the results with you, and writes a report with the one to three fixes that matter most. For a checklist to work through by hand, see the [technical SEO audit checklist](/library/site-audit/technical-seo-audit-checklist).
 

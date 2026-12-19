@@ -12,7 +12,7 @@ const PATH = "/keyword-research-mcp";
 const softwareApplicationLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "HireSheblySEO Keyword Research MCP",
+  name: "HireShelbySEO Keyword Research MCP",
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
   url: toCanonicalUrl(PATH),
@@ -31,7 +31,7 @@ const softwareApplicationLd = {
   },
   provider: {
     "@type": "Organization",
-    name: "HireSheblySEO",
+    name: "HireShelbySEO",
     url: SITE_URL,
   },
 };
@@ -42,7 +42,7 @@ export const Route = createFileRoute("/_marketing/keyword-research-mcp")({
       title: frontmatter.title,
       description: frontmatter.description,
       path: PATH,
-      titleSuffix: "HireSheblySEO",
+      titleSuffix: "HireShelbySEO",
       ogType: "article",
     }),
   component: KeywordResearchMcpPage,
@@ -65,7 +65,7 @@ function KeywordResearchMcpPage() {
         ) : null}
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <a
-            href="https://app.hiresheblyseo.example/sign-up"
+            href="https://app.seo.hireshelby.com/sign-up"
             className="inline-flex h-10 items-center justify-center rounded-lg bg-neutral-950 px-5 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
           >
             Get started
@@ -96,7 +96,7 @@ function KeywordResearchMcpPage() {
         </p>
         <div className="mt-5">
           <a
-            href="https://app.hiresheblyseo.example/sign-up"
+            href="https://app.seo.hireshelby.com/sign-up"
             className="inline-flex h-10 items-center justify-center rounded-lg bg-neutral-950 px-4 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
           >
             Get started

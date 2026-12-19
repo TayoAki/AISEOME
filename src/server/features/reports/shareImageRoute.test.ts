@@ -48,7 +48,7 @@ describe("report social image access", () => {
     const response = await handleReportSocialImage(TOKEN);
     expect(response.status).toBe(302);
     expect(response.headers.get("Location")).toBe(
-      "https://hiresheblyseo.example/social-card.jpg",
+      "https://seo.hireshelby.com/social-card.jpg",
     );
     expect(response.headers.get("Cache-Control")).toBe("no-store");
     expect(response.headers.get("Referrer-Policy")).toBe("no-referrer");

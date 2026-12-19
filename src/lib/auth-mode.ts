@@ -2,7 +2,7 @@ import { z } from "zod";
 
 // - cloudflare_access / local_noauth: self-hosted, identity comes from outside
 //   the app (an Access JWT, or a fixed local admin); no accounts of its own.
-// - hosted: HireSheblySEO Cloud. Better Auth accounts plus the hosted business
+// - hosted: HireShelbySEO Cloud. Better Auth accounts plus the hosted business
 //   services: billing, transactional email, Turnstile, Google sign-in, telemetry.
 // - password: self-hosted with the app's own accounts (the Docker
 //   standalone edition and the Cloudflare self-host). Better Auth accounts
@@ -48,7 +48,7 @@ export function isHostedAuthMode(value: string | null | undefined) {
 
 // True when the app runs its own accounts (sessions, organizations,
 // invitations, API keys): hosted and password modes. Gate billing, email, and
-// other HireSheblySEO Cloud services on isHostedAuthMode, never on this.
+// other HireShelbySEO Cloud services on isHostedAuthMode, never on this.
 export function usesBetterAuth(value: string | null | undefined) {
   const mode = getAuthMode(value);
   return mode === "hosted" || mode === "password";
@@ -62,21 +62,21 @@ export function usesBetterAuth(value: string | null | undefined) {
 // the build-time one, which is what every other deployment still relies on.
 declare global {
   // `var` is how a property of globalThis is declared.
-  var __HIRESHEBLYSEO_AUTH_MODE__: string | undefined;
+  var __HIRESHELBYSEO_AUTH_MODE__: string | undefined;
 }
 
 export function setRuntimeAuthMode(value: string | undefined) {
-  globalThis.__HIRESHEBLYSEO_AUTH_MODE__ = value;
+  globalThis.__HIRESHELBYSEO_AUTH_MODE__ = value;
 }
 
 export function getClientAuthMode() {
   return getAuthMode(
-    globalThis.__HIRESHEBLYSEO_AUTH_MODE__ ?? import.meta.env.AUTH_MODE,
+    globalThis.__HIRESHELBYSEO_AUTH_MODE__ ?? import.meta.env.AUTH_MODE,
   );
 }
 
 export function runtimeAuthModeScript() {
-  return `globalThis.__HIRESHEBLYSEO_AUTH_MODE__=${JSON.stringify(getClientAuthMode())}`;
+  return `globalThis.__HIRESHELBYSEO_AUTH_MODE__=${JSON.stringify(getClientAuthMode())}`;
 }
 
 export function isEveryAppAuthMode(value: string | null | undefined) {

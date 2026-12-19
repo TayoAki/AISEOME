@@ -7,10 +7,10 @@ export const Route = createFileRoute("/_marketing/tools")({
     buildPageSeo({
       title: "Free SEO Tools",
       description:
-        "Find competitor keywords, generate keyword ideas, and check backlinks, traffic, spam score, and domain age with HireSheblySEO’s free SEO tools. No signup.",
+        "Find competitor keywords, generate keyword ideas, and check backlinks, traffic, spam score, and domain age with HireShelbySEO’s free SEO tools. No signup.",
       path: "/tools",
-      titleSuffix: "HireSheblySEO",
-      imageAlt: "HireSheblySEO free SEO tools",
+      titleSuffix: "HireShelbySEO",
+      imageAlt: "HireShelbySEO free SEO tools",
     }),
   component: ToolsPage,
 });
@@ -95,15 +95,15 @@ function ToolsPage() {
         <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--color-brand-muted)]">
           These tools give you a useful first look at a website without an
           account. Data lookups have usage limits to keep them free. For more
-          research, HireSheblySEO brings keyword research, rank tracking, backlinks,
+          research, HireShelbySEO brings keyword research, rank tracking, backlinks,
           and site audits into one workspace, with trial credits to get started.
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-4">
           <a
-            href="https://app.hiresheblyseo.example/sign-up"
+            href="https://app.seo.hireshelby.com/sign-up"
             className="inline-flex h-10 items-center justify-center rounded-lg bg-neutral-950 px-4 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
           >
-            Try HireSheblySEO
+            Try HireShelbySEO
             <span aria-hidden="true" className="ml-2">
               &rarr;
             </span>

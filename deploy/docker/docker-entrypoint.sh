@@ -7,7 +7,7 @@
 # rebuilds.
 set -e
 
-echo 'HireSheblySEO sends an anonymous usage heartbeat (counts only). Disable: HIRESHEBLYSEO_TELEMETRY_DISABLED=1. Details: docs/SELF_HOSTING_DOCKER_LEGACY.md#telemetry'
+echo 'Usage heartbeat: off unless HIRESHELBYSEO_TELEMETRY_POSTHOG_KEY names your own PostHog project. Details: docs/SELF_HOSTING_DOCKER_LEGACY.md#telemetry'
 
 # The preflight validates env BEFORE the slow steps, so misconfiguration fails
 # in seconds with the exact fix instead of after a multi-minute build.
@@ -15,7 +15,7 @@ pnpm exec tsx scripts/selfhost-preflight.ts
 
 pnpm run db:migrate:local
 
-FP_FILE="dist/.hiresheblyseo-build-env"
+FP_FILE="dist/.hireshelbyseo-build-env"
 
 # Everything that changes build output: the envPrefix prefixes from
 # vite.config.ts (keep in sync) plus POSTHOG_SOURCEMAPS.

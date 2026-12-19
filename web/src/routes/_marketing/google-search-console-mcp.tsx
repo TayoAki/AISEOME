@@ -15,7 +15,7 @@ const PATH = "/google-search-console-mcp";
 
 const comparison: ComparisonTableProps = {
   columns: [
-    { name: "HireSheblySEO", highlight: true },
+    { name: "HireShelbySEO", highlight: true },
     { name: "DIY open-source repos" },
     { name: "Data-pipeline tools" },
   ],
@@ -80,7 +80,7 @@ const comparison: ComparisonTableProps = {
 const softwareApplicationLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "HireSheblySEO Google Search Console MCP",
+  name: "HireShelbySEO Google Search Console MCP",
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
   url: toCanonicalUrl(PATH),
@@ -99,7 +99,7 @@ const softwareApplicationLd = {
   },
   provider: {
     "@type": "Organization",
-    name: "HireSheblySEO",
+    name: "HireShelbySEO",
     url: SITE_URL,
   },
 };
@@ -111,7 +111,7 @@ export const Route = createFileRoute("/_marketing/google-search-console-mcp")({
       title: "Google Search Console (GSC) MCP Server for Claude",
       description: frontmatter.description,
       path: PATH,
-      titleSuffix: "HireSheblySEO",
+      titleSuffix: "HireShelbySEO",
       ogType: "article",
     }),
   component: GoogleSearchConsoleMcpPage,
@@ -134,7 +134,7 @@ function GoogleSearchConsoleMcpPage() {
         ) : null}
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <a
-            href="https://app.hiresheblyseo.example/sign-up"
+            href="https://app.seo.hireshelby.com/sign-up"
             className="inline-flex h-10 items-center justify-center rounded-lg bg-neutral-950 px-5 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
           >
             Get started
@@ -184,7 +184,7 @@ function GoogleSearchConsoleMcpCta() {
       </p>
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
         <a
-          href="https://app.hiresheblyseo.example/sign-up"
+          href="https://app.seo.hireshelby.com/sign-up"
           className="inline-flex h-10 items-center justify-center rounded-lg bg-neutral-950 px-4 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
         >
           Get started

@@ -212,7 +212,7 @@ export async function runScheduledRankChecks(env: Env) {
           projectId: config.projectId,
           billingCustomer: {
             userId: "system",
-            userEmail: "system@hiresheblyseo.example",
+            userEmail: "system@hireshelby.com",
             organizationId: config.organizationId,
             projectId: config.projectId,
           },

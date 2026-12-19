@@ -151,7 +151,7 @@ async function lookupDomain(domain: string): Promise<DomainAgeRow> {
         // rdap.org answers 403 to requests with no User-Agent, and the
         // Workers runtime doesn't set one.
         "User-Agent":
-          "hiresheblyseo-free-tools (+https://hiresheblyseo.example/domain-age-checker)",
+          "hireshelbyseo-free-tools (+https://seo.hireshelby.com/domain-age-checker)",
       },
       redirect: "follow",
       signal: AbortSignal.timeout(10_000),

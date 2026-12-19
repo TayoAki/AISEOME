@@ -89,8 +89,8 @@ export async function estimateCost(
     currency: "USD",
     warnings: [
       hosted
-        ? "Customer cost uses HireSheblySEO data credits, including the service markup."
-        : "Self-hosted: cost estimates your own DataForSEO account charges. HireSheblySEO credits are not used.",
+        ? "Customer cost uses HireShelbySEO data credits, including the service markup."
+        : "Self-hosted: cost estimates your own DataForSEO account charges. HireShelbySEO credits are not used.",
       `One fresh answer per prompt and engine. The ${scheduleInterval} estimate assumes ${checksPerMonth} ${checksPerMonth === 1 ? "check" : "checks"} per month.`,
       ...(liveEngines.length
         ? [

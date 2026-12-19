@@ -115,7 +115,7 @@ export function aiPromptIsBranded(
   const domain = brand.domain
     .replace(/^www\./i, "")
     .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  // Domain labels must end here: hiresheblyseo.example.evil.example is another site.
+  // Domain labels must end here: seo.hireshelby.com.evil.example is another site.
   return (
     !!domain &&
     new RegExp(

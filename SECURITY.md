@@ -2,19 +2,19 @@
 
 ## Reporting a vulnerability
 
-Email **security@hiresheblyseo.example**. Do not open a public GitHub issue, discussion or pull request for a security problem.
+Email **security@hireshelby.com**. Do not open a public GitHub issue, discussion or pull request for a security problem.
 
 ## Scope
 
 In scope:
 
 - The code in this repository.
-- The hosted service at app.hiresheblyseo.example and the website at hiresheblyseo.example.
+- The hosted service at app.seo.hireshelby.com and the website at seo.hireshelby.com.
 - Self-hosted deployments running this code.
 
 Out of scope:
 
-- Third-party services HireSheblySEO calls (DataForSEO, Google, Autumn, OpenRouter and others). Report those to the vendor.
+- Third-party services HireShelbySEO calls (DataForSEO, Google, Autumn, OpenRouter and others). Report those to the vendor.
 - Misconfiguration of a self-hosted deployment.
 - Denial of service, load testing, and reports that only point out a missing rate limit.
 - `local_noauth` mode has no login by design. Run it behind your own auth.

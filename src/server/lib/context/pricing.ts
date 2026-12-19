@@ -33,12 +33,12 @@ export const contextPricing = {
     input.mode === "ultra" ? 100 : 10,
 } as const;
 
-/** HireSheblySEO credits for a number of Context credits, at the standard markup. */
+/** HireShelbySEO credits for a number of Context credits, at the standard markup. */
 export function webResearchCredits(contextCredits: number): number {
   return creditsForProviderUsd(contextCredits * CONTEXT_USD_PER_CREDIT);
 }
 
-/** HireSheblySEO credits for typical calls, quoted in the tool descriptions. */
+/** HireShelbySEO credits for typical calls, quoted in the tool descriptions. */
 export const WEB_RESEARCH_QUOTES = {
   search: webResearchCredits(
     contextPricing.search({ numResults: 10, includeContent: false }),

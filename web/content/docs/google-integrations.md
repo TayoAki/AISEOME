@@ -11,9 +11,9 @@ Connect Google Search Console to see the clicks, impressions and positions Googl
 2. Choose the **Integrations** tab.
 3. On the **Google Search Console** card, click **Connect**. For Google Analytics, click **Connect provider** under **Analytics** and choose **Google Analytics**.
 4. Pick your Google account and allow access on Google's screens. Leave every permission box checked.
-5. Back in HireSheblySEO, choose your site or property and click **Save property**.
+5. Back in HireShelbySEO, choose your site or property and click **Save property**.
 
-Search Console and Analytics connect separately, so repeat the steps for the other one. On hosted HireSheblySEO there's no Google Cloud project to set up.
+Search Console and Analytics connect separately, so repeat the steps for the other one. On hosted HireShelbySEO there's no Google Cloud project to set up.
 
 Google Analytics sits under **Analytics** on the Integrations tab, next to [PostHog](/docs/posthog), [Umami](/docs/umami) and [Plausible](/docs/plausible). A project can connect several. The active one feeds the dashboard and your agents, and connecting Google Analytics makes it active.
 
@@ -62,7 +62,7 @@ The **Organic traffic** card on the project dashboard shows Google Analytics' or
 
 ## Use your assistant
 
-With [HireSheblySEO MCP](/docs/mcp) connected, your agent can read both, with no credits:
+With [HireShelbySEO MCP](/docs/mcp) connected, your agent can read both, with no credits:
 
 - **Search Console:** performance by query, page, country, device or date, for web, web multimodal (searches made with an image, such as Google Lens), image, video, news and Discover search — plus generative AI performance (`scope: "generativeAi"`) across web, web multimodal and Discover — up to 16 months back (generative AI from May 18, 2026). Works with website, domain and verified social/video platform properties (YouTube, Instagram, TikTok and X). It can also check whether specific website URLs are indexed, up to 10 at a time. The [Google Search Console MCP](/google-search-console-mcp) page has setup steps and questions to try.
 - **Analytics:** organic overview, landing pages, page performance, key events, traffic acquisition, ecommerce, site search, audience and measurement health. The overview, landing page, traffic acquisition and conversion tools work the same way for PostHog, Umami and Plausible.
@@ -72,7 +72,7 @@ Your agent can list the sites and properties your Google accounts can see and ch
 
 ## Self-hosting
 
-Self-hosted HireSheblySEO connects to Google through your own Google Cloud OAuth client. Follow the setup guides on GitHub:
+Self-hosted HireShelbySEO connects to Google through your own Google Cloud OAuth client. Follow the setup guides on GitHub:
 
 - [Google Search Console](https://github.com/TayoAki/AISEOME/blob/main/docs/SELF_HOSTING_GOOGLE_SEARCH_CONSOLE.md)
 - [Google Analytics](https://github.com/TayoAki/AISEOME/blob/main/docs/SELF_HOSTING_GOOGLE_ANALYTICS.md)

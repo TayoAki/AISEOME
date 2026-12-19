@@ -11,7 +11,7 @@ export const Route = createFileRoute("/_marketing/keyword-generator")({
       description:
         "Start with a topic and find keyword ideas people search for. Compare estimated search volume and difficulty in your target country.",
       path: TOOL.path,
-      titleSuffix: "HireSheblySEO",
+      titleSuffix: "HireShelbySEO",
     }),
   component: Page,
 });
@@ -56,7 +56,7 @@ const FAQS = [
   {
     question: "Is this free?",
     answer:
-      "Yes. You can get up to 20 keyword ideas without signup. Usage limits apply. The full HireSheblySEO workspace uses paid credits. Free trial credits are available to get started.",
+      "Yes. You can get up to 20 keyword ideas without signup. Usage limits apply. The full HireShelbySEO workspace uses paid credits. Free trial credits are available to get started.",
   },
 ];
 function Page() {
@@ -71,7 +71,7 @@ function Page() {
       faqs={FAQS}
       cta={{
         heading: "Choose your next content topic",
-        body: "Continue your research in HireSheblySEO and save keywords to your project. Start with free trial credits.",
+        body: "Continue your research in HireShelbySEO and save keywords to your project. Start with free trial credits.",
         featureLabel: "Explore keyword research",
       }}
     >

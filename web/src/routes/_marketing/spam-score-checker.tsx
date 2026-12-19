@@ -13,7 +13,7 @@ export const Route = createFileRoute("/_marketing/spam-score-checker")({
       description:
         "Check the spam score of any domain or website and find the spam backlinks pointing at it. A free SEO spam checker with no signup and no email.",
       path: TOOL.path,
-      titleSuffix: "HireSheblySEO",
+      titleSuffix: "HireShelbySEO",
     }),
   component: SpamScoreCheckerPage,
 });
@@ -27,12 +27,12 @@ const FAQS = [
   {
     question: "How many links does the free check show?",
     answer:
-      "The 10 highest-spam referring domains, one link each. HireSheblySEO lets you filter the full backlink profile by spam score and see how much of the profile is affected.",
+      "The 10 highest-spam referring domains, one link each. HireShelbySEO lets you filter the full backlink profile by spam score and see how much of the profile is affected.",
   },
   {
     question: "Where does the data come from?",
     answer:
-      "DataForSEO's backlink index, cached for 24 hours per domain. It's the same data HireSheblySEO uses for backlink research.",
+      "DataForSEO's backlink index, cached for 24 hours per domain. It's the same data HireShelbySEO uses for backlink research.",
   },
 ];
 
@@ -104,7 +104,7 @@ const SECTIONS = [
     body: (
       <>
         <p>
-          HireSheblySEO draws one line, at 40. A link or referring domain that scores
+          HireShelbySEO draws one line, at 40. A link or referring domain that scores
           40 or higher is marked &ldquo;Likely spam&rdquo; in the backlinks
           table, and one switch hides those links.
         </p>
@@ -134,7 +134,7 @@ function SpamScoreCheckerPage() {
       faqs={FAQS}
       cta={{
         heading: "Review more of the backlink profile",
-        body: "Filter backlinks by spam score, rank, and follow status in HireSheblySEO. Start with free trial credits.",
+        body: "Filter backlinks by spam score, rank, and follow status in HireShelbySEO. Start with free trial credits.",
         featureLabel: "Learn about Backlinks",
       }}
     >

@@ -24,12 +24,12 @@ describe("themeCookieDomain", () => {
     expect(themeCookieDomain("team.example.com", gateway)).toBe(
       "team.example.com",
     );
-    expect(themeCookieDomain("hiresheblyseo.team.example.com", gateway)).toBe(
+    expect(themeCookieDomain("hireshelbyseo.team.example.com", gateway)).toBe(
       "team.example.com",
     );
     expect(themeCookieDomain("evilteam.example.com", gateway)).toBeNull();
     expect(themeCookieDomain("seo.mydomain.com", gateway)).toBeNull();
-    expect(themeCookieDomain("app.hiresheblyseo.example", null)).toBeNull();
+    expect(themeCookieDomain("app.seo.hireshelby.com", null)).toBeNull();
   });
 });
 

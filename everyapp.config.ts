@@ -1,8 +1,8 @@
 /**
- * HireSheblySEO on an Every App gateway (AUTH_MODE=everyapp). The gateway signs
- * people in and decides who may open HireSheblySEO, serves its MCP tools on the
+ * HireShelbySEO on an Every App gateway (AUTH_MODE=everyapp). The gateway signs
+ * people in and decides who may open HireShelbySEO, serves its MCP tools on the
  * gateway's one connector, and holds the DataForSEO (or treg), Context and
- * OpenRouter keys, so a deploy needs no HireSheblySEO settings to open (its own two:
+ * OpenRouter keys, so a deploy needs no HireShelbySEO settings to open (its own two:
  * CRAWLER_ACCESS_SECRET, which the deploy generates, and OPENROUTER_MODEL,
  * an optional feature, below). See
  * docs/maintainers/every-app.md.
@@ -14,11 +14,11 @@
  *                           # onto your Gateway, from an Every App checkout
  */
 export default {
-  id: "hiresheblyseo",
-  name: "HireSheblySEO",
+  id: "hireshelbyseo",
+  name: "HireShelbySEO",
   description: "SEO research you pay for by use, not by the month.",
   icon: "/everyapp-icon.svg",
-  // wrangler.jsonc's, so every build of HireSheblySEO runs on the same runtime.
+  // wrangler.jsonc's, so every build of HireShelbySEO runs on the same runtime.
   compatibilityDate: "2025-09-02",
   resources: {
     d1: ["DB"],
@@ -45,7 +45,7 @@ export default {
     ],
   },
   // The site-audit engine (src/audit-worker.ts), on an isolate of its own
-  // as the hiresheblyseo-audit Worker elsewhere. The app reaches it through
+  // as the hireshelbyseo-audit Worker elsewhere. The app reaches it through
   // AUDIT_ENGINE and SITE_AUDIT_WORKFLOW.
   workers: [{ name: "audit", binding: "AUDIT_ENGINE" }],
   // `config` names the drizzle config the deploy's schema check runs
@@ -57,7 +57,7 @@ export default {
     config: "drizzle/sqlite.config.ts",
     binding: "DB",
   },
-  // What the gateway must hold before HireSheblySEO opens. What it may hold
+  // What the gateway must hold before HireShelbySEO opens. What it may hold
   // (the feature says what is missing where it is used) is listed in an
   // optional feature too, under `features`. `why` is for whoever sets it.
   // Through the gateway's AI proxy and its OPENROUTER_API_KEY.
@@ -67,7 +67,7 @@ export default {
       why: "Prompt suggestions and website research run on it.",
     },
   ],
-  // What HireSheblySEO calls through the gateway with keys only the gateway holds
+  // What HireShelbySEO calls through the gateway with keys only the gateway holds
   // (integrationFetch). An approval covers the app; every call counts
   // against the install's organization (src/server/lib/gateway-attribution.ts).
   capabilities: {
@@ -92,14 +92,14 @@ export default {
       why: "Renders JavaScript-heavy pages in site audits and powers the web research MCP tools (search, scraping, crawling, news, brands, styleguides, companies, and people).",
     },
     // The gateway holds the Google client and each member's connection to
-    // HireSheblySEO, made from HireSheblySEO's Connect button; Search Console and GA4
+    // HireShelbySEO, made from HireShelbySEO's Connect button; Search Console and GA4
     // reads go through it with a member's token (src/server/features/
     // google/gatewayGoogle.ts). Google's own scopes, read only; the gateway
     // adds the identity scopes and refuses a token carrying more. Without
     // a Google client the Google cards say so.
     "google-workspace": {
       scopes: ["webmasters.readonly", "analytics.readonly"],
-      why: "Search Console and GA4 reads for your sites, with the Google account you connect in HireSheblySEO.",
+      why: "Search Console and GA4 reads for your sites, with the Google account you connect in HireShelbySEO.",
     },
     // The gateway's one PostHog key reads every project's analytics
     // (src/server/features/analytics/gatewayAnalytics.ts). HogQL queries are
@@ -124,8 +124,8 @@ export default {
       why: "Plausible analytics for your sites: organic traffic, landing pages and goals, read with Stats API queries (POST requests).",
     },
   },
-  // HireSheblySEO's own, on its Workers (`pnpm everyapp secret set <NAME> --app
-  // hiresheblyseo`). The deploy generates CRAWLER_ACCESS_SECRET when it's unset.
+  // HireShelbySEO's own, on its Workers (`pnpm everyapp secret set <NAME> --app
+  // hireshelbyseo`). The deploy generates CRAWLER_ACCESS_SECRET when it's unset.
   secrets: [
     {
       name: "CRAWLER_ACCESS_SECRET",
@@ -133,7 +133,7 @@ export default {
       why: "Encrypts the Shopify crawler-access signatures that audits of protected stores send.",
     },
   ],
-  // Optional, each all or nothing: HireSheblySEO opens without them.
+  // Optional, each all or nothing: HireShelbySEO opens without them.
   features: {
     dataforseo: {
       name: "DataForSEO",
@@ -181,7 +181,7 @@ export default {
     // Without a Google client the Google cards say so.
     google: {
       name: "Search Console and GA4",
-      why: "Search Console and GA4 reads for your sites, with the Google account each member connects in HireSheblySEO.",
+      why: "Search Console and GA4 reads for your sites, with the Google account each member connects in HireShelbySEO.",
       steps: [
         "Enable the Search Console API: https://console.cloud.google.com/apis/library/searchconsole.googleapis.com",
         "Enable the Analytics Admin and Data APIs: https://console.cloud.google.com/apis/library/analyticsadmin.googleapis.com and https://console.cloud.google.com/apis/library/analyticsdata.googleapis.com",
@@ -234,7 +234,7 @@ export default {
   // Both Workers, from cloudflare.config.ts and vite-plugin-every-app.ts.
   build: "pnpm build:report-widgets && AUTH_MODE=everyapp pnpm exec vite build",
   dev: "pnpm build:report-widgets && AUTH_MODE=everyapp pnpm exec vite dev --host 127.0.0.1",
-  // Every member opens HireSheblySEO once it is installed, like the other three
+  // Every member opens HireShelbySEO once it is installed, like the other three
   // launch apps (OpenCRM, OpenAnalytics, Agentic Inbox): the documented
   // default for them. Without it a fresh install opens to owners and admins
   // only, and an admin grants the rest by hand.

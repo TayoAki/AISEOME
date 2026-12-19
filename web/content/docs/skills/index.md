@@ -1,21 +1,21 @@
 ---
 title: "SEO Agent Skills for Claude and Codex"
-description: "Add HireSheblySEO Agent Skills to Claude Code, Codex, or another AI agent so it can run repeatable SEO workflows with live HireSheblySEO data."
+description: "Add HireShelbySEO Agent Skills to Claude Code, Codex, or another AI agent so it can run repeatable SEO workflows with live HireShelbySEO data."
 ---
 
-HireSheblySEO Agent Skills let you hand repeatable SEO workflows to your AI agent.
+HireShelbySEO Agent Skills let you hand repeatable SEO workflows to your AI agent.
 
 Run a slash command when you need keyword research, AI visibility tracking, clustering, competitor analysis, link prospecting, or project setup. The skill gives your agent the workflow instructions.
 
-You stay in charge of strategy. Your agent uses HireSheblySEO data and the skill instructions to research the answer, then saves the result as a report in your project.
+You stay in charge of strategy. Your agent uses HireShelbySEO data and the skill instructions to research the answer, then saves the result as a report in your project.
 
 No account yet? Try the [free SEO tools](/tools).
 
-## Set up HireSheblySEO Agent Skills
+## Set up HireShelbySEO Agent Skills
 
-MCP connects your agent to HireSheblySEO data. Skills tell your agent which SEO workflow to run.
+MCP connects your agent to HireShelbySEO data. Skills tell your agent which SEO workflow to run.
 
-The HireSheblySEO plugins for Claude, ChatGPT and Codex include the skills. Connectors and MCP connections don't. [Install skills](/docs/skills/setup) shows how to check what your agent has and how to add the skills to any agent.
+The HireShelbySEO plugins for Claude, ChatGPT and Codex include the skills. Connectors and MCP connections don't. [Install skills](/docs/skills/setup) shows how to check what your agent has and how to add the skills to any agent.
 
 ## Start here
 
@@ -49,7 +49,7 @@ The HireSheblySEO plugins for Claude, ChatGPT and Codex include the skills. Conn
 
 ## Learn more about skills
 
-HireSheblySEO uses the same `SKILL.md` pattern supported by modern AI agents. To learn how skills work in your agent, read:
+HireShelbySEO uses the same `SKILL.md` pattern supported by modern AI agents. To learn how skills work in your agent, read:
 
 - [Claude Code skills documentation](https://docs.claude.com/en/docs/claude-code/skills)
 - [OpenAI Skills documentation](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
@@ -58,4 +58,4 @@ HireSheblySEO uses the same `SKILL.md` pattern supported by modern AI agents. To
 
 These pages explain what each skill is for. The source instructions live in GitHub:
 
-- [HireSheblySEO Agent Skills on GitHub](https://github.com/TayoAki/AISEOME/tree/main/plugins/hiresheblyseo/skills)
+- [HireShelbySEO Agent Skills on GitHub](https://github.com/TayoAki/AISEOME/tree/main/plugins/hireshelbyseo/skills)

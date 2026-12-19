@@ -5,11 +5,11 @@ import { getOptionalEnvValue } from "@/server/lib/runtime-env";
 /**
  * Who holds the Google OAuth client that Search Console and Analytics use.
  *
- * - `own_client`: HireSheblySEO's own (GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET),
- *   on app.hiresheblyseo.example and every self-host mode.
+ * - `own_client`: HireShelbySEO's own (GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET),
+ *   on app.seo.hireshelby.com and every self-host mode.
  * - `gateway`: the Every App gateway (AUTH_MODE=everyapp). The gateway
  *   holds the Google client and each member's connection (gatewayGoogle.ts);
- *   HireSheblySEO keeps no Google client, secret or token, its own connect flow
+ *   HireShelbySEO keeps no Google client, secret or token, its own connect flow
  *   and callbacks are off, and every Google call goes through the gateway.
  */
 type GoogleAccessMode = "own_client" | "gateway";
@@ -21,7 +21,7 @@ export async function getGoogleAccessMode(): Promise<GoogleAccessMode> {
 }
 
 /**
- * Whether the gateway offers Google to this app: HireSheblySEO lists
+ * Whether the gateway offers Google to this app: HireShelbySEO lists
  * `google-workspace` and the gateway holds a Google client. Whether this
  * member has connected is `getGatewayGoogleStatus().connected`.
  */
@@ -29,7 +29,7 @@ export async function isGatewayGoogleAvailable(): Promise<boolean> {
   return (await getGatewayGoogleStatus()).available;
 }
 
-/** HireSheblySEO's own OAuth callback routes: absent where the gateway holds Google. */
+/** HireShelbySEO's own OAuth callback routes: absent where the gateway holds Google. */
 export async function ownGoogleCallbackDisabled(): Promise<boolean> {
   return (await getGoogleAccessMode()) === "gateway";
 }

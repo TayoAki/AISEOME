@@ -21,7 +21,7 @@ function SupportPage() {
   return (
     <WorkspacePage
       title="Help & Community"
-      description="We're super open to feedback and want to learn how you work, so we can make HireSheblySEO better."
+      description="We're super open to feedback and want to learn how you work, so we can make HireShelbySEO better."
     >
       <div className="o-ws-channels">
         <Channel

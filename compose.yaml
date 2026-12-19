@@ -1,6 +1,6 @@
 services:
-  hiresheblyseo:
-    image: ${HIRESHEBLYSEO_IMAGE:-ghcr.io/tayoaki/aiseome:latest}
+  hireshelbyseo:
+    image: ${HIRESHELBYSEO_IMAGE:-ghcr.io/tayoaki/aiseome:latest}
     restart: unless-stopped
     # Forward EVERY .env value into the container. The explicit `environment:`
     # list below still wins for the values it names — without this, any .env
@@ -16,7 +16,7 @@ services:
       - PORT=${PORT:-3001}
       - ALLOWED_HOST=${ALLOWED_HOST:-}
       - AUTH_MODE=local_noauth
-      - HIRESHEBLYSEO_TELEMETRY_DISABLED=${HIRESHEBLYSEO_TELEMETRY_DISABLED:-}
+      - HIRESHELBYSEO_TELEMETRY_DISABLED=${HIRESHELBYSEO_TELEMETRY_DISABLED:-}
       - DO_NOT_TRACK=${DO_NOT_TRACK:-}
       - DATAFORSEO_API_KEY=${DATAFORSEO_API_KEY}
       # Optional: buy DataForSEO calls through treg.to instead of your own key.
@@ -34,6 +34,6 @@ services:
     ports:
       - "127.0.0.1:${PORT:-3001}:${PORT:-3001}"
     volumes:
-      - hiresheblyseo_data:/app/.wrangler
+      - hireshelbyseo_data:/app/.wrangler
 volumes:
-  hiresheblyseo_data:
+  hireshelbyseo_data:

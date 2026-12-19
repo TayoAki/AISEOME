@@ -96,7 +96,7 @@ export async function displayWidgetResult(
     );
   }
   const result = mcpResponse({
-    text: "Showing the saved HireSheblySEO results.",
+    text: "Showing the saved HireShelbySEO results.",
     meta: { projectId: args.projectId },
     structuredContent: { displayed: true, resultId: args.resultId },
   });

@@ -47,7 +47,7 @@ const authContext: ToolAuthContext = {
   role: "owner",
   clientId: "client-1",
   scopes: ["mcp"],
-  baseUrl: "https://app.hiresheblyseo.example",
+  baseUrl: "https://app.seo.hireshelby.com",
 };
 
 const toolContext: ToolContext = { auth: authContext };
@@ -103,7 +103,7 @@ describe("instrumentMcpToolHandler", () => {
     });
 
     await expect(wrapped({}, toolContext)).rejects.toThrow(
-      "This HireSheblySEO account doesn't have enough credits for this request. Retrying won't help until this account has more credits. Plans and what they include: https://hiresheblyseo.example/pricing?utm_content=credits_refused",
+      "This HireShelbySEO account doesn't have enough credits for this request. Retrying won't help until this account has more credits. Plans and what they include: https://seo.hireshelby.com/pricing?utm_content=credits_refused",
     );
   });
 
@@ -111,12 +111,12 @@ describe("instrumentMcpToolHandler", () => {
     const wrapped = instrumentMcpToolHandler("demo", outputSchema, async () => {
       throw new AppError(
         "PAYMENT_REQUIRED",
-        "Prompt Explorer needs a paid HireSheblySEO plan",
+        "Prompt Explorer needs a paid HireShelbySEO plan",
       );
     });
 
     await expect(wrapped({}, toolContext)).rejects.toThrow(
-      "Prompt Explorer needs a paid HireSheblySEO plan. Retrying won't help. Plans and what they include: https://hiresheblyseo.example/pricing?utm_content=paid_gate",
+      "Prompt Explorer needs a paid HireShelbySEO plan. Retrying won't help. Plans and what they include: https://seo.hireshelby.com/pricing?utm_content=paid_gate",
     );
   });
 

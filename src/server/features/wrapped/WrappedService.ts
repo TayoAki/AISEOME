@@ -121,14 +121,14 @@ function rowClicks(row: { clicks: number }) {
   return row.clicks;
 }
 
-// Letters and digits only, lowercased: "HireSheblySEO" and "hiresheblyseo" both
-// become "hiresheblyseo".
+// Letters and digits only, lowercased: "HireShelbySEO" and "hireshelbyseo" both
+// become "hireshelbyseo".
 function squash(text: string) {
   return text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 }
 
 /** Whether a query names the project, by its name or its domain's first
- *  label, ignoring spaces and punctuation: "open seo github" for HireSheblySEO. */
+ *  label, ignoring spaces and punctuation: "open seo github" for HireShelbySEO. */
 function isBranded(query: string, project: WrappedProject) {
   const names = [project.name, project.domain?.split(".")[0] ?? ""]
     .map(squash)

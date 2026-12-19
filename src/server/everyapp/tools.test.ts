@@ -36,7 +36,7 @@ vi.mock("@/server/lib/self-host-telemetry", () => ({
 import { everyAppTools } from "./tools";
 
 // The fork's Worker, which the gateway mints every identity for.
-const AUDIENCE = "every-acme-hiresheblyseo";
+const AUDIENCE = "every-acme-hireshelbyseo";
 const ISSUER = "https://apps.example.com";
 const ctx: ExecutionContext = {
   waitUntil: () => {},
@@ -49,7 +49,7 @@ beforeAll(async () => {
   const keys = await generateKeyPair("RS256", { extractable: true });
   privateKeyPem = await exportPKCS8(keys.privateKey);
   Object.assign(workerEnv, {
-    EVERYAPP_APP_ID: "hiresheblyseo",
+    EVERYAPP_APP_ID: "hireshelbyseo",
     EVERYAPP_AUDIENCE: AUDIENCE,
     EVERYAPP_IDENTITY_ISSUER: ISSUER,
     EVERYAPP_IDENTITY_PUBLIC_KEYS: JSON.stringify([
@@ -63,7 +63,7 @@ function post(path: string, body: unknown, headers: Record<string, string>) {
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the test env holds only the vars the tools contract reads
   const env = workerEnv as unknown as Env;
   return everyAppTools.fetch(
-    new Request(`https://hiresheblyseo.apps.example.com${path}`, {
+    new Request(`https://hireshelbyseo.apps.example.com${path}`, {
       method: "POST",
       headers: { "content-type": "application/json", ...headers },
       body: JSON.stringify(body),
@@ -73,7 +73,7 @@ function post(path: string, body: unknown, headers: Record<string, string>) {
   );
 }
 
-describe("HireSheblySEO's tools on the Every App gateway", () => {
+describe("HireShelbySEO's tools on the Every App gateway", () => {
   it("describes every tool within the gateway's catalog limits", async () => {
     const token = await mintSystemJwt(privateKeyPem, {
       audience: AUDIENCE,
@@ -109,7 +109,7 @@ describe("HireSheblySEO's tools on the Every App gateway", () => {
     ).toBe("write");
   });
 
-  it("runs a tool for the gateway user, returning HireSheblySEO's text and its data", async () => {
+  it("runs a tool for the gateway user, returning HireShelbySEO's text and its data", async () => {
     const token = await mintIdentityJwt(privateKeyPem, {
       subject: {
         sub: "user_1",

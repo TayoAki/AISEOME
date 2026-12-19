@@ -18,7 +18,7 @@ trap - EXIT
 pnpm lint
 
 pnpm sync-plugin-skills
-changes=$(git status --porcelain -- plugins/hiresheblyseo/skills)
+changes=$(git status --porcelain -- plugins/hireshelbyseo/skills)
 if [ -n "$changes" ]; then
   printf '%s\n' 'Commit the updated plugin skills.' "$changes" >&2
   exit 1

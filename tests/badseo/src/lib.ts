@@ -87,7 +87,7 @@ ${opts.bodyHtml}
 function navHtml(): string {
   return `<nav class="nav">
   <a class="brand" href="/">BADSEO</a>
-  <span class="nav-links"><a href="https://hiresheblyseo.example">HireSheblySEO</a><a href="https://github.com/TayoAki/AISEOME">GitHub</a></span>
+  <span class="nav-links"><a href="https://seo.hireshelby.com">HireShelbySEO</a><a href="https://github.com/TayoAki/AISEOME">GitHub</a></span>
 </nav>`;
 }
 
@@ -97,7 +97,7 @@ function footerHtml(): string {
   <span class="foot-links">
     <a href="/#issues">All issues</a>
     <a href="https://github.com/TayoAki/AISEOME">GitHub</a>
-    <a href="https://hiresheblyseo.example">HireSheblySEO</a>
+    <a href="https://seo.hireshelby.com">HireShelbySEO</a>
     <a href="/privacy">Privacy</a>
     <button class="footer-button" type="button" data-cookie-settings>Cookie settings</button>
   </span>

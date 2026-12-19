@@ -29,7 +29,7 @@ const SERVICES = [
   {
     id: API_SERVICE_ID,
     description:
-      "HireSheblySEO MCP server and API key for SEO research: keyword data, SERPs, backlinks, rank tracking, site audits and AI visibility. New accounts start with free credits. Paid plans and credit top-ups are billed by HireSheblySEO at https://hiresheblyseo.example/pricing.",
+      "HireShelbySEO MCP server and API key for SEO research: keyword data, SERPs, backlinks, rank tracking, site audits and AI visibility. New accounts start with free credits. Paid plans and credit top-ups are billed by HireShelbySEO at https://seo.hireshelby.com/pricing.",
     categories: ["search", "analytics", "ai"],
     pricing: { type: "free" },
     kind: "deployable",

@@ -14,15 +14,15 @@ import {
 import { isTelemetryOptOutValue } from "../src/shared/selfhost-checks";
 import { version } from "../package.json";
 
-// Off until HIRESHEBLYSEO_TELEMETRY_POSTHOG_KEY names your own PostHog project.
+// Off until HIRESHELBYSEO_TELEMETRY_POSTHOG_KEY names your own PostHog project.
 const SELF_HOST_POSTHOG_KEY =
-  process.env.HIRESHEBLYSEO_TELEMETRY_POSTHOG_KEY?.trim() ?? "";
+  process.env.HIRESHELBYSEO_TELEMETRY_POSTHOG_KEY?.trim() ?? "";
 const SELF_HOST_POSTHOG_HOST = "https://us.i.posthog.com";
 
 function telemetryDisabled(): boolean {
   return (
     !SELF_HOST_POSTHOG_KEY ||
-    isTelemetryOptOutValue(process.env.HIRESHEBLYSEO_TELEMETRY_DISABLED) ||
+    isTelemetryOptOutValue(process.env.HIRESHELBYSEO_TELEMETRY_DISABLED) ||
     isTelemetryOptOutValue(process.env.DO_NOT_TRACK)
   );
 }
@@ -56,7 +56,7 @@ async function sendPreflightFailedBeacon(failedChecks: string[]) {
 
 const result = runSelfhostPreflight(process.env);
 
-console.log("--- HireSheblySEO self-host preflight ---");
+console.log("--- HireShelbySEO self-host preflight ---");
 console.log(formatPreflightReport(result));
 
 if (result.failed) {
