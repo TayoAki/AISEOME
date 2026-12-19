@@ -8,7 +8,7 @@ HireShelbySEO is built on [OpenSEO](https://github.com/every-app/open-seo), whic
 
 The name, domain and logos are placeholders until the real brand is set in `brand.config.json`. [docs/maintainers/rebrand.md](./docs/maintainers/rebrand.md) is the checklist: the name and trademark search, artwork, accounts and keys, and what still needs a decision (legal pages, pricing and promises, agent directory listings, screenshots).
 
-To launch the hosted service on Railway (accounts, DNS, legal), follow [docs/maintainers/launch.md](./docs/maintainers/launch.md).
+To launch the hosted service on Railway, follow [docs/maintainers/launch-checklist.md](./docs/maintainers/launch-checklist.md) (details in [launch.md](./docs/maintainers/launch.md)).
 
 ## Development
 

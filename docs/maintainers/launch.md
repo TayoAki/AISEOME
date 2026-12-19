@@ -1,5 +1,7 @@
 # Launch HireShelbySEO
 
+The short version, as a checklist of your own steps: [launch-checklist.md](./launch-checklist.md). This page has the details.
+
 The hosted service runs on Railway as one container, at `app.seo.hireshelby.com`, with `seo.hireshelby.com` redirecting to it until a website is served there. Sign-up is email and password; Google sign-in and the Search Console and Analytics connections stay off until Google has verified the app (step 8).
 
 Work through the steps in order. Each account gives you values to set as variables on the Railway service (**Railway → `hireshelby` project → `seo` service → Variables**). Saving variables redeploys the service; the container rebuilds the app on start, so allow about five minutes.
