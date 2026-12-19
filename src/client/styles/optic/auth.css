@@ -689,3 +689,62 @@
   height: 12px;
   color: var(--o-ink-3);
 }
+
+/* Terms and Privacy (src/client/features/legal/LegalPage.tsx): the auth
+   panel, widened and set for reading. */
+.o-auth-panel.o-legal-panel {
+  max-width: 760px;
+}
+.o-legal {
+  font-size: var(--o-t-sm);
+  line-height: 22px;
+  color: var(--o-ink);
+}
+.o-legal h1 {
+  margin: 0 0 16px;
+  font-size: var(--o-t-xl);
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.o-legal :is(h2, h3, h4) {
+  margin: 24px 0 8px;
+  font-size: var(--o-t-md);
+  line-height: 22px;
+  font-weight: 600;
+}
+.o-legal p {
+  margin: 0 0 12px;
+}
+.o-legal :is(ul, ol) {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+.o-legal ul {
+  list-style: disc;
+}
+.o-legal ol {
+  list-style: decimal;
+}
+.o-legal li {
+  margin: 4px 0;
+}
+.o-legal strong {
+  font-weight: 600;
+}
+.o-legal a {
+  color: var(--o-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.o-legal table {
+  width: 100%;
+  margin: 0 0 12px;
+  border-collapse: collapse;
+}
+.o-legal :is(th, td) {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--o-line-2);
+  text-align: left;
+  vertical-align: top;
+}

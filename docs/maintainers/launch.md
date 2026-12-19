@@ -113,6 +113,8 @@ This summarizes research from 2026-12-18. It is a briefing for your lawyer, not 
 
 **Stripe** requires on the site: business name, what you sell with prices and currency, customer-service contact, refund and cancellation policy, terms and privacy policy, business address, HTTPS, all reachable without signing in.
 
+**Where the text lives:** `web/content/legal/terms-and-conditions.md` and `web/content/legal/privacy.md`. The app serves them at `/terms-and-conditions` and `/privacy` (the sign-up page links there), and the website uses the same files. Replace the drafts with the final text and push to `main`; Railway redeploys.
+
 **Routes:** Common Paper's free Terms of Service and DPA (business customers only) and a Termly privacy policy (from about $10/month) as drafts, then a flat-fee lawyer review (published examples $2,000–$4,000) of the DataForSEO pass-through, credits, cancellation rules and session-replay consent.
 
 ## 10. Before announcing
