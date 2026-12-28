@@ -19,6 +19,7 @@ import {
   type OpenSeoOAuthEnv,
 } from "@/server/mcp/oauth-provider";
 import { requestWithPublicOrigin } from "@/server/mcp/public-origin";
+import { launchResponse } from "@/server/launch";
 import { MCP_ROUTE } from "@/server/mcp/context";
 import { withPgClient } from "@/db";
 import { ENFORCED_CSP, reportOnlyCsp } from "@/server/lib/csp";
@@ -177,6 +178,8 @@ async function handleAppRequest(
   setRuntimeAuthMode(env.AUTH_MODE);
   const hostRedirect = redirectListedHost(request, env);
   if (hostRedirect) return hostRedirect;
+  const launch = launchResponse(request, env);
+  if (launch) return launch;
   const publicRequest = requestWithPublicOrigin(request);
   const pathname = new URL(publicRequest.url).pathname;
   ctx.waitUntil(maybeSendSelfHostHeartbeat(pathname));

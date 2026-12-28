@@ -394,17 +394,6 @@ function SubscribePage() {
       ) : null}
 
       <p className="o-plan-foot flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-        <a
-          href="https://seo.hireshelby.com/pricing"
-          target="_blank"
-          rel="noreferrer"
-          onClick={() => captureClientEvent("billing:pricing_estimator_click")}
-        >
-          How far do usage credits go? <span aria-hidden="true">&#8599;</span>
-        </a>
-        <span aria-hidden="true">&middot;</span>
-        <span>30-day money-back guarantee</span>
-        <span aria-hidden="true">&middot;</span>
         <span>Cancel anytime</span>
         <span aria-hidden="true">&middot;</span>
         <span>

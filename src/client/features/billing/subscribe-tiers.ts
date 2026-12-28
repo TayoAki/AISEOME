@@ -22,30 +22,19 @@ export const TIERS = {
     features: [
       "Keyword research, backlinks, rank tracking, and site audits",
       "AI visibility, prompt research, and tracking",
-      "Works inside Claude, Cursor, and ChatGPT",
-      "Free Google Search Console data",
     ],
   },
   pro: {
     offer: PRO_PLAN_OFFER,
     annual: { planId: AUTUMN_PRO_ANNUAL_PLAN_ID, priceUsd: 300 },
     description: "For freelancers and growing teams.",
-    features: [
-      "Everything in Base",
-      "20% more usage than you pay for",
-      "Priority email support",
-    ],
+    features: ["Everything in Base", "20% more usage than you pay for"],
   },
   max: {
     offer: MAX_PLAN_OFFER,
     annual: { planId: AUTUMN_MAX_ANNUAL_PLAN_ID, priceUsd: 1000 },
     description: "For teams running SEO at scale.",
-    features: [
-      "Everything in Pro",
-      "20% more usage than you pay for",
-      "Dedicated Slack Connect channel",
-      "AI enablement: hands-on help setting up agents and workflows for your team",
-    ],
+    features: ["Everything in Pro", "20% more usage than you pay for"],
   },
 } satisfies Record<
   string,

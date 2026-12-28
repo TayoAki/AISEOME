@@ -160,10 +160,8 @@ function SignInPage() {
             password? Ask your server administrator to reset it.
           </p>
         ) : isHostedMode ? (
-          <div
-            className={showEmailForm ? "flex w-full justify-between" : "w-full"}
-          >
-            {showEmailForm ? (
+          <div className={emailFormVisible ? "o-auth-account-links" : "w-full"}>
+            {emailFormVisible ? (
               <Link
                 to="/forgot-password"
                 search={getSignInSearch(redirectTo)}
@@ -172,7 +170,7 @@ function SignInPage() {
                 Forgot password?
               </Link>
             ) : null}
-            {showEmailForm ? (
+            {emailFormVisible ? (
               <Link
                 to="/sign-up"
                 search={getSignInSearch(redirectTo)}

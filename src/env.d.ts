@@ -37,6 +37,8 @@ declare namespace Cloudflare {
       | "hosted"
       | "password"
       | "everyapp";
+    PUBLIC_LAUNCH?: string;
+    HOSTED_MCP_ENABLED?: string;
     BYPASS_EMAIL_VERIFICATION?: string;
 
     // AUTH_MODE=everyapp: HireShelbySEO behind an Every App gateway. The deploy

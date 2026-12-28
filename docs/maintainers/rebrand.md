@@ -35,13 +35,13 @@ node scripts/rebrand/make-logos.mjs
 node scripts/rebrand/apply.mjs --check
 ```
 
-`apply.mjs` replaces the previous brand everywhere, renames branded paths, corrects "a"/"an" before the name (it guesses from the first letter: "an Acme", "a Rankly"; check names like "Hourly" by hand), and reformats what it changed. `make-logos.mjs` redraws the placeholder logos with the new name. Then run the checks in [Checks](#checks) and commit.
+`apply.mjs` replaces the previous brand everywhere, renames branded paths, corrects "a"/"an" before the name (it guesses from the first letter: "an Acme", "a Rankly"; check names like "Hourly" by hand), and reformats what it changed. `make-logos.mjs` renders the Shelby mark and the configured name. Then run the checks in [Checks](#checks) and commit.
 
 Changing `githubRepo` or `containerImage` also needs the GitHub repository renamed or the image published there.
 
 ## 3. Artwork
 
-`make-logos.mjs` draws a monogram tile and the name in Geist. Replace its output with real artwork at the same paths and sizes, then stop running it:
+`make-logos.mjs` draws the blue Shelby arrow, saves its SVG in `src/public/shelby.svg` and sets the name in Geist. Review the wordmark width after any name change:
 
 | File                                                                                                                                                                                           | Size                                                                                                   |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |

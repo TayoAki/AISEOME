@@ -16,6 +16,9 @@ COPY . .
 
 EXPOSE 3001
 
+# Hosted mode only. Keep customer access and agent licensing independent.
+ENV PUBLIC_LAUNCH=false HOSTED_MCP_ENABLED=false
+
 # The app's boot-time build reads this to show the notice pointing to the
 # standalone image (deploy/standalone/), which replaces this one.
 ENV VITE_HIRESHELBYSEO_LEGACY_DOCKER=true

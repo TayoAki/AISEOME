@@ -87,6 +87,12 @@
 .o-auth-panel .o-auth-foot .o-auth-link {
   color: var(--o-ink-2);
 }
+.o-auth-account-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+}
 .o-auth-after {
   color: var(--o-ink-2);
   text-align: center;

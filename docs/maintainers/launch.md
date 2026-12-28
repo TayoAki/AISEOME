@@ -6,6 +6,14 @@ The hosted service runs on Railway as one container, at `app.seo.hireshelby.com`
 
 Work through the steps in order. Each account gives you values to set as variables on the Railway service (**Railway → `hireshelby` project → `seo` service → Variables**). Saving variables redeploys the service; the container rebuilds the app on start, so allow about five minutes.
 
+## Opening the hosted Docker service
+
+The hosted Docker image starts with `PUBLIC_LAUNCH=false` and `HOSTED_MCP_ENABLED=false`. The first setting serves a coming-soon page and keeps application endpoints, including registration and webhooks, closed. Static assets and the Railway health check remain available. The second setting independently blocks the hosted MCP transport after launch. These switches have no effect on standalone password mode.
+
+Test on an isolated environment first. Use separate storage, an auth URL matching the test host, a test email setup and sandbox billing. Set `PUBLIC_LAUNCH=true` there to run the checks below. Keep the production switch off until final legal pages, email, anti-bot checks, data access, billing and a backup restore have all been verified. Keep `HOSTED_MCP_ENABLED=false` until written approval covers your use of the data. Remove or hide remaining agent prompts before a dashboard-only launch.
+
+When ready, change `PUBLIC_LAUNCH` to `true` in Railway and verify login, registration and webhook delivery. Returning it to `false` also stops existing users and webhook delivery. Reconcile missed events before reopening.
+
 ## 1. The Railway service
 
 | Item                    | Value                                                                                                                                                                                                                                                                                                                                                                   |
@@ -18,7 +26,7 @@ Work through the steps in order. Each account gives you values to set as variabl
 
 `ALLOWED_HOST` must keep `healthcheck.railway.app`: Railway's health check uses that hostname, and without it the app refuses the check and the deploy never goes live.
 
-The app starts without the accounts below, but nobody can sign up until Turnstile and email (steps 3 and 4) are set, and research returns nothing until DataForSEO (step 5) is.
+Configure Turnstile before enabling Loops. With both Turnstile keys absent, hosted auth can accept sign-ups without a bot check once email is configured. DataForSEO powers the research tools.
 
 ## 2. DNS at Squarespace
 
@@ -33,7 +41,7 @@ In Squarespace: **Domains → hireshelby.com → DNS → Custom records**, add t
 
 Railway issues the HTTPS certificates once the records resolve, usually within an hour (Railway → `seo` → Settings → Networking shows the status). Your existing mail records (MX) are unaffected.
 
-## 3. Cloudflare Turnstile (bot check on sign-up, required)
+## 3. Cloudflare Turnstile (recommended before opening sign-up)
 
 Free; no need to move DNS to Cloudflare.
 
@@ -47,8 +55,8 @@ Free; no need to move DNS to Cloudflare.
 
 | Email            | Railway variable                          | Data variables                                                            |
 | ---------------- | ----------------------------------------- | ------------------------------------------------------------------------- |
-| Verify email     | `LOOPS_TRANSACTIONAL_VERIFY_EMAIL_ID`     | `appName` and the confirmation link                                       |
-| Reset password   | `LOOPS_TRANSACTIONAL_RESET_PASSWORD_ID`   | `appName` and the reset link                                              |
+| Verify email     | `LOOPS_TRANSACTIONAL_VERIFY_EMAIL_ID`     | `appName`, `confirmationUrl`                                              |
+| Reset password   | `LOOPS_TRANSACTIONAL_RESET_PASSWORD_ID`   | `appName`, `resetUrl`                                                     |
 | Team invitation  | `LOOPS_TRANSACTIONAL_INVITATION_ID`       | `appName`, `inviteUrl`, `organizationName`, `inviterName`, `inviterEmail` |
 | Account deletion | `LOOPS_TRANSACTIONAL_ACCOUNT_DELETION_ID` | `deletionDate`                                                            |
 
@@ -73,7 +81,7 @@ To test sign-up before Loops is ready, set `BYPASS_EMAIL_VERIFICATION=true`; rem
 | Feature (boolean) | `paid_plan`                                                 | In every paid plan                                  |
 | Feature (metered) | `usage_credits`                                             | Monthly credits, reset each month                   |
 | Feature (metered) | `topup_credits`                                             | Prepaid credits that don't expire monthly           |
-| Product (default) | free plan                                                   | Grants `managed_service_access`                     |
+| Product (default) | free plan                                                   | Grants `managed_service_access` and $0.50 once      |
 | Products          | `base-plan`, `pro-plan`, `agency-plan`                      | Monthly. Pro grants 20% more credits than its price |
 | Products          | `base-plan-annual`, `pro-plan-annual`, `agency-plan-annual` | Ten months' price, credits refill monthly           |
 | Product (add-on)  | `credit-top-up`                                             | One-off credit purchase                             |

@@ -2,13 +2,21 @@
 
 Everything here is a step only you can do: it needs your logins, your money or your decisions. Work top to bottom. The details behind each step are in [launch.md](./launch.md).
 
+## Opening the hosted Docker service
+
+The hosted Docker image starts with `PUBLIC_LAUNCH=false` and `HOSTED_MCP_ENABLED=false`. The first setting serves a coming-soon page and keeps application endpoints, including registration and webhooks, closed. Static assets and the Railway health check remain available. The second setting independently blocks the hosted MCP transport after launch. These switches have no effect on standalone password mode.
+
+Test on an isolated environment first. Use separate storage, an auth URL matching the test host, a test email setup and sandbox billing. Set `PUBLIC_LAUNCH=true` there to run the checks below. Keep the production switch off until final legal pages, email, anti-bot checks, data access, billing and a backup restore have all been verified. Keep `HOSTED_MCP_ENABLED=false` until written approval covers your use of the data. Remove or hide remaining agent prompts before a dashboard-only launch.
+
+When ready, change `PUBLIC_LAUNCH` to `true` in Railway and verify login, registration and webhook delivery. Returning it to `false` also stops existing users and webhook delivery. Reconcile missed events before reopening.
+
 ## Where things stand
 
 - The app is live on Railway: service **`seo`** in your **`hireshelby`** project. Test it at https://seo-production-36d884da.up.railway.app.
 - Every push to the `main` branch on GitHub redeploys it.
 - Sign-up is email and password only. Google sign-in is off for now.
 - Terms and Privacy pages exist, but they show placeholder drafts.
-- **Nobody can sign up yet.** That needs steps 1, 3 and 4. Research needs step 5, and payments need step 6.
+- **Keep registration closed until the legal pages, backups and bot protection are ready.** Adding Loops can enable registration even without Turnstile. Research needs step 5 and hosted credits need step 6.
 
 ## How to add a key on Railway
 
@@ -34,7 +42,7 @@ Add keys in Railway yourself. Don't paste secret keys into a chat.
 | `_railway-verify.seo`     | TXT   | `railway-verify=48dd029bc5617a4ce5d371772d98ccc88668f74f9d8fc0ebb3351704df69334a` |
 
 - [ ] Wait up to an hour. In Railway → **seo** → **Settings → Networking**, both domains should show as active with a certificate.
-- [ ] Check that https://app.seo.hireshelby.com opens the sign-in page, and that https://seo.hireshelby.com takes you there too.
+- [ ] Check that https://app.seo.hireshelby.com opens the coming-soon page before launch and that https://seo.hireshelby.com redirects to it.
 
 Your email at hireshelby.com isn't affected.
 
@@ -50,6 +58,8 @@ Your email at hireshelby.com isn't affected.
   - `TURNSTILE_SITE_KEY`
   - `TURNSTILE_SECRET_KEY`
 
+Before enabling registration, complete step 7, schedule backups for the seo-data volume and test restoring a copy in isolation.
+
 ## 4. Loops: sign-up and password emails (30–60 minutes)
 
 - [ ] Create a Loops account (loops.so).
@@ -58,8 +68,8 @@ Your email at hireshelby.com isn't affected.
 
 | Email               | It must include                                                           | Railway variable for its ID               |
 | ------------------- | ------------------------------------------------------------------------- | ----------------------------------------- |
-| Verify your email   | the app name and the confirmation link                                    | `LOOPS_TRANSACTIONAL_VERIFY_EMAIL_ID`     |
-| Reset your password | the app name and the reset link                                           | `LOOPS_TRANSACTIONAL_RESET_PASSWORD_ID`   |
+| Verify your email   | `appName`, `confirmationUrl`                                              | `LOOPS_TRANSACTIONAL_VERIFY_EMAIL_ID`     |
+| Reset your password | `appName`, `resetUrl`                                                     | `LOOPS_TRANSACTIONAL_RESET_PASSWORD_ID`   |
 | Team invitation     | `appName`, `inviteUrl`, `organizationName`, `inviterName`, `inviterEmail` | `LOOPS_TRANSACTIONAL_INVITATION_ID`       |
 | Account deletion    | `deletionDate`                                                            | `LOOPS_TRANSACTIONAL_ACCOUNT_DELETION_ID` |
 
@@ -95,7 +105,7 @@ printf '%s' 'YOUR_LOGIN:YOUR_PASSWORD' | base64
 | `topup_credits`          | metered, doesn't reset  | bought credits               |
 
 - [ ] Then create these **products** with exactly these IDs:
-  - A free plan, set as the default. It includes `managed_service_access`.
+  - A free plan, set as the default. It includes `managed_service_access` and a one-time $0.50 credit grant to match the app.
   - Monthly plans: `base-plan`, `pro-plan`, `agency-plan`.
   - Yearly plans, each at ten months' price: `base-plan-annual`, `pro-plan-annual`, `agency-plan-annual`.
   - One-off credit purchase: `credit-top-up`.
@@ -114,8 +124,8 @@ printf '%s' 'YOUR_LOGIN:YOUR_PASSWORD' | base64
 ## 8. Decide before you sell
 
 - [ ] **Prices.** The app still uses upstream's prices: $10/month base, plus 28% on data costs. Keep them, or tell Claude the new ones.
-- [ ] **Promises.** The plans and site offer a Slack Connect channel, hands-on AI setup help, priority support and a 30-day money-back guarantee. Keep only what you'll actually do, and tell Claude which to remove.
-- [ ] **AI-agent (MCP) access.** Until DataForSEO answers (step 5), decide whether to offer it.
+- [ ] **Promises.** The local plan cards omit Slack, setup help and priority support. Check the rest of the website and documentation for refund and service promises before publishing.
+- [ ] **AI-agent (MCP) access.** Get written clearance or disable access and verify that the endpoint is unavailable before opening registration. Removing sales copy alone leaves the endpoint in place.
 
 ## 9. Test it end to end
 
@@ -129,4 +139,4 @@ printf '%s' 'YOUR_LOGIN:YOUR_PASSWORD' | base64
 
 - **Google sign-in and Search Console / Analytics:** needs Google's app review, about two weeks. The steps are in [launch.md](./launch.md), step 8.
 - **A marketing homepage at seo.hireshelby.com:** right now that address just sends visitors to the app.
-- **Real logo artwork:** the current "H" tile is a placeholder.
+- **Logo artwork:** review the blue Shelby mark in the app and social card before publishing.

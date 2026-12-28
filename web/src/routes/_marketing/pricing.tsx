@@ -140,8 +140,6 @@ const PLANS: Plan[] = [
     features: [
       "Keyword research, backlinks, rank tracking, and site audits",
       "AI visibility, prompt research, and tracking",
-      "Works inside Claude, Cursor, and ChatGPT",
-      "Free Google Search Console data",
       "Unlimited projects, and no per-seat fee for teammates",
       PAY_AS_YOU_GO,
     ],
@@ -157,7 +155,6 @@ const PLANS: Plan[] = [
     features: [
       "Everything in Base",
       "20% more usage than you pay for",
-      "Priority email support",
       PAY_AS_YOU_GO,
     ],
   },
@@ -171,11 +168,9 @@ const PLANS: Plan[] = [
     features: [
       "Everything in Pro",
       "20% more usage than you pay for",
-      "Dedicated Slack Connect channel",
-      "AI enablement: hands-on help setting up agents and workflows for your team",
       PAY_AS_YOU_GO,
     ],
-    contactHref: "https://calendar.app.google/F2ZQ9Rs3Jr4rfnpFA",
+    contactHref: "mailto:support@hireshelby.com",
   },
 ];
 
@@ -353,10 +348,9 @@ function Pricing() {
             and a rank check is up to 1.5 cents per keyword.
           </p>
           <p>
-            Your projects, saved results, exports, and Google Search Console
-            data never use any. When you need more than your plan includes, buy
-            extra usage or turn on auto-reload up to a monthly limit you set.
-            Extra usage never expires.
+            Projects, saved results and exports never use credits. When you need
+            more than your plan includes, buy extra usage or turn on auto-reload
+            up to a monthly limit you set. Extra usage never expires.
           </p>
         </div>
       </section>
@@ -550,8 +544,8 @@ function Pricing() {
             </dt>
             <dd className="mt-1.5 text-sm leading-6 text-[var(--color-brand-muted)]">
               Yes. The free trial includes $0.50 of credits so you can test
-              HireShelbySEO before subscribing. You don&apos;t need a credit card to
-              start.
+              HireShelbySEO before subscribing. You don&apos;t need a credit
+              card to start.
             </dd>
           </div>
           <div className="py-4 first:pt-0 last:pb-0">
@@ -559,8 +553,9 @@ function Pricing() {
               What if I use all my credits for the month?
             </dt>
             <dd className="mt-1.5 text-sm leading-6 text-[var(--color-brand-muted)]">
-              Buy top-up credits at any time, or turn on auto-reload so HireShelbySEO
-              buys them for you when you run low, up to a monthly limit you set.
+              Buy top-up credits at any time, or turn on auto-reload so
+              HireShelbySEO buys them for you when you run low, up to a monthly
+              limit you set.
             </dd>
           </div>
           <div className="py-4 first:pt-0 last:pb-0">
@@ -597,10 +592,10 @@ function Pricing() {
               Do I need a subscription or just usage credits?
             </dt>
             <dd className="mt-1.5 text-sm leading-6 text-[var(--color-brand-muted)]">
-              You can try HireShelbySEO on the $0.50 of free trial credits. To keep
-              going after that, or to use rank checks and Prompt Research, you
-              need an active subscription. Top-up Usage Credits roll over and
-              don&apos;t expire, but you can only buy them on a paid plan.
+              You can try HireShelbySEO on the $0.50 of free trial credits. To
+              keep going after that, or to use rank checks and Prompt Research,
+              you need an active subscription. Top-up Usage Credits roll over
+              and don&apos;t expire, but you can only buy them on a paid plan.
             </dd>
           </div>
         </dl>
@@ -676,7 +671,7 @@ function PlanCard({ plan, yearly }: { plan: Plan; yearly: boolean }) {
             rel="noopener noreferrer"
             className="font-medium text-neutral-950 underline decoration-[var(--color-brand-accent)] underline-offset-4"
           >
-            Book a call
+            Email support
           </a>
         </p>
       ) : null}
